@@ -60,7 +60,7 @@ td.n{font-family:var(--f-num)}
 .vid{display:grid;gap:10px}
 .screen{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--scr-bg);color:var(--scr-fg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .stage{position:absolute;inset:0;display:grid;place-items:center;padding:5% 6% 14%;text-align:center}
-.cap{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;background:var(--scr-cap);color:var(--scr-fg);font-size:clamp(.72rem,1.7vw,.92rem);line-height:1.4;max-height:42%;overflow:hidden}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;background:var(--scr-bg);color:var(--scr-fg);border-top:1px solid var(--line);text-align:center;font-weight:500;font-size:clamp(.72rem,1.7vw,.92rem);line-height:1.4;max-height:42%;overflow:hidden}
 .scnum{position:absolute;top:10px;left:14px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--scr-muted)}
 .vcol{display:grid;gap:clamp(6px,1.4vw,12px);justify-items:center;max-width:100%;min-width:0}
 .vk{font-size:clamp(.66rem,1.5vw,.8rem);letter-spacing:.1em;text-transform:uppercase;color:var(--scr-kick);font-weight:600}
@@ -68,6 +68,9 @@ td.n{font-family:var(--f-num)}
 .vp{font-size:clamp(.78rem,2vw,1.05rem);color:var(--scr-soft);max-width:60ch;margin:0}
 .vimp{font-size:clamp(.76rem,1.9vw,1rem);background:var(--scr-imp);color:var(--scr-fg);border-radius:8px;padding:6px 12px;max-width:60ch}
 .vimp b{color:var(--scr-kick)}
+.vp.sm{font-size:clamp(.7rem,1.6vw,.95rem)}
+.vimp.sm{font-size:clamp(.68rem,1.5vw,.9rem)}
+.screen.subs .stage{padding-bottom:18%}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,40%),1fr));gap:8px;width:100%;max-width:720px}
 .vt{background:var(--scr-tile);border-radius:8px;padding:6px 8px;display:grid;gap:1px;text-align:left;min-width:0}
 .vt .k{font-size:clamp(.6rem,1.4vw,.72rem);color:var(--scr-muted);text-transform:uppercase;letter-spacing:.06em}
@@ -108,10 +111,11 @@ td.n{font-family:var(--f-num)}
   </header>
 
   <section class="vid" aria-label="Noticiero en video">
-    <div class="screen" aria-live="polite"><span class="scnum" id="scnum"></span><div class="stage" id="stage"></div><div class="cap" id="cap"></div></div>
+    <div class="screen" aria-live="polite"><span class="scnum" id="scnum"></span><div class="stage" id="stage"></div><div class="cap" id="cap" hidden></div></div>
     <div class="vctl">
       <button class="primary" id="play">▶ Ver el noticiero</button>
       <button id="voice" aria-pressed="true">Voz: sí</button>
+      <button id="subs" aria-pressed="false">Subtítulos: no</button>
       <button id="prev" aria-label="Escena anterior">‹</button><button id="next" aria-label="Escena siguiente">›</button>
       <label class="spd" for="rate">Velocidad <select id="rate"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
       <button id="full">⛶ Pantalla grande</button>
@@ -278,30 +282,34 @@ function escenas(ed){
     ed.tablero.filter(x=>!x.g).slice(0,12).forEach(x=>{const t=el('div','vt');t.append(el('span','k',x.k),el('span','v',x.v));g.appendChild(t)});c.appendChild(g);st.appendChild(c)}});
   ed.secciones.forEach(s=>s.items.forEach(it=>S.push({tit:s.s,voz:s.s+". "+it.t+". "+it.x+" Por qué te importa: "+it.i,build(st){const c=el('div','vcol');
     const imp=el('div','vimp vf');imp.append(el('b',null,'Por qué te importa: '),document.createTextNode(it.i));
-    c.append(el('span','vk vf',s.s),el('h3','vh vf',it.t),el('p','vp vf',it.x),imp);st.appendChild(c)}})));
+    const lg=(it.x.length+it.i.length)>420;if(lg)imp.classList.add('sm');c.append(el('span','vk vf',s.s),el('h3','vh vf',it.t),el('p','vp vf'+(lg?' sm':''),it.x),imp);st.appendChild(c)}})));
   S.push({tit:"Señales de alarma",voz:"Señales de alarma. "+ed.alertas.map(a=>a.n+": "+a.v+". "+a.t+".").join(' '),build(st){const c=el('div','vcol');c.appendChild(el('span','vk vf','Señales de alarma'));
     ed.alertas.forEach(a=>{const r=el('div','vp vf');const d=el('span','vdot');d.style.background=COL[a.e];r.append(d,el('b',null,a.n+': '),document.createTextNode(a.v+' · '+a.t));c.appendChild(r)});st.appendChild(c)}});
   (ed.perspectivas||[]).forEach(x=>S.push({tit:"Qué puede pasar",voz:"Qué puede pasar. "+x.p+". "+x.t,build(st){const c=el('div','vcol');c.append(el('span','vk vf','Qué puede pasar'),el('h3','vh vf',x.p),el('p','vp vf',x.t));st.appendChild(c)}}));
   S.push({tit:"Cierre",voz:"Eso es todo por hoy. Recuerda que esto es un resumen de noticias y escenarios, no un consejo de inversión. Mañana te traigo la próxima edición.",build(st){const c=el('div','vcol');c.append(el('h3','vh vf','Eso es todo por hoy'),el('p','vp vf','Resumen de noticias y escenarios, no un consejo de inversión. Las ediciones anteriores quedan en el selector de arriba.'));st.appendChild(c)}});
   return S;
 }
-let SC=[],cur=0,playing=false,voiceOn=true,tts=null,raf=0,runId=0,rate=1,lock=null;
+let SC=[],cur=0,playing=false,voiceOn=true,tts=null,raf=0,runId=0,rate=1,lock=null,subsOn=false,parts=[];
+const frases=t=>t.match(/[^.!?]+[.!?]*\s*/g)||[t];
+function setCap(i){if(subsOn&&parts[i]!=null)$('cap').textContent=parts[i]}
+function hookLines(){try{tts&&tts.onLine&&tts.onLine(({id})=>setCap(+id))}catch(e){}}
 const webTTS=(()=>{if(!('speechSynthesis' in window))return null;let r=1,cur=null;
 function voice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/Paulina/i.test(v.name))||vs.find(v=>/^es[-_](MX|US|419|AR|BO)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null}
-return{speak(text,o={}){speechSynthesis.cancel();const parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text];const token=cur={};
+let lineCb=null;
+return{onLine(f){lineCb=f},speak(text,o={}){speechSynthesis.cancel();const parts=Array.isArray(text)?text.map(x=>x.text):(text.match(/[^.!?]+[.!?]*\s*/g)||[text]);const token=cur={};
  return new Promise((res,rej)=>{let i=0;const next=()=>{if(token!==cur)return rej({code:'stopped'});if(i>=parts.length)return res();
-  const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='es-MX';const v=voice();if(v)u.voice=v;u.rate=o.rate||r;
+  if(lineCb)try{lineCb({id:String(i)})}catch(e){};const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='es-MX';const v=voice();if(v)u.voice=v;u.rate=o.rate||r;
   u.onend=next;u.onerror=()=>{if(token!==cur)rej({code:'stopped'});else next()};speechSynthesis.speak(u)};next()})},
  stop(){cur=null;speechSynthesis.cancel()},setRate(x){r=x}}})();
-tts=webTTS;if(!tts)$('voice').hidden=true;
+tts=webTTS;if(!tts)$('voice').hidden=true;else hookLines();
 function vshow(i){cur=i;const s=SC[i],st=$('stage');st.replaceChildren();s.build(st);vfade(st);
-  $('scnum').textContent=(i+1)+' / '+SC.length+' · '+s.tit;$('cap').textContent=s.voz;vbar(0)}
+  $('scnum').textContent=(i+1)+' / '+SC.length+' · '+s.tit;parts=frases(s.voz);$('cap').textContent='';setCap(0);vbar(0)}
 function vbar(p){$('vbar').style.width=((cur+p)/SC.length*100).toFixed(1)+'%'}
 function stopVoice(){try{tts&&tts.stop()}catch(e){}}
 async function runScene(id){
   const s=SC[cur],dur=Math.max(5000,s.voz.length*62/rate),t0=performance.now();
-  const anim=new Promise(res=>{const f=now=>{if(id!==runId)return res();const p=Math.min(1,(now-t0)/dur);vbar(p);if(p<1)raf=requestAnimationFrame(f);else res()};raf=requestAnimationFrame(f)});
-  const speech=(voiceOn&&tts)?tts.speak(s.voz,{language:"es",rate}).catch(()=>{}):null;
+  const anim=new Promise(res=>{const f=now=>{if(id!==runId)return res();const p=Math.min(1,(now-t0)/dur);vbar(p);if(!(voiceOn&&tts))setCap(Math.min(parts.length-1,Math.floor(p*parts.length)));if(p<1)raf=requestAnimationFrame(f);else res()};raf=requestAnimationFrame(f)});
+  const speech=(voiceOn&&tts)?tts.speak(parts.map((t,k)=>({text:t,id:String(k),rate})),{language:"es",rate}).catch(()=>{}):null;
   await (speech?Promise.all([speech,new Promise(r=>setTimeout(r,800))]):anim);
   if(id!==runId)return;
   if(cur<SC.length-1){vshow(cur+1);runScene(id)}else{playing=false;$('play').textContent='↺ Ver de nuevo'}
@@ -330,6 +338,7 @@ $('play').addEventListener('click',()=>{if(playing){pause();return}
   vgo($('play').textContent.startsWith('↺')?0:cur,true)});
 $('prev').addEventListener('click',()=>vgo(cur-1,playing));
 $('next').addEventListener('click',()=>vgo(cur+1,playing));
+$('subs').addEventListener('click',()=>{subsOn=!subsOn;$('subs').textContent='Subtítulos: '+(subsOn?'sí':'no');$('subs').setAttribute('aria-pressed',subsOn);$('cap').hidden=!subsOn;document.querySelector('.screen').classList.toggle('subs',subsOn);setCap(0)});
 $('voice').addEventListener('click',()=>{voiceOn=!voiceOn;$('voice').textContent='Voz: '+(voiceOn?'sí':'no');$('voice').setAttribute('aria-pressed',voiceOn);if(!voiceOn)stopVoice()});
 const aud=$('aud');
 function loadAudio(ed){
