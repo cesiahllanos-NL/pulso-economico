@@ -47,6 +47,8 @@ h2{font-family:var(--f-disp);font-weight:700;font-size:1.25rem;margin:0 0 12px;t
 .ok .pill{color:var(--up)} .warn .pill{color:var(--warn)} .bad .pill{color:var(--down)}
 .light .v{font-family:var(--f-num);font-variant-numeric:tabular-nums}
 .tbl{overflow-x:auto}
+.item .tbl table{font-size:.88rem;min-width:560px}
+.item .tbl td{vertical-align:top}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;min-width:460px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
@@ -188,7 +190,19 @@ const EDICIONES = [
    {t:"Tres años de Milei: balance duro en empleo e industria",x:"Un informe de CEPA, crítico del Gobierno, cuenta 495.000 empleos formales menos que en noviembre de 2023 y una caída de 10,7 % en la producción industrial. La OCDE también recortó su pronóstico para Argentina, aunque las exportaciones siguen fuertes.",i:"Consumo flojo: menos ventas en comercios y más morosidad en tarjetas.",f:[["NEA Hoy","https://neahoy.com/2026/12/08/tres-anos-de-milei-el-ajuste-arraso-con-el-empleo-golpeo-a-la-industria-y-hundio-el-consumo/"],["El Cronista","https://www.cronista.com/economia-politica/"]]}
   ]},
   {s:"Argentina · Política",items:[
-   {t:"Milei promulga la nueva Carta Orgánica del Banco Central",x:"La Ley 27.833 se publicó hoy en el Boletín Oficial. El Banco Central ya no puede prestarle plata al Gobierno nacional, a las provincias ni a los municipios: se terminan los adelantos transitorios, la forma en que se financiaba el déficit emitiendo pesos. Tampoco puede comprarle bonos directamente al Tesoro. Su única misión pasa a ser cuidar el valor de la moneda (antes eran cuatro, entre ellas el empleo y el desarrollo). Solo puede girar al Tesoro ganancias reales, no las que salen de la suba del dólar o del oro, y únicamente para pagar deuda. Las reservas son inembargables. Para remover a su presidente o directores ahora hace falta el Senado.",i:"Menos emisión para financiar al Gobierno significa menos presión sobre la inflación y el dólar a largo plazo, incluso si cambia el gobierno en 2027. Pero el Banco Central puede seguir comprando bonos en el mercado, así que no elimina toda emisión.",f:[["El Cronista","https://cronista.com/economia-politica/milei-baja-la-insignia-kirchnerista-del-banco-central-y-sube-al-escenario-bonaerense-rumbo-al-2027"]]},
+   {t:"Milei promulga la nueva Carta Orgánica del Banco Central",x:"La Ley 27.833 se publicó hoy en el Boletín Oficial. El Banco Central ya no puede prestarle plata al Gobierno nacional, a las provincias ni a los municipios: se terminan los adelantos transitorios, la forma en que se financiaba el déficit emitiendo pesos. Tampoco puede comprarle bonos directamente al Tesoro. Su única misión pasa a ser cuidar el valor de la moneda (antes eran cuatro, entre ellas el empleo y el desarrollo). Solo puede girar al Tesoro ganancias reales, no las que salen de la suba del dólar o del oro, y únicamente para pagar deuda. Las reservas son inembargables. Para remover a su presidente o directores ahora hace falta el Senado.",tabla:{cols:["Tema","Antes (2012)","Ahora (Ley 27.833)"],rows:[
+    ["Misión","Cuatro objetivos: estabilidad monetaria y financiera, empleo y desarrollo con equidad social","Uno solo: cuidar el valor de la moneda"],
+    ["Préstamos al Gobierno","Podía dar adelantos transitorios al Tesoro","Prohibido prestar al Gobierno nacional, provincias, CABA y municipios"],
+    ["Bonos del Estado","Podía suscribirlos","No puede comprarlos directo al Tesoro; sí operar en el mercado a precio de mercado"],
+    ["Pago de deuda","Podía adelantar fondos y usar reservas de libre disponibilidad","Ya no puede; se derogan las reservas de libre disponibilidad (según Infobae)"],
+    ["Ganancias al Tesoro","Giro libre al superar cierto nivel de reservas","Solo ganancias reales, no por suba del dólar u oro, y solo para pagar deuda"],
+    ["Reservas","Sin mención expresa en la Carta (según Infobae)","Inembargables; se invierten en bancos del exterior, oro o activos líquidos"],
+    ["Encajes","Sin detalle en las notas","Parte se puede integrar con bonos del Estado a precio de mercado"],
+    ["Crédito dirigido","Podía orientar el crédito a sectores o regiones","Pierde esa facultad; regula tasas, plazos y comisiones"],
+    ["Directorio","Remoción consultando a una comisión del Congreso, causales amplias","Mandatos de 6 años; designación y remoción con acuerdo del Senado y causales precisas"],
+    ["Auditoría","Con salvedad por ser autoridad monetaria","Auditores externos que rotan cada 4 años; informes al Congreso"],
+    ["Deudas viejas del Tesoro","—","Se prorrogan hasta pagarse con parte de las ganancias del Banco Central"]
+   ]},i:"Menos emisión para financiar al Gobierno significa menos presión sobre la inflación y el dólar a largo plazo, incluso si cambia el gobierno en 2027. Pero el Banco Central puede seguir comprando bonos en el mercado, así que no elimina toda emisión.",f:[["El Cronista","https://cronista.com/economia-politica/milei-baja-la-insignia-kirchnerista-del-banco-central-y-sube-al-escenario-bonaerense-rumbo-al-2027"]]},
    {t:"2027: la provincia de Buenos Aires, el gran objetivo electoral",x:"La Libertad Avanza negocia con el PRO la fórmula bonaerense. JP Morgan calcula 50 % de probabilidad de un cambio político en 2027. El Gobierno además presentó en EE.UU. la próxima tanda de empresas a privatizar.",i:"Los años electorales suelen traer nervios con el dólar en los meses previos a la votación (octubre de 2027).",f:[["Los Andes","https://www.losandes.com.ar/economia/jp-morgan-advirtio-el-riesgo-pais-preve-un-50-probabilidad-cambio-politico-2027-n6015716"]]}
   ]},
   {s:"Mercados argentinos",items:[
@@ -258,6 +272,7 @@ function render(ed){
   const n=$('news');n.replaceChildren();
   ed.secciones.forEach(s=>{const sec=el('div','sec');sec.appendChild(el('h2',null,s.s));
     s.items.forEach(it=>{const d=el('article','item');d.append(el('h3',null,it.t),el('p',null,it.x));
+      if(it.tabla){const w=el('div','tbl'),tb=el('table'),th=el('thead'),hr=el('tr');it.tabla.cols.forEach(c=>hr.appendChild(el('th',null,c)));th.appendChild(hr);tb.appendChild(th);const bd=el('tbody');it.tabla.rows.forEach(r=>{const tr=el('tr');r.forEach((c,k)=>{const td=el('td',null,c);if(!k)td.style.fontWeight='600';tr.appendChild(td)});bd.appendChild(tr)});tb.appendChild(bd);w.appendChild(tb);d.appendChild(w)}
       const imp=el('p','imp');imp.append(el('b',null,'Por qué te importa: '),document.createTextNode(it.i));d.appendChild(imp);
       const src=el('p','src');src.appendChild(document.createTextNode('Fuente: '));
       it.f.forEach((f,i)=>{if(i)src.appendChild(document.createTextNode(' · '));
