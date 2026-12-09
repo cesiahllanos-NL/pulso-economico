@@ -1,0 +1,349 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Pulso Económico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: columna de lectura de noticiero; tablero arriba, titulares por sección, proyecciones y agenda al pie */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --fg:#15202b; --muted:#5b6876; --line:#dde3ea;
+  --accent:#1d5fbf; --accent-soft:#e6eefa;
+  --up:#1f7a4d; --down:#b42318; --warn:#a15c00; --warn-soft:#fdf1dc; --ok-soft:#e3f3ea; --bad-soft:#fbe6e4;
+  --scr-bg:#ffffff; --scr-fg:#15202b; --scr-muted:#5b6876; --scr-kick:#1d5fbf; --scr-soft:#33414f; --scr-imp:#e6eefa; --scr-tile:#f0f3f7; --scr-cap:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.92) 35%);
+  --f-disp:"Archivo",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e141a; --surface:#151d25; --fg:#e6edf3; --muted:#9aa7b4; --line:#26313c;
+  --accent:#6ea8ff; --accent-soft:#1a2a40; --up:#4cc38a; --down:#ff7b6b; --warn:#f0b35a; --warn-soft:#2e2414; --ok-soft:#14291f; --bad-soft:#2f1715;  --scr-bg:#0f1722; --scr-fg:#eef3f8; --scr-muted:#93a1b0; --scr-kick:#7fb2ff; --scr-soft:#c9d4df; --scr-imp:rgba(127,178,255,.14); --scr-tile:rgba(255,255,255,.06); --scr-cap:linear-gradient(transparent,rgba(0,0,0,.7)); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --surface:#151d25; --fg:#e6edf3; --muted:#9aa7b4; --line:#26313c;
+  --accent:#6ea8ff; --accent-soft:#1a2a40; --up:#4cc38a; --down:#ff7b6b; --warn:#f0b35a; --warn-soft:#2e2414; --ok-soft:#14291f; --bad-soft:#2f1715;  --scr-bg:#0f1722; --scr-fg:#eef3f8; --scr-muted:#93a1b0; --scr-kick:#7fb2ff; --scr-soft:#c9d4df; --scr-imp:rgba(127,178,255,.14); --scr-tile:rgba(255,255,255,.06); --scr-cap:linear-gradient(transparent,rgba(0,0,0,.7)); color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:34px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;border-bottom:3px solid var(--fg);padding-bottom:12px}
+h1{font-family:var(--f-disp);font-weight:800;font-size:2.3rem;letter-spacing:-.02em;margin:0;line-height:1}
+.ed{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:.9rem}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+h2{font-family:var(--f-disp);font-weight:700;font-size:1.25rem;margin:0 0 12px;text-wrap:balance}
+.lead{font-size:1.08rem;max-width:68ch;margin:0}
+.kicker{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.t{background:var(--surface);padding:12px 14px;display:grid;gap:2px;min-width:0}
+.t .v{font-family:var(--f-num);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.t .d{font-size:.8rem;color:var(--muted)}
+.d .up{color:var(--up)} .d .down{color:var(--down)}
+.grp{grid-column:1/-1;background:var(--bg);padding:8px 14px 4px}
+.news{display:grid;gap:26px}
+.sec{display:grid;gap:12px}
+.sec>h2{border-bottom:1px solid var(--line);padding-bottom:6px;display:flex;gap:8px;align-items:baseline}
+.item{display:grid;gap:4px;max-width:72ch}
+.item h3{font-family:var(--f-disp);font-weight:700;font-size:1.05rem;margin:0;text-wrap:balance}
+.item p{margin:0}
+.imp{font-size:.9rem;background:var(--accent-soft);border-radius:6px;padding:6px 10px}
+.imp b{color:var(--accent)}
+.src{font-size:.8rem;color:var(--muted)}
+.src a{color:var(--accent)}
+.lights{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.light{border-radius:10px;padding:12px 14px;display:grid;gap:4px;border:1px solid var(--line)}
+.light.ok{background:var(--ok-soft)} .light.warn{background:var(--warn-soft)} .light.bad{background:var(--bad-soft)}
+.pill{justify-self:start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--surface)}
+.ok .pill{color:var(--up)} .warn .pill{color:var(--warn)} .bad .pill{color:var(--down)}
+.light .v{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;min-width:460px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+td.n{font-family:var(--f-num)}
+.agenda{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.agenda li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.agenda .f{font-family:var(--f-num);color:var(--accent);font-size:.9rem}
+@media (max-width:520px){.agenda li{grid-template-columns:1fr;gap:2px} h1{font-size:1.9rem}}
+.note{font-size:.82rem;color:var(--muted);max-width:72ch}
+/* reproductor de video */
+.vid{display:grid;gap:10px}
+.screen{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--scr-bg);color:var(--scr-fg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stage{position:absolute;inset:0;display:grid;place-items:center;padding:5% 6% 14%;text-align:center}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;background:var(--scr-cap);color:var(--scr-fg);font-size:clamp(.72rem,1.7vw,.92rem);line-height:1.4;max-height:42%;overflow:hidden}
+.scnum{position:absolute;top:10px;left:14px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--scr-muted)}
+.vcol{display:grid;gap:clamp(6px,1.4vw,12px);justify-items:center;max-width:100%;min-width:0}
+.vk{font-size:clamp(.66rem,1.5vw,.8rem);letter-spacing:.1em;text-transform:uppercase;color:var(--scr-kick);font-weight:600}
+.vh{font-family:var(--f-disp);font-weight:800;font-size:clamp(1.05rem,3.6vw,2.1rem);line-height:1.12;margin:0;text-wrap:balance}
+.vp{font-size:clamp(.78rem,2vw,1.05rem);color:var(--scr-soft);max-width:60ch;margin:0}
+.vimp{font-size:clamp(.76rem,1.9vw,1rem);background:var(--scr-imp);color:var(--scr-fg);border-radius:8px;padding:6px 12px;max-width:60ch}
+.vimp b{color:var(--scr-kick)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,40%),1fr));gap:8px;width:100%;max-width:720px}
+.vt{background:var(--scr-tile);border-radius:8px;padding:6px 8px;display:grid;gap:1px;text-align:left;min-width:0}
+.vt .k{font-size:clamp(.6rem,1.4vw,.72rem);color:var(--scr-muted);text-transform:uppercase;letter-spacing:.06em}
+.vt .v{font-family:var(--f-num);font-size:clamp(.8rem,2.2vw,1.1rem)}
+.vdot{display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:6px}
+.vf{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.vf.on{opacity:1;transform:none}
+.vctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vctl button{font:600 .9rem var(--f-body);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.vctl button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.vctl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{flex:1;min-width:100px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:var(--accent)}
+.persp{display:grid;gap:10px}
+.persp .p{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.persp .pl{font-weight:600;color:var(--accent)}
+@media (max-width:520px){.persp .p{grid-template-columns:1fr;gap:2px}}
+.aud{display:grid;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.aud audio{width:100%}
+.spd{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--muted)}
+.vid:fullscreen,.vid.cine{background:var(--bg);padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));display:grid;align-content:center;justify-items:center;gap:10px}
+.vid.cine{position:fixed;inset:0;z-index:50}
+.vid:fullscreen .screen,.vid.cine .screen{width:min(100%,calc((100vh - 110px)*16/9));height:auto}
+.vid:fullscreen .vctl,.vid.cine .vctl{width:min(100%,calc((100vh - 110px)*16/9))}
+.vid:fullscreen .stage,.vid.cine .stage{font-size:1.25em}
+@media (prefers-reduced-motion:reduce){.vf{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div style="display:grid;gap:6px">
+      <span class="kicker">Economía · Política · Mercados · Argentina, Bolivia y el mundo</span>
+      <h1>Pulso Económico</h1>
+    </div>
+    <label class="ed" for="edicion">Edición
+      <select id="edicion"></select>
+    </label>
+  </header>
+
+  <section class="vid" aria-label="Noticiero en video">
+    <div class="screen" aria-live="polite"><span class="scnum" id="scnum"></span><div class="stage" id="stage"></div><div class="cap" id="cap"></div></div>
+    <div class="vctl">
+      <button class="primary" id="play">▶ Ver el noticiero</button>
+      <button id="voice" aria-pressed="true">Voz: sí</button>
+      <button id="prev" aria-label="Escena anterior">‹</button><button id="next" aria-label="Escena siguiente">›</button>
+      <label class="spd" for="rate">Velocidad <select id="rate"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select></label>
+      <button id="full">⛶ Pantalla grande</button>
+      <button id="theme">Modo claro</button>
+      <div class="prog" aria-hidden="true"><i id="vbar"></i></div>
+    </div>
+    <div class="aud" id="audbox">
+      <span class="kicker">Solo audio · sigue sonando si sales de la página o bloqueas el celular</span>
+      <audio id="aud" controls preload="none"></audio>
+    </div>
+  </section>
+
+  <p class="lead" id="resumen"></p>
+
+  <section><h2>Tablero del día</h2><div class="board" id="board"></div><p class="note" id="boardnote"></p></section>
+
+  <section><h2>Señales de alarma</h2><div class="lights" id="lights"></div></section>
+
+  <section class="news" id="news"></section>
+
+  <section><h2>Qué creo que puede pasar</h2><div class="persp" id="persp"></div><p class="note">Escenarios armados con las proyecciones del mercado y las noticias del día. Son posibilidades, no certezas.</p></section>
+
+  <section><h2>Qué espera el mercado</h2><div class="tbl"><table id="proy"></table></div><p class="note" id="proynote"></p></section>
+
+  <section><h2>Agenda</h2><ul class="agenda" id="agenda"></ul></section>
+
+  <p class="note">Resumen preparado con inteligencia artificial a partir de noticias públicas. No es asesoramiento financiero. Cada edición queda guardada en el selector de arriba.</p>
+</div>
+
+<script>
+const EDICIONES = [
+{
+ fecha:"2026-12-09", hora:"16:40", audio:"audio/2026-12-09.mp4", titulo:"Miércoles 9 de diciembre de 2026",
+ resumen:"Día tranquilo para el dólar y algo mejor para los mercados argentinos: el riesgo país volvió a la zona de 900 puntos y las acciones de bancos subieron. Afuera, todo gira alrededor de la Reserva Federal de Estados Unidos, que hoy decide si sube la tasa. En Bolivia se destrabó el paro de transporte con una rebaja temporal del diésel.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial",v:"$1.600 / $1.650",d:"sin cambios en el día"},
+  {k:"Blue",v:"$1.655 / $1.675",d:"<up>+0,9 %</up> desde la mañana"},
+  {k:"USDT",v:"$1.742 / $1.749",d:"brecha con el oficial 6 %"},
+  {g:"Dólar en Bolivia (compra / venta)"},
+  {k:"Oficial",v:"Bs 12,08",d:"régimen flexible desde junio"},
+  {k:"Paralelo",v:"Bs 11,96 / 12,00",d:"estable"},
+  {k:"USDT",v:"Bs 12,00 / 12,02",d:"estable"},
+  {k:"Inflación Bolivia",v:"1,10 % (nov.)",d:"7,20 % en el año · 7,83 % en 12 meses"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"906 pb",d:"tocó 917 a la mañana; el 4/12 superó 1.000"},
+  {k:"Merval",v:"80.540",d:"<up>+1,2 %</up> al mediodía, por bancos"},
+  {k:"ADR Galicia",v:"+3,1 %",d:"Supervielle +2,9 %, Macro +2,3 %"},
+  {k:"Inflación octubre",v:"2,2 %",d:"noviembre se estima 1,7 a 1,9 %"},
+  {g:"Mundo"},
+  {k:"S&P 500",v:"7.257",d:"cierre del martes <up>+0,5 %</up>; hoy −0,2 % al mediodía"},
+  {k:"Nasdaq",v:"24.026",d:"cierre del martes <up>+0,8 %</up>"},
+  {k:"Tasa de la Fed",v:"4,00–4,25 %",d:"suba de 0,25 esperada hoy (~95 %)"},
+  {k:"Bono EE.UU. 10 años",v:"≈ 5,0 %",d:"tasas altas encarecen el crédito"},
+  {k:"Petróleo WTI",v:"US$ 83",d:"Brent US$ 90,6"},
+  {k:"Oro",v:"US$ 3.809",d:"por onza"},
+  {k:"Bitcoin",v:"≈ US$ 50.000",d:"<up>+7 %</up>; el finde tocó US$ 41.000"}
+ ],
+ boardnote:"Dólares: datos propios de las 16:21. Mercados: cifras de medio día de distintas fuentes; pueden diferir del cierre.",
+ alertas:[
+  {n:"Riesgo país",v:"906 puntos",u:"Alarma si pasa de 1.000 varios días",e:"warn",t:"Atención"},
+  {n:"Brecha blue / oficial",v:"1,5 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Inflación mensual",v:"2,2 % (octubre)",u:"Se espera que baje de 2 %",e:"warn",t:"Atención"},
+  {n:"Actividad económica",v:"Cayó en septiembre",u:"Recesión técnica según CNN",e:"bad",t:"Débil"}
+ ],
+ secciones:[
+  {s:"Argentina · Economía",items:[
+   {t:"El mercado espera inflación de 23 % para 2027 y un dólar mayorista de $2.028",x:"La encuesta del Banco Central a 45 analistas prevé que 2026 cierre con 31 % de inflación y que 2027 baje a 23 %. El dólar subiría 25 % en 2027, un poco más que los precios. La economía crecería apenas 0,6 % este año.",i:"Para quien trabaja con cambio o ahorra en dólares: se espera que el dólar suba de a poco, cerca de 2 % por mes, sin saltos bruscos hasta acercarse a las elecciones. Los ahorros en dólares no pierden con esa suba; lo que importa es que su rendimiento le gane a la inflación en dólares.",f:[["Bloomberg Línea","https://www.bloomberglinea.com/latinoamerica/argentina/rem-del-bcra-el-mercado-recorta-la-prevision-de-crecimiento-y-proyecta-un-dolar-por-encima-de-2000-en-2027/"]]},
+   {t:"El INDEC publica la inflación de noviembre el martes 15",x:"Las consultoras esperan entre 1,6 % y 1,9 %, por debajo del 2,2 % de octubre. Equilibra advierte que la inflación núcleo (sin precios estacionales ni regulados) se aceleró.",i:"Si da menos de 2 %, confirma que la inflación sigue bajando.",f:[["Infobae","https://www.infobae.com/economia/2026/11/30/inflacion-de-noviembre-las-consultoras-recortaron-sus-proyecciones-y-ahora-apuntan-al-18-por-ciento/"],["Canal 26","https://www.canal26.com/economia/2026/12/06/tras-el-22-de-octubre-el-indec-se-prepara-para-difundir-la-inflacion-de-noviembre-que-estiman-los-analistas/"]]},
+   {t:"Tres años de Milei: balance duro en empleo e industria",x:"Un informe de CEPA, crítico del Gobierno, cuenta 495.000 empleos formales menos que en noviembre de 2023 y una caída de 10,7 % en la producción industrial. La OCDE también recortó su pronóstico para Argentina, aunque las exportaciones siguen fuertes.",i:"Consumo flojo: menos ventas en comercios y más morosidad en tarjetas.",f:[["NEA Hoy","https://neahoy.com/2026/12/08/tres-anos-de-milei-el-ajuste-arraso-con-el-empleo-golpeo-a-la-industria-y-hundio-el-consumo/"],["El Cronista","https://www.cronista.com/economia-politica/"]]}
+  ]},
+  {s:"Argentina · Política",items:[
+   {t:"Milei promulga la nueva Carta Orgánica del Banco Central",x:"Al cumplir tres años de gestión, el Presidente encabeza en el BCRA, con Caputo y Bausili, el acto que reemplaza la norma de 2012.",i:"Cambia las reglas de cómo funciona el Banco Central; habrá que ver qué dice sobre la emisión y las reservas.",f:[["El Cronista","https://cronista.com/economia-politica/milei-baja-la-insignia-kirchnerista-del-banco-central-y-sube-al-escenario-bonaerense-rumbo-al-2027"]]},
+   {t:"2027: la provincia de Buenos Aires, el gran objetivo electoral",x:"La Libertad Avanza negocia con el PRO la fórmula bonaerense. JP Morgan calcula 50 % de probabilidad de un cambio político en 2027. El Gobierno además presentó en EE.UU. la próxima tanda de empresas a privatizar.",i:"Los años electorales suelen traer nervios con el dólar en los meses previos a la votación (octubre de 2027).",f:[["Los Andes","https://www.losandes.com.ar/economia/jp-morgan-advirtio-el-riesgo-pais-preve-un-50-probabilidad-cambio-politico-2027-n6015716"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"Riesgo país en 906 puntos; bancos en alza",x:"Tras el feriado, el riesgo país tocó 917 y bajó a 906; una fuente lo marca por debajo de 900 por primera vez desde el 18 de noviembre. El Merval subía 1,2 % y los ADR de bancos cerca de 3 %. Los bonos no lograron sostener el rebote del martes.",i:"Menos riesgo país significa más chances de que el país consiga crédito para pagar los vencimientos de 2027.",f:[["Dólar Hoy","https://dolarhoy.com/mercado/el-riesgo-pais-perforo-los-900-en-el-feriado-y-volvio-a-906-bancos-en-alza-y-dolar-quieto-202612914440"],["iProfesional","https://www.iprofesional.com/finanzas/471515-como-cotizan-hoy-9-de-diciembre-el-merval-adrs-bonos-y-riesgo-pais"]]},
+   {t:"Milei habla de recomprar deuda por US$ 30.000 millones",x:"El Presidente dijo que el Gobierno podría usar esa suma para recomprar deuda si los bonos caen lo suficiente. En 2027 vencen unos US$ 22.600 millones en moneda extranjera.",i:"Cómo se paguen esos vencimientos define buena parte de la estabilidad del dólar el año próximo.",f:[["Examedia","https://www.examedia.com.ar/portada/post/88391460"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"La Reserva Federal decide hoy y se espera una suba de tasa",x:"Los mercados daban 95 % de probabilidad a una suba de 0,25 puntos, a 4,00–4,25 %, anunciada a las 16:00 de Argentina. El bono a 10 años de EE.UU. ronda el 5 %. Wall Street se movió con cautela.",i:"Tasas más altas en EE.UU. suelen mantener altos los rendimientos de las cuentas e inversiones en dólares. A la vez fortalecen el dólar en el mundo y encarecen la deuda de países como Argentina.",f:[["Yahoo Finance","https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"],["Economies.com","https://www.economies.com/investing/commodities/gold/gold-oil-and-bitcoin-today-9-december-2026-fed-decision-at-19-00-gmt-209"]]},
+   {t:"Nvidia, contra el reloj con su informe a la SEC",x:"Hoy vence el plazo extra de cinco días que Nvidia pidió para presentar su informe trimestral (10-Q) al regulador de EE.UU. La empresa reconoció debilidades en sus controles internos, aunque dice que no causaron errores en las cuentas ya publicadas. Si vuelve a incumplir, peligra su plan de recompra de acciones de más de US$ 200.000 millones. La acción se movía entre −0,8 % y +2,6 % según la hora, cerca de US$ 130, y Canaccord le puso un precio objetivo de US$ 180.",i:"Nvidia es la empresa que más pesa en el Nasdaq y en el boom de la inteligencia artificial: si tropieza, arrastra a toda la bolsa de EE.UU. y a los CEDEARs que se compran en Argentina.",f:[["Investing.com","https://es.investing.com/news/stock-market-news/nvidia-hoy-vence-el-plazo-del-10q-y-el-mercado-en-vilo-3958789"],["Rankia","https://www.rankia.com/blog/bolsa-al-dia/7583197-nvidia-cuentas-10q-retraso-acciones"],["Yahoo Noticias","https://es-us.noticias.yahoo.com/wall-street-avanza-nvidia-sube-162641903.html"]]},
+   {t:"Bitcoin rebota 7 % tras su peor nivel en casi tres años",x:"Llegó a US$ 41.000 el fin de semana y volvió cerca de US$ 50.000. El oro sigue alto, cerca de US$ 3.800 la onza, y el petróleo WTI en US$ 83.",i:"Las cripto siguen muy volátiles; el USDT, en cambio, sigue atado al dólar.",f:[["Yahoo Finance","https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"Cuántos son: 6 de cada 10 trabajadores tienen sueldo fijo",x:"Según el INDEC (EPH, 2.º trimestre 2026), en las ciudades hay 13,6 millones de ocupados. El 70,5 % son asalariados (9,6 millones): de ellos, el 62,1 % está en blanco (unos 6 millones, el 44 % de todos los que trabajan) y el 37,9 % en negro (3,6 millones, el 27 %). El 25,5 % trabaja por cuenta propia y el 3,5 % son patrones. El 15,5 % trabaja para el Estado. La desocupación es 7,9 % y la informalidad total 45 %, la más alta del último año.",i:"Son la mayoría de los que ahorran: cuando el sueldo en pesos alcanza menos, se compran menos dólares para ahorrar y algunos venden los que tienen para llegar a fin de mes.",f:[["INDEC, EPH 2.º trimestre 2026","https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf"]]},
+   {t:"Los sueldos en blanco empatan con la inflación en 2026, pero pierden en el año",x:"Según el índice de salarios del INDEC (septiembre 2026), los sueldos registrados subieron 23,8 % en el año, casi lo mismo que los precios (≈ 23,6 %). Los privados en blanco quedaron un poco atrás (22,7 %) y los estatales adelante (26,0 %). Pero en 12 meses los registrados subieron 31,2 % contra una inflación cercana a 33 %: perdieron algo de poder de compra. En septiembre subieron 1,9 %, igual que los precios.",i:"Con el dólar subiendo cerca de 2 % por mes y los sueldos siguiendo a la inflación, un sueldo en pesos compra más o menos los mismos dólares mes a mes; si las paritarias se atrasan, compra menos.",f:[["INDEC, Índice de salarios septiembre 2026","https://www.indec.gob.ar/uploads/informesdeprensa/salarios_11_2682D43EDD23.pdf"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"Inflación de noviembre: 1,10 %; en el año ya va 7,20 %",x:"Según el INE, los precios subieron 1,10 % en noviembre y 7,83 % en los últimos 12 meses. Lo que más subió fue la comida: pollo, pan, cebolla, papa y carne. Cobija tuvo la suba más alta (3,42 %). El Banco Central proyecta 9,2 % para todo 2026 y el presupuesto 2027 del Gobierno supone 10,7 % para el año que viene.",i:"Con precios subiendo cerca de 1 % por mes, la gente en Bolivia busca protegerse en dólares o USDT: más demanda de divisas y presión sobre el paralelo.",f:[["Opinión","https://www.opinion.com.bo/pais/inflacion-noviembre-fue-110-acumulada-llega-720/202612031923401000060.html"],["Unitel","https://unitel.bo/noticias/seguridad/inflacion-acumulada-en-bolivia-alcanza-el-720-entre-enero-y-noviembre-de-2026-CG25320543"]]},
+   {t:"Sueldos: el mínimo es Bs 3.300 y se define en 2027 si sube",x:"El salario mínimo subió 20 % en enero de 2026, de Bs 2.750 a Bs 3.300, para el sector público y privado. La COB reclama una reposición porque dice que el aumento no compensa lo que se perdió. A fin de año habrá una mesa entre Gobierno, empresarios y trabajadores para decidir el aumento de 2027. Con 7,8 % de inflación en 12 meses, el mínimo todavía le gana a los precios por unos puntos, pero con el subsidio a los combustibles en retirada esa ventaja se puede achicar.",i:"Bs 3.300 son unos US$ 275 al paralelo de hoy. Si los sueldos se atrasan frente a la inflación, la gente tiene menos para ahorrar en dólares.",f:[["Unitel","https://television.unitel.bo/portada/noticias/decreto-el-salario-minimo-sube-a-bs-3300-su-aplicacion-es-obligatoria-y-rige-desde-el-2-de-enero-de-2026-CM18639182"],["El Deber","https://eldeber.com.bo/pais/cob-pretende-nuevo-incremento-salarial-menos-cinco-meses_1774800989"],["eju.tv","https://eju.tv/2026/04/el-salario-minimo-subio-de-bs-355-a-bs-3-300-en-26-anos-pero-el-boliviano-sigue-con-bajo-poder-adquisitivo/"]]},
+   {t:"Rebaja temporal del diésel a Bs 17,90 y fin del paro de transporte",x:"Tras nueve días de paros y bloqueos, el Gobierno y los transportistas acordaron bajar el diésel por tres meses; había llegado a Bs 20,57 en noviembre. La gasolina sigue subsidiada.",i:"Alivia fletes y precios en el corto plazo, pero la rebaja vence alrededor de marzo.",f:[["Local 10","https://www.local10.com/espanol/2026/12/09/gobierno-de-bolivia-acuerda-rebaja-temporal-del-diesel-y-se-reanuda-el-transporte-en-la-paz/"],["La Razón","https://larazon.bo/economia-y-empresa/2026/12/08/el-presidente-atribuye-el-precio-del-diesel-a-conflictos-internacionales-y-defiende-ajustes/"]]},
+   {t:"Acuerdo con el FMI: sin subsidio a combustibles desde 2027",x:"Bolivia se comprometió a eliminarlo dentro de un programa de US$ 1.900 millones. El FMI prevé 12,7 % de inflación en 2026 y un tercer año de recesión. La deuda con proveedores de combustible ronda los US$ 800 millones.",i:"Sin subsidio, los combustibles y el transporte en Bolivia subirían en 2027.",f:[["Swissinfo","https://www.swissinfo.ch/spa/bolivia-se-compromete-con-el-fmi-a-eliminar-la-subvenci%C3%B3n-al-combustible-desde-2027/92039167"],["El Diario","https://www.eldiario.net/portal/2026/12/08/la-deuda-energetica-agrava-presion-sobre-finanzas-publicas/"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31 %","23 %"],
+  ["Inflación por mes","1,7 a 1,9 %","1,6 a 2 % en el 1.er semestre"],
+  ["Dólar oficial mayorista","$1.616 (diciembre)","$2.028 (diciembre)"],
+  ["Crecimiento de la economía","0,6 a 0,8 %","1,7 a 1,8 %"],
+  ["Inflación Bolivia","9,2 % (Banco Central) · 12,7 % (FMI)","10,7 % (presupuesto 2027)"]
+ ]},
+ proynote:"Argentina: REM del BCRA (noviembre 2026) y JP Morgan. Bolivia: Banco Central de Bolivia, FMI y proyecto de Presupuesto 2027.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial está en 1650 pesos para la venta, el blue en 1675 y el USDT cerca de 1749. En Bolivia, el oficial en 12,08 bolivianos y el paralelo en 12. El riesgo país está en 906 puntos y el Merval subía 1,2 por ciento. En el mundo, el S&P 500 está en 7257 puntos, el oro en 3809 dólares la onza, el petróleo en 83 dólares y el bitcoin cerca de 50 mil.",
+ perspectivas:[
+  {p:"Próximas semanas",t:"Dólar tranquilo en diciembre: con el aguinaldo y las fiestas, la gente necesita pesos y suele vender dólares. La inflación de noviembre probablemente dé menos de 2 %, lo que ayudaría a bajar un poco el riesgo país."},
+  {p:"Primer semestre 2027",t:"Lo más probable es que los precios sigan subiendo cerca de 1,6 a 2 % por mes y el dólar acompañe de a poco, unos 2 % por mes. La economía seguiría floja, con consumo débil. El punto a mirar son los vencimientos de deuda de enero y julio: si se pagan sin sobresaltos, el riesgo país puede bajar."},
+  {p:"Segundo semestre 2027",t:"Año de elecciones. Es probable que el dólar se ponga nervioso entre julio y octubre, como pasó en otras elecciones: suele subir el blue y el USDT, y la brecha se agranda. Es el período de más riesgo y también de más movimiento para quien trabaja con cambio."},
+  {p:"Sueldos en pesos",t:"Si la inflación sigue bajando hacia 1,5 a 2 % por mes, los sueldos en blanco probablemente sigan empatando con los precios, sin ganar mucho. El riesgo está en tres cosas: que se pierdan empleos por la economía floja (la informalidad ya subió a 45 %), que las paritarias se atrasen y que antes de las elecciones haya un salto del dólar que suba los precios más rápido que los sueldos."},
+  {p:"Mundo",t:"Con tasas altas en Estados Unidos y el bono a 10 años cerca de 5 %, el dólar sigue fuerte en el mundo. Eso le pone presión a monedas como el peso argentino y el boliviano y encarece el crédito para los países emergentes. El oro alto muestra que los inversores buscan refugio."},
+  {p:"Bolivia",t:"Si se cumple el acuerdo con el FMI y se elimina el subsidio a los combustibles en 2027, es probable que suban el transporte y los precios, con más conflictos sociales como el paro de este mes."}
+ ],
+ agenda:[
+  ["Hoy 16:00","Decisión de tasa de la Reserva Federal de EE.UU."],
+  ["Mar 15/12","INDEC publica la inflación de noviembre (16:00)"],
+  ["Principios de enero","Nueva encuesta REM del Banco Central"],
+  ["Enero 2027","Empiezan los vencimientos de deuda de 2027"],
+  ["≈ Marzo 2027","Vence la rebaja temporal del diésel en Bolivia"],
+  ["Octubre 2027","Elecciones en Argentina"]
+ ]
+}
+];
+
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function rich(node,s){ // solo marca <up>…</up> / <down>…</down>, el resto como texto
+  s.split(/(<up>.*?<\/up>|<down>.*?<\/down>)/).forEach(p=>{
+    const m=p.match(/^<(up|down)>(.*)<\/\1>$/);
+    if(m){node.appendChild(el('span',m[1],m[2]))}else if(p){node.appendChild(document.createTextNode(p))}
+  });return node}
+function render(ed){
+  $('resumen').textContent=ed.titulo+' · '+ed.hora+'. '+ed.resumen;
+  const b=$('board');b.replaceChildren();
+  ed.tablero.forEach(x=>{
+    if(x.g){b.appendChild(el('div','grp kicker',x.g));return}
+    const t=el('div','t');t.append(el('span','kicker',x.k),el('span','v',x.v),rich(el('span','d'),x.d));b.appendChild(t)});
+  $('boardnote').textContent=ed.boardnote;
+  const l=$('lights');l.replaceChildren();
+  ed.alertas.forEach(a=>{const d=el('div','light '+a.e);d.append(el('span','pill',a.t),el('strong',null,a.n),el('span','v',a.v),el('span','src',a.u));l.appendChild(d)});
+  const n=$('news');n.replaceChildren();
+  ed.secciones.forEach(s=>{const sec=el('div','sec');sec.appendChild(el('h2',null,s.s));
+    s.items.forEach(it=>{const d=el('article','item');d.append(el('h3',null,it.t),el('p',null,it.x));
+      const imp=el('p','imp');imp.append(el('b',null,'Por qué te importa: '),document.createTextNode(it.i));d.appendChild(imp);
+      const src=el('p','src');src.appendChild(document.createTextNode('Fuente: '));
+      it.f.forEach((f,i)=>{if(i)src.appendChild(document.createTextNode(' · '));
+        if(/^https:\/\//.test(f[1])){const a=el('a',null,f[0]);a.href=f[1];a.target='_blank';a.rel='noopener';src.appendChild(a)}else src.appendChild(document.createTextNode(f[0]))});
+      d.appendChild(src);sec.appendChild(d)});
+    n.appendChild(sec)});
+  const t=$('proy');t.replaceChildren();const hr=el('tr');ed.proy.cols.forEach(c=>hr.appendChild(el('th',null,c)));const th=el('thead');th.appendChild(hr);t.appendChild(th);
+  const tb=el('tbody');ed.proy.rows.forEach(r=>{const tr=el('tr');r.forEach((c,i)=>tr.appendChild(el('td',i?'n':null,c)));tb.appendChild(tr)});t.appendChild(tb);
+  $('proynote').textContent=ed.proynote;
+  const ag=$('agenda');ag.replaceChildren();ed.agenda.forEach(a=>{const li=el('li');li.append(el('span','f',a[0]),el('span',null,a[1]));ag.appendChild(li)});
+}
+function renderPersp(ed){const p=$('persp');p.replaceChildren();(ed.perspectivas||[]).forEach(x=>{const d=el('div','p');d.append(el('span','pl',x.p),el('span',null,x.t));p.appendChild(d)})}
+
+// ---------- noticiero en video ----------
+const plain=s=>s.replace(/<\/?(up|down)>/g,'');
+const COL={ok:'#4cc38a',warn:'#f0b35a',bad:'#ff7b6b'};
+function vfade(stage){requestAnimationFrame(()=>stage.querySelectorAll('.vf').forEach((e,i)=>setTimeout(()=>e.classList.add('on'),i*400)))}
+function escenas(ed){
+  const S=[];
+  S.push({tit:"Portada",voz:"Pulso Económico. "+ed.titulo+". "+ed.resumen,build(st){const c=el('div','vcol');c.append(el('span','vk vf','Pulso Económico'),el('h3','vh vf',ed.titulo),el('p','vp vf',ed.resumen));st.appendChild(c)}});
+  S.push({tit:"Los números del día",voz:ed.voz_tablero||"Los números del día.",build(st){const c=el('div','vcol');c.appendChild(el('span','vk vf','Los números del día'));const g=el('div','vgrid vf');
+    ed.tablero.filter(x=>!x.g).slice(0,12).forEach(x=>{const t=el('div','vt');t.append(el('span','k',x.k),el('span','v',x.v));g.appendChild(t)});c.appendChild(g);st.appendChild(c)}});
+  ed.secciones.forEach(s=>s.items.forEach(it=>S.push({tit:s.s,voz:s.s+". "+it.t+". "+it.x+" Por qué te importa: "+it.i,build(st){const c=el('div','vcol');
+    const imp=el('div','vimp vf');imp.append(el('b',null,'Por qué te importa: '),document.createTextNode(it.i));
+    c.append(el('span','vk vf',s.s),el('h3','vh vf',it.t),el('p','vp vf',it.x),imp);st.appendChild(c)}})));
+  S.push({tit:"Señales de alarma",voz:"Señales de alarma. "+ed.alertas.map(a=>a.n+": "+a.v+". "+a.t+".").join(' '),build(st){const c=el('div','vcol');c.appendChild(el('span','vk vf','Señales de alarma'));
+    ed.alertas.forEach(a=>{const r=el('div','vp vf');const d=el('span','vdot');d.style.background=COL[a.e];r.append(d,el('b',null,a.n+': '),document.createTextNode(a.v+' · '+a.t));c.appendChild(r)});st.appendChild(c)}});
+  (ed.perspectivas||[]).forEach(x=>S.push({tit:"Qué puede pasar",voz:"Qué puede pasar. "+x.p+". "+x.t,build(st){const c=el('div','vcol');c.append(el('span','vk vf','Qué puede pasar'),el('h3','vh vf',x.p),el('p','vp vf',x.t));st.appendChild(c)}}));
+  S.push({tit:"Cierre",voz:"Eso es todo por hoy. Recuerda que esto es un resumen de noticias y escenarios, no un consejo de inversión. Mañana te traigo la próxima edición.",build(st){const c=el('div','vcol');c.append(el('h3','vh vf','Eso es todo por hoy'),el('p','vp vf','Resumen de noticias y escenarios, no un consejo de inversión. Las ediciones anteriores quedan en el selector de arriba.'));st.appendChild(c)}});
+  return S;
+}
+let SC=[],cur=0,playing=false,voiceOn=true,tts=null,raf=0,runId=0,rate=1,lock=null;
+const webTTS=(()=>{if(!('speechSynthesis' in window))return null;let r=1,cur=null;
+function voice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/Paulina/i.test(v.name))||vs.find(v=>/^es[-_](MX|US|419|AR|BO)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null}
+return{speak(text,o={}){speechSynthesis.cancel();const parts=text.match(/[^.!?]+[.!?]*\s*/g)||[text];const token=cur={};
+ return new Promise((res,rej)=>{let i=0;const next=()=>{if(token!==cur)return rej({code:'stopped'});if(i>=parts.length)return res();
+  const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='es-MX';const v=voice();if(v)u.voice=v;u.rate=o.rate||r;
+  u.onend=next;u.onerror=()=>{if(token!==cur)rej({code:'stopped'});else next()};speechSynthesis.speak(u)};next()})},
+ stop(){cur=null;speechSynthesis.cancel()},setRate(x){r=x}}})();
+tts=webTTS;if(!tts)$('voice').hidden=true;
+function vshow(i){cur=i;const s=SC[i],st=$('stage');st.replaceChildren();s.build(st);vfade(st);
+  $('scnum').textContent=(i+1)+' / '+SC.length+' · '+s.tit;$('cap').textContent=s.voz;vbar(0)}
+function vbar(p){$('vbar').style.width=((cur+p)/SC.length*100).toFixed(1)+'%'}
+function stopVoice(){try{tts&&tts.stop()}catch(e){}}
+async function runScene(id){
+  const s=SC[cur],dur=Math.max(5000,s.voz.length*62/rate),t0=performance.now();
+  const anim=new Promise(res=>{const f=now=>{if(id!==runId)return res();const p=Math.min(1,(now-t0)/dur);vbar(p);if(p<1)raf=requestAnimationFrame(f);else res()};raf=requestAnimationFrame(f)});
+  const speech=(voiceOn&&tts)?tts.speak(s.voz,{language:"es",rate}).catch(()=>{}):null;
+  await (speech?Promise.all([speech,new Promise(r=>setTimeout(r,800))]):anim);
+  if(id!==runId)return;
+  if(cur<SC.length-1){vshow(cur+1);runScene(id)}else{playing=false;$('play').textContent='↺ Ver de nuevo'}
+}
+function vgo(i,auto){runId++;cancelAnimationFrame(raf);stopVoice();vshow(Math.max(0,Math.min(SC.length-1,i)));
+  if(auto){if(!aud.paused)aud.pause();playing=true;$('play').textContent='❚❚ Pausa';keepAwake();runScene(runId)}else{playing=false;$('play').textContent='▶ Ver el noticiero'}}
+function pause(){runId++;cancelAnimationFrame(raf);stopVoice();playing=false;$('play').textContent='▶ Seguir';try{lock&&lock.release()}catch(e){};lock=null}
+async function keepAwake(){try{if(!lock&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen')}catch(e){lock=null}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
+$('rate').addEventListener('change',()=>{rate=+$('rate').value;try{tts&&tts.setRate&&tts.setRate(rate)}catch(e){}});
+const vid=document.querySelector('.vid');
+function setFullLabel(){const on=!!document.fullscreenElement||vid.classList.contains('cine');$('full').textContent=on?'✕ Salir':'⛶ Pantalla grande'}
+$('full').addEventListener('click',async()=>{
+  if(document.fullscreenElement){try{await document.exitFullscreen()}catch(e){}return setFullLabel()}
+  if(vid.classList.contains('cine')){vid.classList.remove('cine');return setFullLabel()}
+  try{await vid.requestFullscreen()}catch(e){vid.classList.add('cine')}setFullLabel()});
+document.addEventListener('fullscreenchange',setFullLabel);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&vid.classList.contains('cine')){vid.classList.remove('cine');setFullLabel()}});
+const root=document.documentElement;
+function isDark(){const t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function setThemeLabel(){$('theme').textContent=isDark()?'Modo claro':'Modo oscuro'}
+$('theme').addEventListener('click',()=>{const t=isDark()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('pulso-tema',t)}catch(e){}setThemeLabel()});
+try{const t=localStorage.getItem('pulso-tema');if(t)root.setAttribute('data-theme',t)}catch(e){}
+setThemeLabel();
+$('play').addEventListener('click',()=>{if(playing){pause();return}
+  vgo($('play').textContent.startsWith('↺')?0:cur,true)});
+$('prev').addEventListener('click',()=>vgo(cur-1,playing));
+$('next').addEventListener('click',()=>vgo(cur+1,playing));
+$('voice').addEventListener('click',()=>{voiceOn=!voiceOn;$('voice').textContent='Voz: '+(voiceOn?'sí':'no');$('voice').setAttribute('aria-pressed',voiceOn);if(!voiceOn)stopVoice()});
+const aud=$('aud');
+function loadAudio(ed){
+  if(!ed.audio){$('audbox').hidden=true;aud.removeAttribute('src');return}
+  $('audbox').hidden=false;aud.src=ed.audio;aud.playbackRate=rate;
+  try{if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'Pulso Económico',artist:ed.titulo,album:'Noticiero'})}catch(e){}
+}
+aud.addEventListener('play',()=>{if(playing)pause();aud.playbackRate=rate});
+$('rate').addEventListener('change',()=>{aud.playbackRate=rate});
+function loadEd(ed){render(ed);renderPersp(ed);SC=escenas(ed);vgo(0,false);loadAudio(ed)}
+
+const sel=$('edicion');
+EDICIONES.forEach((e,i)=>{const o=el('option',null,e.titulo);o.value=i;sel.appendChild(o)});
+sel.addEventListener('change',()=>loadEd(EDICIONES[+sel.value]));
+loadEd(EDICIONES[0]);
+</script>
+</body></html>
