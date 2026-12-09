@@ -58,6 +58,9 @@ td.n{font-family:var(--f-num)}
 .agenda .f{font-family:var(--f-num);color:var(--accent);font-size:.9rem}
 @media (max-width:520px){.agenda li{grid-template-columns:1fr;gap:2px} h1{font-size:1.9rem}}
 .note{font-size:.82rem;color:var(--muted);max-width:72ch}
+.archivo{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.archivo a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--fg);text-decoration:none;font-size:.88rem}
+.archivo a[aria-current="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
 /* reproductor de video */
 .vid{display:grid;gap:10px}
 .screen{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--scr-bg);color:var(--scr-fg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -143,6 +146,8 @@ td.n{font-family:var(--f-num)}
   <section><h2>Qué espera el mercado</h2><div class="tbl"><table id="proy"></table></div><p class="note" id="proynote"></p></section>
 
   <section><h2>Agenda</h2><ul class="agenda" id="agenda"></ul></section>
+
+  <section><h2>Ediciones anteriores</h2><p class="note">Cada día se agrega una edición nueva. Toca una fecha para ver sus noticias, su video y su audio.</p><ul class="archivo" id="archivo"></ul></section>
 
   <p class="note">Resumen preparado con inteligencia artificial a partir de noticias públicas. No es asesoramiento financiero. Cada edición queda guardada en el selector de arriba.</p>
 </div>
@@ -367,7 +372,11 @@ function loadEd(ed){render(ed);renderPersp(ed);SC=escenas(ed);vgo(0,false);loadA
 
 const sel=$('edicion');
 EDICIONES.forEach((e,i)=>{const o=el('option',null,e.titulo);o.value=i;sel.appendChild(o)});
-sel.addEventListener('change',()=>loadEd(EDICIONES[+sel.value]));
-loadEd(EDICIONES[0]);
+function idxFromHash(){const h=decodeURIComponent(location.hash.slice(1));const i=EDICIONES.findIndex(e=>'d'+e.fecha===h);return i<0?0:i}
+function openEd(i){sel.value=i;loadEd(EDICIONES[i]);
+  const ar=$('archivo');ar.replaceChildren();EDICIONES.forEach((e,k)=>{const li=el('li'),a=el('a',null,(k===0?'Hoy · ':'')+e.titulo);a.href='#d'+e.fecha;a.setAttribute('aria-current',k===i?'true':'false');li.appendChild(a);ar.appendChild(li)})}
+sel.addEventListener('change',()=>{location.hash='d'+EDICIONES[+sel.value].fecha});
+window.addEventListener('hashchange',()=>{openEd(idxFromHash());window.scrollTo({top:0,behavior:'smooth'})});
+openEd(idxFromHash());
 </script>
 </body></html>
