@@ -155,6 +155,90 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-10", hora:"09:30", audio:"audio/2026-12-10.mp4", titulo:"Jueves 10 de diciembre de 2026",
+ resumen:"La Reserva Federal de Estados Unidos subió la tasa a 4,00–4,25 % y anticipó que podría subirla dos veces más. Los bonos argentinos aguantaron: el Merval ganó 2,3 % y el riesgo país cerró en 911 puntos. Hoy Wall Street abre en baja a la espera del dato de inflación de noviembre en EE.UU. En Argentina sigue el cruce entre el Gobierno y la UCA por la pobreza, que según la universidad llegó a 43,4 %.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial",v:"$1.600 / $1.650",d:"sin cambios"},
+  {k:"Blue",v:"$1.655 / $1.675",d:"sin cambios"},
+  {k:"USDT",v:"$1.746 / $1.746",d:"brecha con el oficial 6 %"},
+  {k:"Mayorista",v:"$1.625",d:"el Banco Central compró US$ 65 millones"},
+  {g:"Dólar en Bolivia (compra / venta)"},
+  {k:"Oficial",v:"Bs 12,05",d:"<down>−0,2 %</down> frente a ayer (12,08)"},
+  {k:"Paralelo",v:"Bs 11,93 / 11,96",d:"por debajo del oficial"},
+  {k:"USDT",v:"Bs 11,95 / 11,99",d:"estable"},
+  {k:"Inflación Bolivia",v:"1,10 % (nov.)",d:"7,83 % en 12 meses"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"911 pb",d:"subió 13 puntos tras la Fed; −7,5 % en diciembre"},
+  {k:"Merval",v:"+2,3 %",d:"+3 % medido en dólares"},
+  {k:"Inflación octubre",v:"2,2 %",d:"33,1 % en 12 meses; noviembre sale el 15/12"},
+  {g:"Mundo"},
+  {k:"Tasa de la Fed",v:"4,00–4,25 %",d:"<up>+0,25</up>, decisión unánime"},
+  {k:"S&P 500",v:"7.258",d:"cierre del miércoles, casi sin cambio; hoy futuros −0,8 %"},
+  {k:"Nasdaq",v:"24.063",d:"cierre del miércoles +0,16 %; hoy futuros −1,2 %"},
+  {k:"Bitcoin",v:"≈ US$ 48.600",d:"según un solo reporte"}
+ ],
+ boardnote:"Dólares: datos propios de las 09:17. Mercados: cierres del miércoles 9 y futuros de la mañana del jueves. Hoy no encontré precios confiables del petróleo y el oro, por eso no figuran.",
+ alertas:[
+  {n:"Riesgo país",v:"911 puntos",u:"Alarma si pasa de 1.000 varios días",e:"warn",t:"Atención"},
+  {n:"Brecha blue / oficial",v:"1,5 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Tasas en EE.UU.",v:"Subieron a 4,00–4,25 %",u:"Dólar fuerte y crédito caro para emergentes",e:"warn",t:"Atención"},
+  {n:"Pobreza (UCA)",v:"43,4 % (3.er trimestre)",u:"Subió 7,1 puntos en un año",e:"bad",t:"Débil"}
+ ],
+ secciones:[
+  {s:"Argentina · Economía",items:[
+   {t:"El Banco Central compró US$ 65 millones y el dólar sigue quieto",x:"El dólar mayorista cerró en $1.625, el oficial minorista en $1.650 y el blue en $1.675. El MEP rondó los $1.662. El Banco Central volvió a comprar dólares, lo que ayuda a sumar reservas.",i:"Con el blue y el oficial casi iguales, no hay ganancia en pasar de uno a otro. El USDT sigue unos 4 % por encima del blue.",f:[["El Argentino Diario","https://elargentinodiario.com.ar/zona-destacada/09/12/2026/dolar-tras-el-feriado-oficial-a-1-650-blue-a-1-675-y-riesgo-pais-sobre-900/"],["Diario Neuquino","https://diarioneuquino.com.ar/los-bonos-argentinos-resistieron-la-suba-de-tasas-de-la-fed-el-merval-gano-23-y-el-riesgo-pais-cerro-en-911-puntos/"]]},
+   {t:"La UCA midió 43,4 % de pobreza y el Gobierno cuestiona el dato",x:"Según el Observatorio de la Deuda Social de la UCA, la pobreza por ingresos llegó a 43,4 % en el tercer trimestre de 2026: subió 7,1 puntos en un año. La indigencia pasó de 6,8 % a 9,8 %. El dato está 11 puntos por encima del último del INDEC. Milei y Santiago Caputo criticaron la medición; la UCA la defendió y pidió actualizar la metodología del INDEC.",i:"Dos mediciones muy distintas: el INDEC muestra que la pobreza baja y la UCA que sube. Lo seguro es que el consumo sigue débil.",f:[["Perfil","https://www.perfil.com/economia/la-uca-confirmo-que-la-pobreza-salto-al-434-y-se-acerco-a-los-niveles-previos-a-milei-a9hNv0d5RrLu"],["Infobae","https://www.infobae.com/politica/2026/12/09/en-medio-del-cruce-entre-el-gobierno-y-la-uca-por-la-pobreza-un-politologo-advirtio-sobre-el-deterioro-social/"]]}
+  ]},
+  {s:"Argentina · Política",items:[
+   {t:"Milei celebró la nueva Carta Orgánica del Banco Central",x:"El Presidente encabezó un acto en el Banco Central por la ley que le prohíbe prestarle plata al Gobierno (lo explicamos ayer con una tabla). Karina Milei y Santiago Caputo se mostraron juntos antes del acto, después de semanas de tensión interna.",i:"La ley busca que la emisión para financiar al Gobierno no vuelva, aunque cambie el gobierno en 2027.",f:[["La Nación","https://www.lanacion.com.ar/politica/javier-milei-y-sus-medidas-en-vivo-el-mandatario-dijo-que-la-medicion-de-la-pobreza-de-la-uca-es-un-nid09122026/"]]},
+   {t:"Milei dice que ganará en primera vuelta en 2027",x:"Saludó a militantes de Las Fuerzas del Cielo, el grupo cercano a Santiago Caputo, y aseguró que La Libertad Avanza ganará las presidenciales en primera vuelta. También participará del congreso de La Libertad Avanza bonaerense en Pilar.",i:"La campaña de 2027 ya empezó; los años electorales suelen traer nervios con el dólar antes de la votación.",f:[["Perfil","https://www.perfil.com/politica/milei-respaldo-a-las-fuerzas-del-cielo-y-aseguro-que-ganara-en-primera-vuelta-a0aah3L9rVAZ"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"Los bonos aguantaron la suba de la Fed: Merval +2,3 %, riesgo país 911",x:"Aunque la Reserva Federal subió la tasa, las acciones argentinas ganaron 2,3 % en pesos y 3 % en dólares. El riesgo país subió 13 puntos, de 898 a 911, pero en diciembre acumula una baja de 7,5 %. Algunas fuentes mezclan cierres de distintos días, así que las cifras pueden variar un poco.",i:"Que los bonos resistan una suba de tasas en EE.UU. es una buena señal para conseguir crédito y pagar los vencimientos de 2027.",f:[["Diario Neuquino","https://diarioneuquino.com.ar/los-bonos-argentinos-resistieron-la-suba-de-tasas-de-la-fed-el-merval-gano-23-y-el-riesgo-pais-cerro-en-911-puntos/"],["Noticias Argentinas","https://noticiasargentinas.com/economia/dolar-en-calma-y-baja-el-riesgo-pais-en-la-reapertura-de-los-mercados_a6b1959024c6370a7601b7509"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"La Fed subió la tasa y anticipa dos subas más",x:"La Reserva Federal, presidida por Kevin Warsh, subió la tasa 0,25 puntos por unanimidad, a 4,00–4,25 %: es la segunda suba de 2026. Sus proyecciones muestran unas dos subas más. Espera una inflación de 2,4 % el año que viene. El informe de empleo de noviembre mostró 6.000 puestos menos. Donald Trump había pedido bajar las tasas.",i:"Tasas más altas en EE.UU. mantienen altos los rendimientos de las cuentas e inversiones en dólares, pero fortalecen el dólar en el mundo y encarecen la deuda de Argentina.",f:[["CNBC","https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html"],["Yahoo Finanzas","https://es-us.finanzas.yahoo.com/noticias/fed-sube-tasas-cuarto-punto-191400568.html"],["La Tercera","https://www.latercera.com/pulso/noticia/wall-street-cae-tras-alza-de-tasas-fed-dato-de-inflacion/"]]},
+   {t:"Wall Street abre en baja antes del dato de inflación",x:"El miércoles el S&P 500 cerró casi sin cambio (7.258) y el Nasdaq subió 0,16 %. Hoy los futuros caen: el Nasdaq 100 cerca de 1,2 % y el S&P 500 cerca de 0,8 %. Pesan la inflación de noviembre que se publica hoy y la pausa de Nscale, una empresa de centros de datos respaldada por Nvidia, en un gran proyecto en Virginia Occidental por falta de financiamiento.",i:"Si la inflación de EE.UU. da alta, aumentan las chances de más subas de tasa y de caídas en las acciones tecnológicas.",f:[["TipRanks","https://www.tipranks.com/news/stock-market-today-dec-10-futures-jittery-ahead-of-november-cpi-data"],["Eurasia Business News","https://eurasiabusinessnews.com/2026/12/10/stock-market-today-december-10-2026-stocks-set-to-open-lower-as-nscale-pause-rattles-ai-trade/"]]},
+   {t:"Nu anuncia una recompra de acciones de US$ 2.000 millones",x:"Nu Holdings (Nubank) aprobó recomprar acciones propias por hasta US$ 2.000 millones hasta fin de 2027, en su primer Día del Inversor. La acción subió entre 6 % y 7 % el miércoles, cerca de US$ 12. Tiene 143 millones de clientes y ganó US$ 1.100 millones en el tercer trimestre. Quiere llegar a más de 100 países.",i:"Es una señal de que la empresa está sólida y tiene ganancias. Para quien usa su cuenta, no cambia el rendimiento.",f:[["GuruFocus","https://www.gurufocus.com/news/9247907/why-nu-holdings-nu-stock-is-up-today-2-billion-buyback-authorization"],["TipRanks","https://www.tipranks.com/news/company-announcements/nu-holdings-approves-new-2-billion-share-repurchase-program"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"Qué aumentos llegan en diciembre",x:"Empleados de Comercio cobran el último tramo de 1,9 % y siguen los $120.000 no remunerativos. Seguridad privada suma 4,01 % y $120.000. El personal de casas particulares tiene 1,7 % y los estatales nacionales, 1,5 %. El salario mínimo es de $406.400. La mayoría de los gremios ajusta según la inflación del INDEC.",i:"Con la inflación de octubre en 2,2 %, aumentos de 1,5 a 1,9 % quedan apenas por debajo: los sueldos empatan o pierden un poco.",f:[["Los Andes","https://www.losandes.com.ar/economia/paritarias-diciembre-2026-que-sindicatos-tienen-aumentos-y-bonos-confirmados-n6016237"],["iProfesional","https://www.iprofesional.com/management/470595-uno-por-uno-los-gremios-que-cobraran-aumento-de-sueldo-en-diciembre-2026"],["Claria Legal","https://clarialegal.com.ar/valores-vigentes"]]},
+   {t:"Los sueldos en blanco subieron 2 % en septiembre",x:"El RIPTE, que mide el sueldo promedio de los trabajadores en blanco, subió 2,00 % en septiembre y 30,3 % en 12 meses. La inflación de 12 meses a octubre fue 33,1 %.",i:"En un año, los sueldos en blanco quedaron unos 3 puntos por debajo de los precios.",f:[["Claria Legal","https://clarialegal.com.ar/valores-vigentes"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"El dólar oficial baja a Bs 12,05 y el paralelo sigue por debajo",x:"El Banco Central de Bolivia, que maneja un tipo de cambio flexible desde junio, bajó el oficial de 12,08 a 12,05. El paralelo está en 11,93 / 11,96 y el USDT en 11,95 / 11,99: los dos, por debajo del oficial.",i:"Que el paralelo esté por debajo del oficial muestra que hoy no faltan dólares en la calle.",f:[["Red Uno","https://www.reduno.com.bo/economia/como-se-mueve-el-dolar-en-bolivia-revisa-los-valores-de-este-martes-20261208061159"]]},
+   {t:"El paro de transporte pierde fuerza, pero siguen bloqueos",x:"Aunque el Gobierno acordó bajar el diésel por tres meses, parte de los choferes mantiene sus reclamos contra el Decreto 5716 y persisten algunos bloqueos.",i:"Mientras haya bloqueos, pueden faltar productos y subir precios en algunas ciudades.",f:[["EJU","https://eju.tv/2026/12/agenda-informativa-el-paro-del-transporte-pierde-fuerza-pero-persisten-los-bloqueos-buscan-a-siete-desaparecidos-en-el-rio-beni/"]]},
+   {t:"El salario mínimo de Bs 3.300 se revisa a fin de año",x:"El mínimo subió 20 % en 2026, de Bs 2.750 a Bs 3.300. El presidente Rodrigo Paz dijo que se revisará con la inflación real; en 12 meses va 7,83 %.",i:"Bs 3.300 son unos US$ 275 al oficial de hoy.",f:[["El Deber","https://eldeber.com.bo/pais/bolivia-toco-fondo-no-va-quedar-ahi-paz-levanta-subsidios-sube-salario-minimo-bs-3-300_1766028232"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31 %","23 %"],
+  ["Dólar oficial mayorista","$1.616 (diciembre)","$2.028 (diciembre)"],
+  ["Tasa de la Fed","4,00–4,25 %","dos subas más en las proyecciones"],
+  ["Inflación EE.UU.","—","2,4 % (proyección de la Fed)"],
+  ["Inflación Bolivia","9,2 % (Banco Central) · 12,7 % (FMI)","10,7 % (presupuesto 2027)"]
+ ]},
+ proynote:"Argentina: REM del BCRA (noviembre 2026). EE.UU.: proyecciones de la Reserva Federal del 9/12. Bolivia: Banco Central de Bolivia, FMI y Presupuesto 2027.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial está en 1650 pesos para la venta, el blue en 1675 y el USDT cerca de 1746. En Bolivia, el oficial bajó a 12,05 bolivianos y el paralelo está en 11,96. El riesgo país cerró en 911 puntos y el Merval ganó 2,3 por ciento. En Estados Unidos, la Reserva Federal subió la tasa a entre 4 y 4,25 por ciento, y el bitcoin ronda los 48 mil 600 dólares.",
+ perspectivas:[
+  {p:"Próximas semanas",t:"Dólar tranquilo en diciembre por el aguinaldo y las fiestas. El martes 15 se conoce la inflación de noviembre: si da menos de 2 %, ayudaría a bajar el riesgo país."},
+  {p:"Primer semestre 2027",t:"Con la Fed subiendo tasas, el dólar sigue fuerte en el mundo y el crédito es más caro para Argentina. Los vencimientos de deuda de enero y julio son la prueba clave."},
+  {p:"Segundo semestre 2027",t:"Año de elecciones: es probable que el dólar se ponga nervioso entre julio y octubre, con suba del blue y del USDT."},
+  {p:"Sueldos en pesos",t:"Los aumentos de diciembre, de 1,5 a 1,9 %, quedan cerca de la inflación. Si la inflación baja de 2 %, los sueldos en blanco empatarían; si no, siguen perdiendo un poco."},
+  {p:"Mundo",t:"El mercado mira la inflación de EE.UU. de hoy. Si da alta, refuerza la idea de más subas de tasa y presiona a las acciones tecnológicas, que ya sufren por dudas sobre el financiamiento de la inteligencia artificial."},
+  {p:"Bolivia",t:"Con el paralelo por debajo del oficial, el dólar está tranquilo. El riesgo está en 2027, cuando se elimine el subsidio a los combustibles."}
+ ],
+ agenda:[
+  ["Hoy","Inflación de noviembre en EE.UU."],
+  ["Mar 15/12","INDEC publica la inflación de noviembre (16:00)"],
+  ["Fin de diciembre","Mesa por el salario mínimo 2027 en Bolivia"],
+  ["Enero 2027","Empiezan los vencimientos de deuda de 2027"],
+  ["≈ Marzo 2027","Vence la rebaja temporal del diésel en Bolivia"],
+  ["Octubre 2027","Elecciones en Argentina"]
+ ]
+},
+{
  fecha:"2026-12-09", hora:"16:40", audio:"audio/2026-12-09.mp4", titulo:"Miércoles 9 de diciembre de 2026",
  resumen:"Día tranquilo para el dólar y algo mejor para los mercados argentinos: el riesgo país volvió a la zona de 900 puntos y las acciones de bancos subieron. Afuera, todo gira alrededor de la Reserva Federal de Estados Unidos, que hoy decide si sube la tasa. En Bolivia se destrabó el paro de transporte con una rebaja temporal del diésel.",
  tablero:[
