@@ -155,6 +155,90 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-11", hora:"09:30", audio:"audio/2026-12-11.mp4", titulo:"Viernes 11 de diciembre de 2026",
+ resumen:"Wall Street tuvo su peor día en meses: el S&P 500 y el Nasdaq cayeron cerca de 3 % porque la inflación de EE.UU. siguió en 3,7 % un día después de la suba de tasas de la Fed. En Argentina, el dólar oficial del Banco Nación cerró en $1.655, un récord, y el riesgo país volvió a 923 puntos. El Presupuesto 2027 ya tiene dictamen en el Senado y se votaría el 17. En Bolivia, el dólar oficial bajó a Bs 12,00.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.605 / $1.655",d:"<up>+$5</up>, máximo histórico"},
+  {k:"Blue",v:"$1.650 / $1.670",d:"<down>−$5</down> en la venta"},
+  {k:"USDT",v:"$1.740 / $1.746",d:"brecha con el oficial 5 %"},
+  {k:"Mayorista",v:"≈ $1.628",d:"el Gobierno interviene con instrumentos atados al dólar"},
+  {g:"Dólar en Bolivia (compra / venta)"},
+  {k:"Oficial",v:"Bs 12,00",d:"<down>−0,4 %</down> frente a ayer (12,05)"},
+  {k:"Paralelo",v:"Bs 11,89 / 11,91",d:"por debajo del oficial"},
+  {k:"USDT",v:"Bs 11,92 / 11,96",d:"estable"},
+  {k:"Inflación Bolivia",v:"7,20 % en el año",d:"acumulada a noviembre (INE)"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"≈ 923 pb",d:"<up>+1,1 %</up>; las fuentes dan entre 911 y 923"},
+  {k:"Merval (MSCI)",v:"+1,4 %",d:"en dólares, −0,4 %"},
+  {k:"Inflación octubre",v:"2,2 %",d:"noviembre sale el martes 15/12"},
+  {g:"Mundo"},
+  {k:"S&P 500",v:"7.047",d:"<down>−2,9 %</down>"},
+  {k:"Nasdaq",v:"23.334",d:"<down>−3,0 %</down>"},
+  {k:"Inflación EE.UU.",v:"3,7 % anual",d:"noviembre; −0,1 % en el mes"},
+  {k:"Oro",v:"≈ US$ 3.722",d:"<down>−1,5 %</down>"},
+  {k:"Petróleo Brent",v:"≈ US$ 90",d:"casi sin cambio"},
+  {k:"Bitcoin",v:"debajo de US$ 48.000",d:"−30 % en un mes"}
+ ],
+ boardnote:"Dólares: datos propios de las 09:17. Mercados: cierres del jueves 10. Los medios dan cifras distintas para el riesgo país y el Merval; uso las de Perfil.",
+ alertas:[
+  {n:"Riesgo país",v:"≈ 923 puntos",u:"Alarma si pasa de 1.000 varios días",e:"warn",t:"Atención"},
+  {n:"Brecha blue / oficial",v:"0,9 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Acciones en EE.UU.",v:"S&P 500 −2,9 % en un día",u:"Caídas fuertes suelen arrastrar a los bonos emergentes",e:"warn",t:"Atención"},
+  {n:"Bitcoin",v:"−30 % en un mes",u:"Muy volátil",e:"bad",t:"Débil"}
+ ],
+ secciones:[
+  {s:"Argentina · Economía",items:[
+   {t:"El dólar oficial tocó un récord de $1.655 y el Gobierno redobla la intervención",x:"En el Banco Nación el dólar subió $5 y cerró en $1.605 / $1.655, su máximo nominal. El mayorista terminó cerca de $1.628 y el blue en $1.670. Según TNA, Caputo amplió la intervención con instrumentos atados al dólar oficial, que ya superan los US$ 16.500 millones, mientras el Banco Central compra menos dólares que en meses anteriores.",i:"El oficial, el blue y el USDT siguen muy cerca entre sí: no hay una brecha que aproveche nadie. Que el Gobierno tenga que intervenir más muestra que hay presión sobre el dólar a fin de año.",f:[["El Canciller","https://elcanciller.com/economia/el-dolar-subio--5-en-el-banco-nacion--cerro-a--1-655-y-alcanzo-un-nuevo-maximo-historico_a6b1b0ce1cf5206de8ae7cb74"],["Total News Agency","https://totalnewsagency.com/2026/12/11/caputo-redobla-la-intervencion-para-frenar-al-dolar-ya-supera-los-us16-500-millones/"]]},
+   {t:"Las consultoras esperan cerrar 2026 con 31 % de inflación",x:"Según el relevamiento de expectativas del Banco Central (REM), la inflación de 2026 cerraría en 31,1 % y la de 2027 en 23,2 %. Algunas consultoras creen que en diciembre la inflación de 12 meses podría bajar de 30 %, algo que no pasa desde 2018. El dato de noviembre lo publica el INDEC el martes 15.",i:"Si la inflación de 12 meses baja de 30 %, sería una señal de que los precios se moderan, aunque siguen subiendo cerca de 2 % por mes.",f:[["Página/12","https://www.pagina12.com.ar/2026/12/04/se-espera-mas-inflacion-y-menos-actividad/"],["Ecosistema Startup","https://ecosistemastartup.com/argentina-inflacion-perforaria-el-30-interanual-en-diciembre-2026/"]]}
+  ]},
+  {s:"Argentina · Política",items:[
+   {t:"El Presupuesto 2027 tiene dictamen en el Senado y se votaría el 17",x:"El oficialismo juntó las firmas para llevar el Presupuesto 2027 al recinto del Senado el jueves 17 de diciembre. Como el Senado le hace cambios, después tiene que volver a Diputados. El punto más discutido fue el dinero para las universidades: el Gobierno ofreció 9,3 billones de pesos repartidos en distintos fondos, y las universidades hablaron de avances.",i:"Tener presupuesto aprobado le da al Gobierno más previsibilidad para 2027, un año de elecciones.",f:[["El Destape","https://www.eldestapeweb.com/politica/milei-medidas-gobierno-vivo-hoy-jueves-10-diciembre-2026-ultimas-noticias-anuncios-oficiales-decisiones-politicas-repercusiones-argentina-20261210061155"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"El riesgo país volvió a subir y el Merval ganó 1,4 %",x:"El riesgo país subió 1,1 % y cerró cerca de 923 puntos, según Perfil (otros medios dan entre 911 y 915). El MSCI Merval ganó 1,4 % en pesos, pero medido en dólares bajó 0,4 %. Entre los bonos, subieron el GD30 (+0,9 %) y el AL29 (+0,3 %) y bajaron el AL41 (−1,3 %) y el AE38 (−0,4 %). El Gobierno dio señales de una posible recompra de bonos.",i:"El riesgo país sigue cerca de 900: el mercado todavía duda de que Argentina consiga crédito barato para pagar los vencimientos de 2027.",f:[["Perfil","https://www.perfil.com/economia/el-riesgo-pais-volvio-a-saltar-al-cierre-de-la-jornada-aunque-el-dolar-cerro-con-leves-subas-a5dcU5s4fbtf"],["Examedia","https://www.examedia.com.ar/portada/post/88402056"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"La inflación de EE.UU. siguió en 3,7 % y Wall Street cayó cerca de 3 %",x:"En noviembre los precios bajaron 0,1 % en el mes por la nafta más barata, pero la inflación de 12 meses quedó en 3,7 %. La inflación sin alimentos ni energía fue 2,9 %. Un día después de la suba de tasas, el mercado leyó que la Fed tiene motivos para seguir subiendo: el Dow cayó cerca de 3,1 % (49.149), el S&P 500 2,9 % (7.047) y el Nasdaq 3 % (23.334). Los once sectores del S&P 500 terminaron en baja.",i:"Tasas altas por más tiempo mantienen buenos los rendimientos de las cuentas en dólares, pero encarecen el crédito para Argentina y pueden arrastrar a los bonos.",f:[["GazeWire","https://gazewire.com/economy/capital-markets/us-stocks-slide-as-november-cpi-holds-at-3-7-and-ai-capex-doubts-resurface"],["CBS News","https://www.cbsnews.com/news/stocks-dow-november-inflation-cpi-fed-rate-hikes/"],["Yahoo Finance","https://finance.yahoo.com/economy/policy/articles/us-cpi-falls-november-gas-144324576.html"]]},
+   {t:"Nvidia avisa que a sus socios les cuesta conseguir financiamiento",x:"Nvidia presentó su informe trimestral atrasado y advirtió que las empresas que construyen centros de datos con sus chips tienen problemas para conseguir capital. También mencionó posibles multas por controles de exportación. Eso sumó dudas sobre el gasto en inteligencia artificial.",i:"Las tecnológicas pesan mucho en los índices de EE.UU.: si se frena la inversión en inteligencia artificial, caen las bolsas del mundo.",f:[["XTB","https://www.xtb.com/int/market-analysis/news-and-research/morning-wrap-hawkish-fed-raises-2027-projections-nvidia-report-and-broadcom-results"],["Investing.com","https://investing.com/news/economy-news/asia-markets-stage-relief-rally-as-fed-hikes-nvidia-files-10q-5077961"]]},
+   {t:"Oro, petróleo y bitcoin en baja",x:"El oro cayó 1,5 %, cerca de US$ 3.722 la onza, por el dólar fuerte. El Brent quedó cerca de US$ 90 el barril. El bitcoin bajó de US$ 48.000 y acumula una caída de cerca de 30 % en un mes.",i:"Con tasas que suben, los activos de riesgo como el bitcoin sufren más; el USDT, en cambio, sigue atado al dólar.",f:[["XTB","https://www.xtb.com/int/market-analysis/news-and-research/morning-wrap-hawkish-fed-raises-2027-projections-nvidia-report-and-broadcom-results"],["Yahoo","https://www.yahoo.com/news/articles/asian-shares-fall-tracking-wall-045845268.html"]]},
+   {t:"La acción de Nu devolvió parte de la suba por la recompra",x:"Después de subir a US$ 13,03 el miércoles por la recompra de acciones de US$ 2.000 millones, la acción de Nu Holdings cayó cerca de 6 % el jueves, a unos US$ 12,28. Bank of America bajó su precio objetivo de US$ 12 a US$ 11.",i:"Es el precio de la acción, no las cuentas de los clientes: el rendimiento de esas cuentas no depende de esto.",f:[["StocksToTrade","https://stockstotrade.com/news/nu-holdings-ltd-class-a-nu-news-2026-12-10/"],["24/7 Wall St.","https://247wallst.com/investing/2026/12/10/nubank-stock-jumps-8-5-on-a-2-billion-buyback/"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"Los salarios subieron 1,3 % en septiembre según el INDEC",x:"El índice de salarios del INDEC subió 1,3 % en septiembre y 34,3 % en 12 meses. El RIPTE, que mide los sueldos en blanco, subió 2 % y llegó a $2.022.244. El dato tiene dos meses de atraso: todavía no muestra las paritarias de octubre y noviembre.",i:"En 12 meses el índice general del INDEC le gana a la inflación (33,1 %), pero los sueldos en blanco del RIPTE (30,3 %) quedan por debajo.",f:[["Estudio De Lamo","https://estudiodelamo.com/indice-salarios-argentina/"]]},
+   {t:"Diciembre: aguinaldo y últimos tramos de paritarias",x:"Este mes se paga la segunda cuota del aguinaldo. Empleados de Comercio cobran el último tramo de 1,9 % y los bancarios ajustan 2,2 % atado a la inflación. El salario mínimo es de $406.400.",i:"El aguinaldo da un respiro a fin de año, pero los aumentos mensuales siguen cerca de la inflación.",f:[["Ámbito","https://www.ambito.com/economia/salarios-uno-uno-los-trabajadores-que-cobraran-aumentos-y-bonos-200000-diciembre-n6350515"],["iProfesional","https://www.iprofesional.com/management/470595-uno-por-uno-los-gremios-que-cobraran-aumento-de-sueldo-en-diciembre-2026"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"El dólar oficial baja a Bs 12,00",x:"El oficial bajó de 12,05 a 12,00. El paralelo está en 11,89 / 11,91 y el USDT en 11,92 / 11,96: siguen por debajo del oficial. Según Bloomberg Línea, el boliviano es la moneda que más se depreció frente al dólar en 2026, con 41,5 %, por la menor producción de gas, el déficit y la demanda de dólares para importar combustibles.",i:"Que el paralelo siga por debajo del oficial muestra que hoy no faltan dólares, aunque en el año el boliviano perdió mucho valor.",f:[["El Día","https://eldia.com.bo/2026-11-24/economia/bloomberg-con--4153-el-boliviano-es-el-que-mas-se-deprecio-frente-al-dolar-en-el-2026.html"]]},
+   {t:"La inflación del año ya va 7,20 % y algunos ven hasta 20 %",x:"El INE reportó una inflación acumulada de 7,20 % hasta noviembre. El Banco Central mantiene su proyección de 9,2 % para 2026, pero el economista Fernando Romero cree que podría cerrar entre 17 % y 20 % por la suba del diésel y la depreciación.",i:"Si la inflación se acelera, el salario mínimo de Bs 3.300 pierde poder de compra antes de la revisión de fin de año.",f:[["El Diario","https://www.eldiario.net/portal/2026/11/29/la-estabilidad-economica-esta-lejos-y-la-inflacion-llegara-a-dos-digitos/"],["Bloomberg Línea","https://www.bloomberglinea.com/latinoamerica/bolivia/hasta-cuanto-llegara-la-inflacion-en-bolivia-la-eliminacion-del-subsidio-al-diesel-impacta-las-proyecciones/"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 %","23,2 %"],
+  ["Tasa de la Fed","4,00–4,25 %","dos subas más en las proyecciones"],
+  ["Inflación EE.UU.","3,7 % (noviembre)","2,4 % (proyección de la Fed)"],
+  ["Inflación Bolivia","9,2 % (Banco Central) · 17–20 % (privados)","—"]
+ ]},
+ proynote:"Argentina: REM del BCRA. EE.UU.: dato de inflación del 10/12 y proyecciones de la Reserva Federal. Bolivia: Banco Central de Bolivia y el economista Fernando Romero.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación cerró en 1655 pesos para la venta, un récord; el blue está en 1670 y el USDT cerca de 1746. En Bolivia, el oficial bajó a 12 bolivianos y el paralelo está en 11,91. El riesgo país volvió a cerca de 923 puntos. En Estados Unidos, el S&P 500 cayó 2,9 por ciento y el Nasdaq 3 por ciento, y el bitcoin quedó debajo de los 48 mil dólares.",
+ perspectivas:[
+  {p:"Próximas semanas",t:"El martes 15 se conoce la inflación de noviembre y el jueves 17 el Senado vota el Presupuesto. El dólar oficial está en récord nominal, pero el Gobierno interviene para contenerlo."},
+  {p:"Primer semestre 2027",t:"Con la Fed subiendo tasas y la inflación de EE.UU. en 3,7 %, el dólar sigue fuerte en el mundo y el crédito es caro para Argentina. Los vencimientos de enero y julio son la prueba clave."},
+  {p:"Segundo semestre 2027",t:"Año de elecciones: es probable que el dólar se ponga nervioso entre julio y octubre."},
+  {p:"Sueldos en pesos",t:"El aguinaldo ayuda en diciembre, pero los aumentos de 1,5 a 2,2 % quedan cerca de la inflación mensual: los sueldos en blanco siguen sin recuperar lo perdido."},
+  {p:"Mundo",t:"Tras la caída de ayer, el mercado mira si la Fed vuelve a subir en enero. Las dudas sobre el financiamiento de la inteligencia artificial siguen pesando sobre las tecnológicas."},
+  {p:"Bolivia",t:"El dólar está tranquilo, con el paralelo por debajo del oficial, pero la inflación podría acelerarse por el diésel y la depreciación del año."}
+ ],
+ agenda:[
+  ["Mar 15/12","INDEC publica la inflación de noviembre (16:00)"],
+  ["Jue 17/12","El Senado vota el Presupuesto 2027"],
+  ["Fin de diciembre","Mesa por el salario mínimo 2027 en Bolivia"],
+  ["Enero 2027","Empiezan los vencimientos de deuda de 2027"],
+  ["≈ Marzo 2027","Vence la rebaja temporal del diésel en Bolivia"],
+  ["Octubre 2027","Elecciones en Argentina"]
+ ]
+},
+{
  fecha:"2026-12-10", hora:"09:30", audio:"audio/2026-12-10.mp4", titulo:"Jueves 10 de diciembre de 2026",
  resumen:"La Reserva Federal de Estados Unidos subió la tasa a 4,00–4,25 % y anticipó que podría subirla dos veces más. Los bonos argentinos aguantaron: el Merval ganó 2,3 % y el riesgo país cerró en 911 puntos. Hoy Wall Street abre en baja a la espera del dato de inflación de noviembre en EE.UU. En Argentina sigue el cruce entre el Gobierno y la UCA por la pobreza, que según la universidad llegó a 43,4 %.",
  tablero:[
