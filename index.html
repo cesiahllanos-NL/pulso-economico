@@ -155,6 +155,92 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-12", hora:"09:30", audio:"audio/2026-12-12.mp4", titulo:"Sábado 12 de diciembre de 2026",
+ resumen:"El petróleo cayó cerca de 6 % el viernes, a su nivel más bajo desde agosto, por las señales de que la guerra con Irán podría terminar. Wall Street rebotó apenas (+0,3 % el S&P 500), pero cerró su peor semana en meses. En Argentina, el riesgo país subió a 940 puntos y el blue tocó $1.680, aunque el oficial se quedó en $1.655. En Bolivia, el oficial del Banco Central cerró la semana en Bs 12,00.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.605 / $1.655",d:"sin cambio, sigue en récord"},
+  {k:"Blue",v:"$1.660 / $1.680",d:"<up>+$10</up> en la venta"},
+  {k:"USDT",v:"$1.749 / $1.757",d:"<up>+0,6 %</up>"},
+  {k:"MEP / CCL",v:"$1.661 / $1.764",d:"<up>+0,4 %</up> / <up>+0,5 %</up>"},
+  {k:"Mayorista",v:"$1.629",d:"<up>+$1</up>; techo de la banda $2.004,54"},
+  {g:"Dólar en Bolivia (compra / venta)"},
+  {k:"Oficial (BCB)",v:"Bs 12,00",d:"viernes 11; nuestra fuente marca 11,91 hoy"},
+  {k:"Paralelo",v:"Bs 11,91 / 11,94",d:"<up>+0,3 %</up>"},
+  {k:"USDT",v:"Bs 11,93 / 11,97",d:"estable"},
+  {k:"Diésel",v:"Bs 17,83 por litro",d:"<down>−0,72</down>; la gasolina no cambia"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"940 pb",d:"<up>+17 pb</up>; +1,8 % en la semana"},
+  {k:"Merval (MSCI)",v:"85.534",d:"<up>+0,8 %</up>; en dólares +1,4 %"},
+  {k:"Reservas brutas",v:"US$ 49.682 millones",d:"<up>+US$ 86 millones</up>"},
+  {g:"Mundo"},
+  {k:"S&P 500",v:"7.066",d:"<up>+0,3 %</up>; −3,2 % en la semana"},
+  {k:"Nasdaq",v:"23.588",d:"<up>+1,1 %</up>"},
+  {k:"Dow Jones",v:"48.994",d:"<down>−0,3 %</down>"},
+  {k:"Petróleo WTI / Brent",v:"≈ US$ 77 / 85",d:"<down>−6 %</down>, mínimo desde agosto"},
+  {k:"Oro",v:"≈ US$ 3.748",d:"casi sin cambio"},
+  {k:"Bitcoin",v:"≈ US$ 46.600",d:"<down>−1,5 %</down>"}
+ ],
+ boardnote:"Dólares: datos propios de las 09:17 del sábado. Mercados: cierres del viernes 11. El oro y el bitcoin salen de una sola fuente. Para el oficial de Bolivia, el BCB publicó 12,00 para el viernes; el 11,91 de hoy no está confirmado por el BCB.",
+ alertas:[
+  {n:"Riesgo país",v:"940 puntos",u:"Alarma si pasa de 1.000 varios días",e:"warn",t:"Atención"},
+  {n:"Brecha blue / oficial",v:"1,5 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Acciones en EE.UU.",v:"S&P 500 −3,2 % en la semana",u:"Caídas fuertes suelen arrastrar a los bonos emergentes",e:"warn",t:"Atención"},
+  {n:"Petróleo",v:"−6 % en un día",u:"Baja el costo de la energía, pero golpea a Vaca Muerta",e:"warn",t:"Atención"}
+ ],
+ secciones:[
+  {s:"Argentina · Economía",items:[
+   {t:"El blue subió a $1.680 y el oficial se quedó en récord",x:"El blue subió $10 y cerró en $1.680. El oficial del Banco Nación no se movió de $1.655 y el mayorista sumó $1 hasta $1.629. El MEP terminó en $1.661 y el contado con liquidación en $1.764. Las reservas brutas subieron US$ 86 millones, a US$ 49.682 millones. El techo de la banda cambiaria quedó en $2.004,54, lejos del precio actual.",i:"El blue pasó al oficial, pero la brecha es de solo 1,5 %. El contado con liquidación, que usan las empresas para sacar dólares, es el que más se separa: 6 % arriba del oficial.",f:[["Diario Neuquino","https://diarioneuquino.com.ar/jornada-financiera-el-riesgo-pais-volvio-a-subir-las-acciones-argentinas-repuntaron-y-el-dolar-extendio-su-avance/"],["Examedia","https://www.examedia.com.ar/portada/post/88409239"]]},
+   {t:"El Tesoro renovó 91 % de los vencimientos en pesos",x:"En la licitación del viernes, el Tesoro renovó 91,28 % de la deuda en pesos que vencía. El resto queda en manos de los bancos y el mercado como pesos disponibles, justo cuando las empresas necesitan liquidez para pagar aguinaldos.",i:"Renovar menos de 100 % suele pasar en diciembre: los bancos guardan pesos para la demanda de fin de año.",f:[["Diario El Zonda","https://www.diarioelzondasj.com.ar/economia/subio-el-riesgo-pais-y-el-tesoro-renovo-9128-de-deuda-en-pesos"]]}
+  ]},
+  {s:"Argentina · Política",items:[
+   {t:"Presupuesto 2027: el Senado vota el jueves 17 y Diputados lo cerraría el 22",x:"Con el dictamen firmado, el oficialismo llevará el Presupuesto 2027 al recinto del Senado el jueves 17. El acuerdo con los rectores fija $9,3 billones para las universidades, 26 % más de lo previsto al principio. Si el Senado le hace cambios, Diputados lo trataría el 22 de diciembre. El secretario de Hacienda había advertido que los cambios de Diputados llevaban a un déficit de 0,6 % del PBI en lugar de un superávit de 0,2 %.",i:"El punto a mirar es el equilibrio fiscal: el mercado lo usa como señal de que Argentina podrá pagar su deuda en 2027.",f:[["Forbes Argentina","https://www.forbesargentina.com/today/presupuesto-2027-gobierno-consiguio-dictamen-senado-buscara-aprobarlo-proxima-semana-n104383"],["Ciudadano News","https://ciudadano.news/politica/presupuesto-2027-senado-negociacion-universidades-amenaza-veto-milei-n124666"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"El riesgo país llegó a 940 puntos aunque las acciones subieron",x:"El riesgo país subió 17 puntos y cerró en 940, con una suba de 1,8 % en la semana. El MSCI Merval revirtió una baja de media jornada y terminó con +0,8 % en pesos (85.534 puntos) y +1,4 % en dólares. Una acción del panel llegó a subir 15 %. En lo que va del año, el Merval pierde 20 % en pesos y 30 % en dólares.",i:"Las acciones rebotaron, pero los bonos siguen pesados: el mercado todavía duda de los pagos de deuda de 2027.",f:[["iProfesional","https://www.iprofesional.com/finanzas/471819-el-riesgo-pais-se-acerca-a-los-940-puntos-y-una-accion-del-merval-se-dispara"],["Nuevo Diario","https://nuevodiarioweb.com.ar/el-pais/el-riesgo-pais-llego-a-940-puntos-subio-el-dolar-y-las-acciones-argentinas-cerraron-en-positivo.htm"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"El petróleo cayó 6 % por las señales de paz con Irán",x:"El WTI bajó cerca de 6 %, a unos US$ 77, y el Brent cerró cerca de US$ 85, el nivel más bajo desde agosto. La Cámara de Representantes de EE.UU. aprobó una resolución para retirar las tropas de la guerra con Irán si el Congreso no la autoriza (ahora pasa al Senado), y un cambio de liderazgo en Israel bajó el riesgo de la región. Arabia Saudita además bajó sus precios para Asia.",i:"Petróleo más barato baja los costos de transporte en el mundo, pero hace menos rentable a Vaca Muerta, que es una de las fuentes de dólares de Argentina.",f:[["The Library","https://thelibraryestate.com/futures-options-market-report-oil-settles-about-6-lower-lowest-since-august-as-iran-war-vote-and-israel-leadership-change-strip-out-the-risk-premium-dec-11-2026/"],["AOL","https://www.aol.com/articles/oil-prices-plunge-four-month-153606000.html"]]},
+   {t:"Wall Street rebotó con los chips, pero cerró una semana de −3 %",x:"El viernes el S&P 500 subió 0,3 % (7.066) y el Nasdaq 1,1 % (23.588), con Broadcom arriba casi 9 % por sus resultados. El Dow bajó 0,3 % (48.994) por las petroleras. En la semana, el S&P 500 perdió 3,2 %, el Nasdaq 2,5 % y el Dow 3,5 %, por la suba de tasas de la Fed, la inflación de 3,7 % y las dudas sobre el financiamiento de la inteligencia artificial. La tasa del bono a 10 años quedó cerca de 4,88 %.",i:"Con la tasa a 10 años cerca de 4,9 %, los rendimientos de las cuentas y plazos en dólares siguen altos.",f:[["Yahoo Finance","https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-11-222517190.html"],["CEO Economy","https://ceoeconomy.com/article/nyse-market-close-2026-12-11"],["Vista Global","https://vistapglobal.com/weekly-market-summary-wall-street-ends-a-turbulent-week-as-the-feds-rate-hike-ai-funding-worries-and-an-oil-plunge-dominate-friday-december-11-2026-aglt-amzn-ant-eprx-gme-googl-meta/"]]},
+   {t:"Europa espera otra suba de tasas; China va al revés",x:"Los 73 economistas consultados por Reuters esperan que el Banco Central Europeo suba su tasa de depósito a 2,75 % en su próxima reunión, siguiendo a la Fed. China, en cambio, anunció en su conferencia económica anual que bajará tasas y dará más apoyo fiscal para sostener su economía.",i:"Si los bancos centrales grandes suben tasas a la vez, el dinero se queda en los países ricos y llega menos a mercados como Argentina.",f:[["MCH Market Insights","https://mchmarketinsights.substack.com/p/ecb-set-to-follow-the-fed-and-hike"],["TMGM","https://www.tmgm.com/en/analysis/market-news/article/china-signals-further-monetary-easing-at-central-economic-work-conference-202612101025"]]},
+   {t:"Nu cierra la semana con la recompra en marcha",x:"La acción de Nu Holdings subió 8,5 % el miércoles por la recompra de hasta US$ 2.000 millones, que dura hasta diciembre de 2027, y luego devolvió parte. Needham y Monness Crespi mantienen recomendación de compra, con precios objetivo de US$ 19 y US$ 20. La morosidad de más de 90 días subió a 7 %, que es lo que más preocupa.",i:"El precio de la acción no cambia el rendimiento de las cuentas de los clientes; lo que importa es la solidez del banco.",f:[["24/7 Wall St.","https://247wallst.com/investing/2026/12/10/nubank-stock-jumps-8-5-on-a-2-billion-buyback/"],["Investing.com","https://www.investing.com/news/stock-market-news/nu-holdings-stock-rises-on-2b-share-repurchase-program-launch-5074963"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"El aguinaldo se paga hasta el viernes 18",x:"La segunda cuota del aguinaldo vence el viernes 18 de diciembre y equivale a la mitad del mejor sueldo entre julio y diciembre. En diciembre, Comercio cobra el último tramo de 1,9 %, la UOM un 4 % más un bono de $40.000, el personal doméstico 1,6 %, y la UOCRA no tiene aumento nuevo.",i:"Los aumentos de diciembre van de 0 a 4 % según el gremio: algunos le ganan a la inflación del mes y otros no.",f:[["iProfesional","https://www.iprofesional.com/management/470928-aguinaldo-2026-para-empleados-de-comercio-fecha-limite-y-escalas"],["El Destape","http://www.eldestapeweb.com/economia/paritarias-uom-ultimas-noticias-quedan-escalas-salariales-aguinaldo-diciembre-2026-20261208181119"],["El Cronista","https://www.cronista.com/economia-politica/paritarias-uocra-en-diciembre-2026-cuanto-cobro-este-mes-con-las-escalas-vigentes-y-aguinaldo/"]]},
+   {t:"El desempleo está en 7,9 %",x:"Según el INDEC, la desocupación del segundo trimestre fue de 7,9 %, unas 1,7 millones de personas, y la subocupación de 11,5 %. Hay más gente trabajando, pero crece la informalidad. El dato del tercer trimestre todavía no salió.",i:"Más empleo informal significa menos aportes y sueldos que no siguen las paritarias.",f:[["Notilaboral","https://notilaboral.com/2026/07/tasa-de-desempleo-en-argentina-2026-segun-el-indec/"],["All4Data","https://www.all4data.com.ar/blog/desempleo-sube-con-mas-gente-trabajando/"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"El diésel bajó a Bs 17,83 y terminó el paro del transporte",x:"El presidente Rodrigo Paz informó que el litro de diésel bajó 0,72 bolivianos, a 17,83, y que la gasolina no cambia. Con eso, el Gobierno y el transporte firmaron un acuerdo que terminó nueve días de movilizaciones, aunque en Santa Cruz seguían cinco puntos de bloqueo de sectores que rechazan la fórmula de precios.",i:"Un diésel un poco más barato alivia fletes y alimentos, pero el precio sigue atado al dólar: si el oficial sube, el diésel también.",f:[["Prensa Latina","https://prensa-latina.cu/2026/12/10/presidente-boliviano-encomia-disminucion-de-precio-de-diesel"],["El Deber","https://eldeber.com.bo/pais/bloqueos-diesel-gasolina-no-ha-tocado-hay-encarar-ano-nuevo-voluntad-pide-presidente-paz_1796953396"]]},
+   {t:"El dólar oficial bajó tres días seguidos y quedó en Bs 12,00",x:"Después de tocar 12,10 el día 8, el tipo de cambio oficial del Banco Central bajó tres días seguidos y quedó en 12,00 el viernes. El paralelo y el USDT siguen apenas por debajo, cerca de 11,94 y 11,97.",i:"El dólar está tranquilo esta semana, pero los analistas advierten presión en 2027 por la quita de subsidios a los combustibles.",f:[["Red Uno","https://www.reduno.com.bo/economia/el-tipo-de-cambio-oficial-cede-por-tercer-dia-seguido-y-vuelve-al-piso-de-los-12-bolivianos-20261210233525"],["Hoy Bolivia","https://www.hoybolivia.com/Noticia.php?IdNoticia=374679"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 %","23,2 %"],
+  ["Tasa de la Fed","4,00–4,25 %","dos subas más en las proyecciones"],
+  ["Tasa del Banco Central Europeo","2,75 % esperada","—"],
+  ["Inflación Bolivia","9,2 % (Banco Central) · 17–20 % (privados)","—"]
+ ]},
+ proynote:"Argentina: REM del BCRA. EE.UU.: proyecciones de la Reserva Federal. Europa: encuesta de Reuters. Bolivia: Banco Central de Bolivia y el economista Fernando Romero.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta; el blue subió a 1680 y el USDT está cerca de 1757. El riesgo país subió a 940 puntos. En Bolivia, el oficial del Banco Central cerró el viernes en 12 bolivianos y el paralelo está en 11,94. En el mundo, el petróleo cayó 6 por ciento y el S&P 500 cerró una semana con pérdida de 3,2 por ciento.",
+ perspectivas:[
+  {p:"Próximas semanas",t:"El martes 15 se conoce la inflación de noviembre, el jueves 17 el Senado vota el Presupuesto y el viernes 18 vence el aguinaldo. El riesgo país en 940 es la señal a vigilar."},
+  {p:"Primer semestre 2027",t:"Con la Fed y el Banco Central Europeo subiendo tasas, el crédito sigue caro para Argentina. Los vencimientos de enero y julio son la prueba clave."},
+  {p:"Segundo semestre 2027",t:"Año de elecciones: es probable que el dólar se ponga nervioso entre julio y octubre."},
+  {p:"Sueldos en pesos",t:"El aguinaldo ayuda en diciembre, pero los aumentos varían mucho entre gremios y la informalidad crece."},
+  {p:"Mundo",t:"Si se confirma el fin de la guerra con Irán, el petróleo podría seguir bajando y aliviar la inflación mundial. El lunes 14 sale el informe mensual de la OPEP."},
+  {p:"Bolivia",t:"El diésel bajó y el dólar está tranquilo, pero la quita de subsidios prevista para 2027 puede volver a presionar los precios."}
+ ],
+ agenda:[
+  ["Lun 14/12","Informe mensual de la OPEP"],
+  ["Mar 15/12","INDEC publica la inflación de noviembre (16:00)"],
+  ["Jue 17/12","El Senado vota el Presupuesto 2027"],
+  ["Vie 18/12","Vence el pago del aguinaldo"],
+  ["Mar 22/12","Diputados trataría el Presupuesto si el Senado lo cambia"],
+  ["Fin de diciembre","Mesa por el salario mínimo 2027 en Bolivia"]
+ ]
+},
+
+{
  fecha:"2026-12-11", hora:"09:30", audio:"audio/2026-12-11.mp4", titulo:"Viernes 11 de diciembre de 2026",
  resumen:"Wall Street tuvo su peor día en meses: el S&P 500 y el Nasdaq cayeron cerca de 3 % porque la inflación de EE.UU. siguió en 3,7 % un día después de la suba de tasas de la Fed. En Argentina, el dólar oficial del Banco Nación cerró en $1.655, un récord, y el riesgo país volvió a 923 puntos. El Presupuesto 2027 ya tiene dictamen en el Senado y se votaría el 17. En Bolivia, el dólar oficial bajó a Bs 12,00.",
  tablero:[
