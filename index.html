@@ -155,6 +155,97 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-14", hora:"10:15", audio:"audio/2026-12-14.mp4", titulo:"Lunes 14 de diciembre de 2026",
+ resumen:"Empieza una semana cargada. El martes el INDEC publica la inflación de noviembre, que se espera cerca de 1,8 %. El miércoles sale el PBI del tercer trimestre, que confirmaría la recesión técnica, y el jueves el Senado vota el Presupuesto 2027. El FMI trataría esta semana la revisión del acuerdo, con un desembolso de unos US$ 900 millones. El petróleo rebota cerca de 1 % por nuevos ataques en el Golfo. En Bolivia, el dólar oficial bajó a Bs 11,91.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.605 / $1.655",d:"cierre del viernes; hoy todavía sin operar"},
+  {k:"Blue",v:"$1.660 / $1.680",d:"sin cambio"},
+  {k:"USDT",v:"$1.750 / $1.757",d:"estable"},
+  {k:"MEP / CCL",v:"$1.665 / $1.761",d:"<up>+0,3 %</up> / <down>−0,2 %</down>"},
+  {k:"Mayorista",v:"$1.629",d:"cierre del viernes; techo de la banda $2.004,54"},
+  {g:"Dólar en Bolivia (compra / venta)"},
+  {k:"Oficial (BCB)",v:"Bs 11,91",d:"<down>−0,09</down> frente al viernes (12,00)"},
+  {k:"Paralelo",v:"Bs 11,90 / 11,92",d:"<down>−0,2 %</down>"},
+  {k:"USDT",v:"Bs 11,92 / 11,96",d:"estable"},
+  {k:"Inflación Bolivia",v:"7,83 % en 12 meses",d:"noviembre: 1,10 % (INE)"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"940 pb",d:"cierre del viernes"},
+  {k:"Merval (MSCI)",v:"85.534",d:"cierre del viernes"},
+  {k:"Reservas brutas",v:"US$ 49.682 millones",d:"cierre del viernes"},
+  {g:"Mundo"},
+  {k:"Futuros S&P 500",v:"≈ 7.082",d:"<up>+0,2 %</up> antes de la apertura"},
+  {k:"Petróleo WTI / Brent",v:"≈ US$ 77,9 / 85,6",d:"<up>+1 %</up>, rebote desde mínimos de agosto"},
+  {k:"Oro",v:"≈ US$ 3.728",d:"<down>−0,4 %</down>"},
+  {k:"Bitcoin",v:"≈ US$ 46.750",d:"<down>−2 %</down> en 24 horas"},
+  {k:"Tasa a 10 años EE.UU.",v:"≈ 4,87 %",d:"sigue alta tras la suba de la Fed"}
+ ],
+ boardnote:"Dólares: datos propios de las 10:05 del lunes. El oficial y el mayorista de Argentina son del cierre del viernes 11, porque el mercado todavía no abrió. Riesgo país, Merval y reservas: cierres del viernes. Futuros, petróleo, oro y tasa: valores de la mañana del lunes según Reuters. Bitcoin: CoinGecko. Todas las fuentes de cotizaciones respondieron.",
+ alertas:[
+  {n:"Riesgo país",v:"940 puntos",u:"Alarma si pasa de 1.000 varios días",e:"warn",t:"Atención"},
+  {n:"Brecha blue / oficial",v:"1,5 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Actividad económica",v:"≈ −1,8 % en el 3er trimestre (EMAE)",u:"Dos trimestres seguidos de caída = recesión técnica",e:"bad",t:"Alerta"},
+  {n:"Petróleo y Golfo",v:"Brent ≈ US$ 85,6",u:"Ataques en Ormuz o Arabia Saudita pueden hacerlo subir de nuevo",e:"warn",t:"Atención"},
+  {n:"Dólar oficial en Bolivia",v:"Bs 11,91",u:"Cuarta baja seguida; alarma si vuelve a subir rápido",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Argentina · Economía",items:[
+   {t:"El martes sale la inflación de noviembre: se espera cerca de 1,8 %",x:"El INDEC publica el dato de noviembre el martes 15 a las 16:00. Los analistas del relevamiento del Banco Central (REM) esperan 1,8 %, por debajo del 2,2 % de octubre. En los primeros diez meses del año los precios subieron 26,3 % y en doce meses 33,1 %. Para todo 2026, el REM espera 31,1 %.",i:"Si la inflación baja, los pesos rinden más y los sueldos pierden menos. Varios gremios ajustan sus sueldos con este dato.",f:[["Canal 26","https://www.canal26.com/economia/2026/12/06/tras-el-22-de-octubre-el-indec-se-prepara-para-difundir-la-inflacion-de-noviembre-que-estiman-los-analistas/"]]},
+   {t:"El miércoles el PBI confirmaría la recesión técnica",x:"El INDEC publica el PBI del tercer trimestre el miércoles 16. El indicador mensual de actividad (EMAE) ya mostró que la economía cayó cerca de 1,8 % entre julio y septiembre frente al trimestre anterior. El segundo trimestre había caído cerca de 1 %. Dos trimestres seguidos de caída se llaman recesión técnica.",i:"Menos actividad suele significar menos empleo y menos horas extra. También pesa en la mirada del mercado sobre Argentina.",f:[["Forbes Argentina","https://www.forbesargentina.com/today/la-economia-crecio-11-septiembre-pero-argentina-entro-una-recesion-tecnica-n103248"]]},
+   {t:"El FMI trataría esta semana la revisión del acuerdo",x:"La vocera del FMI, Julie Kozack, dijo que el Directorio se reuniría esta semana para aprobar la tercera revisión del acuerdo. Eso liberaría unos US$ 900 millones. El FMI reconoció que la economía se debilitó y pidió seguir comprando reservas. Según El Destape, la meta fiscal del primer semestre está en duda y podría haber un perdón (waiver). El día exacto de la reunión no se informó.",i:"Ese dinero ayuda a pagar vencimientos: unos US$ 338 millones de intereses al FMI el 24 de diciembre y casi US$ 4.400 millones de bonos el 9 de enero.",f:[["La Gaceta","https://www.lagaceta.com.ar/nota/1166479/economia/fmi-tratara-proxima-semana-revision-acuerdo-argentina-podria-liberar-us-900-millones.html"],["El Destape","http://www.eldestapeweb.com/economia/fmi-desembolsara-900-millones-dolares-argentina-semana-proxima-aprobar-tercera-revision-20261210130832"]]}
+  ]},
+  {s:"Argentina · Política",items:[
+   {t:"Semana clave en el Congreso: PASO el miércoles y Presupuesto el jueves",x:"El miércoles 16, Diputados trataría la reforma electoral que suspende las PASO de 2027; ya tiene media sanción del Senado. El jueves 17, el Senado debatiría el Presupuesto 2027. Para las universidades, el Gobierno proponía unos $7,3 billones, Diputados aprobó $11 billones y el dictamen del Senado fija cerca de $9,3 billones. Si el Senado cambia el texto, vuelve a Diputados. Las sesiones extraordinarias siguen hasta el 31 de diciembre.",i:"Un Presupuesto aprobado con equilibrio fiscal es una señal que el mercado mira para saber si Argentina podrá pagar su deuda en 2027.",f:[["Canal 26","https://www.canal26.com/politica/2026/12/13/semana-clave-para-javier-milei-en-el-congreso-el-gobierno-busca-suspender-las-paso-y-aprobar-el-presupuesto-2027-tras-la-disputa-con-las-universidades/"]]},
+   {t:"Milei viajó a Miami para la cumbre del G20",x:"El Presidente viajó el domingo a Miami, donde la cumbre del G20 se hace lunes y martes. Según la prensa, su agenda incluye una cena con Donald Trump. Mientras tanto, Karina Milei quedó a cargo de ordenar la estrategia en el Congreso desde la Casa Rosada.",i:"La relación con Estados Unidos es uno de los apoyos que el mercado tiene en cuenta para Argentina.",f:[["Canal 26","https://www.canal26.com/politica/2026/12/13/semana-clave-para-javier-milei-en-el-congreso-el-gobierno-busca-suspender-las-paso-y-aprobar-el-presupuesto-2027-tras-la-disputa-con-las-universidades/"],["La Gaceta","https://www.lagaceta.com.ar/nota/1166479/economia/fmi-tratara-proxima-semana-revision-acuerdo-argentina-podria-liberar-us-900-millones.html"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"El mercado llega con el riesgo país en 940 y tres datos clave en la semana",x:"El viernes el riesgo país cerró en 940 puntos, con una suba de 1,8 % en la semana, y el MSCI Merval en 85.534. Esta mañana el blue sigue en $1.680, el MEP está en $1.665 y el contado con liquidación en $1.761. El Tesoro enfrenta vencimientos fuertes en dólares: intereses al FMI el 24 de diciembre y bonos por casi US$ 4.400 millones el 9 de enero.",i:"Inflación, PBI y Presupuesto en la misma semana pueden mover fuerte a bonos y acciones, en cualquier dirección.",f:[["iProfesional","https://www.iprofesional.com/finanzas/471819-el-riesgo-pais-se-acerca-a-los-940-puntos-y-una-accion-del-merval-se-dispara"],["El Destape","http://www.eldestapeweb.com/economia/fmi-desembolsara-900-millones-dolares-argentina-semana-proxima-aprobar-tercera-revision-20261210130832"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"El petróleo rebota cerca de 1 % por ataques en el Golfo",x:"El Brent sube a unos US$ 85,6 y el WTI a US$ 77,9, después de caer el viernes a su nivel más bajo desde agosto. El sábado, los hutíes dijeron haber atacado objetivos en Arabia Saudita, entre ellos el puerto de Jeddah y un oleoducto. El lunes, un buque fue alcanzado por un proyectil en el estrecho de Ormuz. Del otro lado, la Agencia Internacional de Energía recortó en más de un tercio el exceso de petróleo que espera para 2027.",i:"El precio del petróleo pesa en la nafta, los fletes y la inflación del mundo. También en lo que gana Argentina con Vaca Muerta.",f:[["Investing.com (Reuters)","https://investing.com/news/commodities-news/oil-rebounds-from-fourmonth-lows-on-fear-of-more-houthi-attacks-5084180"],["FinanceFeeds","https://financefeeds.com/oil-price-today-brent-84-77-sunday-futures-reopen-lowest-settle-since-august-bull-90-bear-79/"]]},
+   {t:"Semana de bancos centrales: Europa, Inglaterra y Japón subirían tasas",x:"El Banco Central Europeo y el Banco de Inglaterra deciden el jueves 17 y el Banco de Japón el viernes 18. Se espera que los tres suban sus tasas, como hizo la Fed la semana pasada. En EE.UU. salen los precios mayoristas y las ventas minoristas de noviembre, y hablan varios miembros de la Fed. La tasa del bono a 10 años sigue cerca de 4,87 %.",i:"Tasas más altas en el mundo encarecen el crédito para países como Argentina y suelen fortalecer al dólar.",f:[["Investing.com","https://www.investing.com/news/economy-news/five-things-to-watch-in-markets-in-the-week-ahead-5084738"],["Investing.com (Reuters)","https://www.investing.com/news/commodities-news/morning-bid-final-push-for-2026-5084969"]]},
+   {t:"G20 en Miami: Trump y Xi se reúnen el martes",x:"La cumbre del G20 empieza hoy en Miami y dura dos días. El martes se reúnen Donald Trump y Xi Jinping, por cuarta vez este año; la tregua comercial entre los dos países vence en enero. Los futuros de Wall Street suben 0,2 %, con alivio porque se evitó un cierre del gobierno de EE.UU. hasta marzo. El oro baja 0,4 % y el bitcoin cae 2 %, cerca de US$ 46.750.",i:"Si la tregua entre EE.UU. y China se extiende, baja la tensión en el comercio mundial; si no, suele haber más nervios en los mercados.",f:[["Investing.com (Reuters)","https://www.investing.com/news/commodities-news/morning-bid-final-push-for-2026-5084969"],["CoinGecko","https://www.coingecko.com/es/monedas/bitcoin"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"Aguinaldo hasta el viernes 18 y bonos en algunos gremios",x:"La segunda cuota del aguinaldo debe pagarse antes del viernes 18. Los choferes de colectivo del AMBA (UTA) cobran tres sumas de $100.000: dos en diciembre y una en enero. Los petroleros de Chubut acordaron un bono de $500.000 en dos tramos. Los gremios que ajustan por inflación, como bancarios y químicos, actualizan con el 2,2 % de octubre.",i:"Los bonos no remunerativos no suman para el aguinaldo ni para los aportes jubilatorios.",f:[["iProfesional","https://www.iprofesional.com/management/470475-paritarias-que-gremios-negociaron-aumentos-de-sueldo-para-diciembre-2026"]]},
+   {t:"El dato de inflación y la recesión marcan la discusión de 2027",x:"El FMI pidió al Gobierno impulsar el empleo y el crecimiento, y bajó su previsión de crecimiento para 2026 de 4 % a 2,1 %. Las consultoras esperan menos de 1 %. Muchas paritarias se reabren entre enero y abril de 2027, y la inflación del martes será la referencia para esas negociaciones.",i:"Con la economía en recesión, los gremios tienen menos fuerza para negociar aumentos que le ganen a los precios.",f:[["El Destape","http://www.eldestapeweb.com/economia/fmi-desembolsara-900-millones-dolares-argentina-semana-proxima-aprobar-tercera-revision-20261210130832"],["iProfesional","https://www.iprofesional.com/management/470475-paritarias-que-gremios-negociaron-aumentos-de-sueldo-para-diciembre-2026"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"El dólar oficial bajó a Bs 11,91, cuarta baja seguida",x:"El Banco Central de Bolivia fijó el oficial en Bs 11,91 para el sábado, el domingo y este lunes, 9 centavos menos que el viernes. A principios de la semana pasada estaba en 12,10. El paralelo y el USDT están casi en el mismo nivel, entre 11,90 y 11,96.",i:"Un oficial y un paralelo casi iguales significa que hoy casi no hay diferencia entre cambiar dólares en el banco o en la calle.",f:[["Red Uno","https://www.reduno.com.bo/economia/a-cuanto-puedes-comprar-y-vender-dolares-este-lunes-asi-cotizan-el-tipo-de-cambio-oficial-y-paralelo-20261214064609"]]},
+   {t:"La inflación de noviembre fue 1,10 %",x:"Según el INE, los precios subieron 1,10 % en noviembre. En el año acumulan 7,20 % y en doce meses 7,83 %. Subieron más el pollo, el pan, la cebolla, la papa y la carne; bajaron el tomate, el queso y los huevos. Cobija tuvo la suba más alta, 3,42 %. El presupuesto 2027 prevé una inflación de 10,7 % y una caída de la economía de 1,5 %.",i:"La inflación bajó mucho frente a 2025, pero los alimentos básicos siguen subiendo y eso pesa en los sueldos en bolivianos.",f:[["El País (Tarija)","https://elpais.bo/nacional/20261205_bolivia-registra-una-inflacion-acumulada-de-7-20.html"]]},
+   {t:"Siguen los reclamos por el precio del diésel en Santa Cruz",x:"Hasta el jueves 10 seguían seis bloqueos en Santa Cruz, sobre las rutas a Trinidad y a Cochabamba, de sectores que rechazan que el precio del diésel quede libre. La ANH fijó el litro en Bs 17,83. El corte hacia Trinidad llevaba más de diez días y retrasaba el envío de combustible al Beni.",i:"Los bloqueos encarecen fletes y alimentos en las zonas afectadas, aunque el dólar esté tranquilo.",f:[["Visión 360","https://www.vision360.bo/noticias/2026/12/10/81129-persisten-seis-bloqueos-por-el-diesel-y-cortan-rutas-entre-santa-cruz-beni-y-cochabamba"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 %","23,2 %"],
+  ["Crecimiento Argentina (FMI)","2,1 %","—"],
+  ["Tasa de la Fed","4,00–4,25 %","otra suba posible en enero"],
+  ["Inflación Bolivia","9,2 % (Banco Central)","10,7 % (presupuesto)"],
+  ["Economía de Bolivia","—","−1,5 % (presupuesto)"]
+ ]},
+ proynote:"Argentina: REM del BCRA y previsión del FMI de octubre. EE.UU.: proyecciones de la Reserva Federal. Bolivia: Banco Central de Bolivia y proyecto de presupuesto 2027.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta, el blue en 1680 y el USDT cerca de 1757. El riesgo país cerró el viernes en 940 puntos. En Bolivia, el dólar oficial bajó a 11 con 91 bolivianos y el paralelo está casi igual, en 11 con 92. En el mundo, el petróleo Brent sube uno por ciento, a unos 85 dólares, y el bitcoin baja dos por ciento, a unos 46 mil 750 dólares.",
+ perspectivas:[
+  {p:"Esta semana",t:"Si la inflación de noviembre sale cerca o debajo de 1,8 % y el Senado aprueba el Presupuesto, el riesgo país podría aflojar. Un dato peor o cambios fuertes al Presupuesto pueden hacer lo contrario."},
+  {p:"Enero 2027",t:"El vencimiento de casi US$ 4.400 millones del 9 de enero es la próxima prueba. El desembolso del FMI ayuda, pero no alcanza solo."},
+  {p:"Primer semestre 2027",t:"Con la economía en recesión técnica, es posible que el Gobierno busque medidas para reactivar. Con la Fed y otros bancos centrales subiendo tasas, el crédito externo sigue caro."},
+  {p:"Sueldos en pesos",t:"El aguinaldo y los bonos ayudan en diciembre, pero las paritarias de 2027 se negocian con poca actividad. Los gremios atados a la inflación siguen mejor protegidos."},
+  {p:"Mundo",t:"El petróleo depende del Golfo: más ataques pueden subirlo, una tregua puede bajarlo. La reunión entre Trump y Xi puede mover el comercio mundial."},
+  {p:"Bolivia",t:"El dólar está tranquilo y la inflación bajó. La discusión del salario mínimo de 2027 y el precio del diésel pueden traer tensión en las próximas semanas."}
+ ],
+ agenda:[
+  ["Lun 14/12","Empieza la cumbre del G20 en Miami (hasta el martes)"],
+  ["Mar 15/12","INDEC publica la inflación de noviembre (16:00); reunión Trump–Xi"],
+  ["Mié 16/12","INDEC publica el PBI del 3er trimestre; Diputados trata la suspensión de las PASO"],
+  ["Jue 17/12","El Senado vota el Presupuesto 2027; deciden tasas el BCE y el Banco de Inglaterra"],
+  ["Vie 18/12","Vence el pago del aguinaldo; decide tasas el Banco de Japón"],
+  ["Esta semana","El Directorio del FMI trataría la revisión del acuerdo (día sin confirmar)"],
+  ["Mar 22/12","Diputados trataría el Presupuesto si el Senado lo cambia"],
+  ["Jue 24/12","Pago de intereses al FMI (unos US$ 338 millones)"]
+ ]
+},
+
+{
  fecha:"2026-12-12", hora:"09:30", audio:"audio/2026-12-12.mp4", titulo:"Sábado 12 de diciembre de 2026",
  resumen:"El petróleo cayó cerca de 6 % el viernes, a su nivel más bajo desde agosto, por las señales de que la guerra con Irán podría terminar. Wall Street rebotó apenas (+0,3 % el S&P 500), pero cerró su peor semana en meses. En Argentina, el riesgo país subió a 940 puntos y el blue tocó $1.680, aunque el oficial se quedó en $1.655. En Bolivia, el oficial del Banco Central cerró la semana en Bs 12,00.",
  tablero:[
