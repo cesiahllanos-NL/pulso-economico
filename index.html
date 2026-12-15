@@ -156,7 +156,7 @@ td.n{font-family:var(--f-num)}
 const EDICIONES = [
 {
  fecha:"2026-12-15", hora:"10:45", audio:"audio/2026-12-15.mp4", titulo:"Martes 15 de diciembre de 2026",
- resumen:"Hoy es el día del dato. A las 16:00 el INDEC publica la inflación de noviembre y se espera cerca de 1,8 %. En Miami, Luis Caputo se reúne con Scott Bessent a las 13:30 para hablar de financiamiento y de una posible recompra de bonos. El lunes el riesgo país subió a 971 puntos, aunque las acciones ganaron 1,8 %. Wall Street cayó más de 1 % por dudas sobre la inteligencia artificial y hoy los futuros rebotan. En Bolivia, el dólar oficial bajó por quinta vez seguida, a Bs 11,87.",
+ resumen:"Dato del día: la inflación de noviembre fue 1,5 %, la más baja del año y menos de lo esperado (1,8 %). Suma 28,3 % en el año y 31,9 % en 12 meses. En Miami, Luis Caputo se reúne con Scott Bessent a las 13:30 para hablar de financiamiento y de una posible recompra de bonos. El lunes el riesgo país subió a 971 puntos, aunque las acciones ganaron 1,8 %. Wall Street cayó más de 1 % por dudas sobre la inteligencia artificial y hoy los futuros rebotan. En Bolivia, el dólar oficial bajó por quinta vez seguida, a Bs 11,87.",
  tablero:[
   {g:"Dólar en Argentina (compra / venta)"},
   {k:"Oficial (Banco Nación)",v:"$1.605 / $1.655",d:"cierre del lunes; sin cambio"},
@@ -182,7 +182,7 @@ const EDICIONES = [
  boardnote:"Dólares: datos propios de las 10:40 del martes (DolarApi, CriptoYa y dolarboliviahoy.com). El oficial y el mayorista de Argentina son del cierre del lunes 14, porque el mercado todavía no abrió. Riesgo país y Merval: cierres del lunes según Infobae. No encontramos un dato confirmado de reservas del lunes, por eso no lo mostramos. Futuros, petróleo, oro y bitcoin: Yahoo Finanzas (Reuters) a primera hora del martes. Tasa a 10 años: cierre del lunes. Todas las fuentes de cotizaciones respondieron.",
  alertas:[
   {n:"Riesgo país",v:"971 puntos",u:"Alarma si pasa de 1.000 varios días",e:"warn",t:"Atención"},
-  {n:"Inflación de noviembre",v:"Sale hoy a las 16:00",u:"Se espera ≈ 1,8 %; preocupa si supera el 2,2 % de octubre",e:"warn",t:"Atención"},
+  {n:"Inflación de noviembre",v:"1,5 % mensual",u:"Bajó desde 2,2 % en octubre; 31,9 % en 12 meses (INDEC)",e:"ok",t:"Mejora"},
   {n:"Brecha blue / oficial",v:"2,7 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
   {n:"Actividad económica",v:"≈ −1,8 % en el 3er trimestre (EMAE)",u:"Mañana el PBI confirmaría la recesión técnica",e:"bad",t:"Alerta"},
   {n:"Tasas en EE.UU.",v:"85 % de chance de otra suba en enero",u:"Tasas más altas encarecen el crédito para Argentina",e:"warn",t:"Atención"},
@@ -190,7 +190,7 @@ const EDICIONES = [
  ],
  secciones:[
   {s:"Argentina · Economía",items:[
-   {t:"Hoy a las 16:00 sale la inflación de noviembre",x:"El INDEC publica hoy el dato de noviembre. Los analistas del REM del Banco Central esperan 1,8 %, menos que el 2,2 % de octubre. Las consultoras esperan entre 1,6 % y 2,1 %. En la Ciudad de Buenos Aires, la inflación de noviembre fue 1,6 %, con subas fuertes en transporte y servicios. En los primeros diez meses del año los precios del país subieron 26,3 %.",i:"El dato define cuánto ajustan varios sueldos, alquileres y planes. Si baja, los pesos pierden menos valor.",f:[["Canal 26","https://www.canal26.com/economia/2026/12/06/tras-el-22-de-octubre-el-indec-se-prepara-para-difundir-la-inflacion-de-noviembre-que-estiman-los-analistas/"],["Tiempo Argentino","https://tiempoar.com.ar/ta_article/caba-la-inflacion-fue-del-16-en-noviembre"]]},
+   {t:"La inflación de noviembre fue 1,5 %, menos de lo esperado",x:"Actualización 16:00: el INDEC informó que los precios subieron 1,5 % en noviembre, contra 2,2 % en octubre. Es la cifra más baja desde mayo de 2025. En el año suma 28,3 % y en 12 meses 31,9 %. El rubro que más subió fue vivienda, agua, electricidad y gas (3,5 %). Antes del dato, los analistas del REM del Banco Central esperaban 1,8 % y las consultoras, entre 1,6 % y 2,1 %. En la Ciudad de Buenos Aires, la inflación de noviembre fue 1,6 %, con subas fuertes en transporte y servicios. En los primeros diez meses del año los precios del país subieron 26,3 %.",i:"El dato define cuánto ajustan varios sueldos, alquileres y planes. Si baja, los pesos pierden menos valor.",f:[["Infobae","https://www.infobae.com/economia/2026/12/15/la-inflacion-en-noviembre-fue-de-15-y-acumulo-319-en-los-ultimos-doce-meses/"],["Canal 26","https://www.canal26.com/economia/2026/12/06/tras-el-22-de-octubre-el-indec-se-prepara-para-difundir-la-inflacion-de-noviembre-que-estiman-los-analistas/"],["Tiempo Argentino","https://tiempoar.com.ar/ta_article/caba-la-inflacion-fue-del-16-en-noviembre"]]},
    {t:"Caputo se reúne con Bessent en Miami: recompra de bonos en la mesa",x:"El ministro de Economía se reúne hoy a las 13:30 (hora argentina) con el secretario del Tesoro de EE.UU., Scott Bessent. Milei dijo que con US$ 30.000 millones se podría recomprar la deuda y bajar el riesgo país, pero no dijo de dónde saldría el dinero. También se habla del swap de US$ 20.000 millones con EE.UU. Además, se firmó un memorando que abre la puerta a hasta US$ 3.500 millones del Eximbank para un proyecto de inteligencia artificial en Neuquén.",i:"Un apoyo claro de EE.UU. podría calmar a los bonos. Si no hay anuncios concretos, la desconfianza puede seguir.",f:[["La Nación","https://lanacion.com.ar/el-mundo/peter-lamelas-embajador-de-estados-unidos-en-la-argentina-antes-de-la-reunion-caputo-bessent-esten-nid15122026"],["Perfil","https://perfil.com/economia/el-riesgo-pais-arranca-la-semana-al-alza-mientras-el-mercado-espera-la-reunion-de-luis-caputo-con-scott-bessent-en-eeuu-atPrK4Z382Wm"]]},
    {t:"Mañana el PBI y esta semana el FMI",x:"El miércoles 16 el INDEC publica el PBI del tercer trimestre, que confirmaría la recesión técnica. El Directorio del FMI trataría esta semana la tercera revisión, con un desembolso de unos US$ 900 millones. Argentina no cumplió la meta fiscal de mitad de año y necesita un perdón (waiver), aunque superó la meta de reservas. En enero vencen unos US$ 4.400 millones de bonos.",i:"El dinero del FMI y de otros organismos es parte del plan para pagar los bonos de enero.",f:[["iProfesional","https://www.iprofesional.com/finanzas/471698-veredicto-fmi-mantiene-vilo-argentina-impacta-bolsillo-diciembre-2026"]]}
   ]},
@@ -224,14 +224,14 @@ const EDICIONES = [
   ]}
  ],
  proy:{cols:["","2026 (cierre)","2027"],rows:[
-  ["Inflación de noviembre (Argentina)","≈ 1,8 % esperado (REM)","sale hoy 16:00"],
+  ["Inflación de noviembre (Argentina)","1,5 % (dato INDEC)","se esperaba ≈ 1,8 % (REM)"],
   ["Inflación anual (Argentina)","31,1 %","23,2 %"],
   ["Crecimiento Argentina (FMI)","2,1 %","—"],
   ["Tasa de la Fed","4,00–4,25 %","85 % de chance de suba en enero"],
   ["Inflación Bolivia","9,2 % (Banco Central)","10,7 % (presupuesto)"],
   ["Déficit fiscal Bolivia","9,2 % del PIB","6,7 % del PIB (presupuesto)"]
  ]},
- proynote:"Argentina: REM del BCRA y previsión del FMI de octubre. EE.UU.: proyecciones de la Reserva Federal y CME FedWatch. Bolivia: Banco Central de Bolivia y proyecto de presupuesto 2027. Al cerrar esta edición, el INDEC todavía no había publicado la inflación de noviembre.",
+ proynote:"Argentina: REM del BCRA y previsión del FMI de octubre. EE.UU.: proyecciones de la Reserva Federal y CME FedWatch. Bolivia: Banco Central de Bolivia y proyecto de presupuesto 2027. Inflación de noviembre: dato oficial del INDEC publicado el 15/12 a las 16:00 (1,5 %).",
  voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta, el blue sube a 1700 y el USDT está cerca de 1758. El riesgo país subió a 971 puntos y el Merval ganó uno coma ocho por ciento. En Bolivia, el dólar oficial bajó a 11 con 87 bolivianos y el paralelo está casi igual. En el mundo, los futuros de Wall Street suben después de una caída de más de uno por ciento, y el bitcoin baja a unos 45 mil 800 dólares.",
  perspectivas:[
   {p:"Hoy",t:"Si la inflación de noviembre sale cerca o debajo de 1,8 % y la reunión con Bessent deja anuncios concretos, los bonos podrían recuperarse. Un dato peor o una reunión sin novedades pueden acercar el riesgo país a 1.000."},
@@ -242,7 +242,7 @@ const EDICIONES = [
   {p:"Bolivia",t:"El dólar está tranquilo y las reservas suben. El malestar social, el salario mínimo de 2027 y el futuro subsidio a la gasolina pueden traer tensión en las próximas semanas."}
  ],
  agenda:[
-  ["Mar 15/12","INDEC publica la inflación de noviembre (16:00); Caputo se reúne con Bessent (13:30); reunión Trump–Xi; precios mayoristas (PPI) en EE.UU."],
+  ["Mar 15/12","INDEC: inflación de noviembre 1,5 % (16:00); Caputo se reúne con Bessent (13:30); reunión Trump–Xi; precios mayoristas (PPI) en EE.UU."],
   ["Mié 16/12","INDEC publica el PBI del 3er trimestre; Diputados sesiona por la suspensión de las PASO (12:00)"],
   ["Jue 17/12","El Senado vota el Presupuesto 2027; deciden tasas el BCE y el Banco de Inglaterra"],
   ["Vie 18/12","Vence el pago del aguinaldo; decide tasas el Banco de Japón"],
