@@ -155,6 +155,105 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-15", hora:"10:45", audio:"audio/2026-12-15.mp4", titulo:"Martes 15 de diciembre de 2026",
+ resumen:"Hoy es el día del dato. A las 16:00 el INDEC publica la inflación de noviembre y se espera cerca de 1,8 %. En Miami, Luis Caputo se reúne con Scott Bessent a las 13:30 para hablar de financiamiento y de una posible recompra de bonos. El lunes el riesgo país subió a 971 puntos, aunque las acciones ganaron 1,8 %. Wall Street cayó más de 1 % por dudas sobre la inteligencia artificial y hoy los futuros rebotan. En Bolivia, el dólar oficial bajó por quinta vez seguida, a Bs 11,87.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.605 / $1.655",d:"cierre del lunes; sin cambio"},
+  {k:"Blue",v:"$1.680 / $1.700",d:"<up>+1,2 %</up>"},
+  {k:"USDT",v:"$1.752 / $1.758",d:"estable"},
+  {k:"MEP / CCL",v:"$1.672 / $1.764",d:"<up>+0,4 %</up> / <up>+0,2 %</up>"},
+  {k:"Mayorista",v:"$1.629",d:"cierre del lunes; sin cambio"},
+  {g:"Dólar en Bolivia (compra / venta)"},
+  {k:"Oficial (BCB)",v:"Bs 11,87",d:"<down>−0,04</down> frente al lunes (11,91)"},
+  {k:"Paralelo",v:"Bs 11,89 / 11,91",d:"<down>−0,1 %</down>"},
+  {k:"USDT",v:"Bs 11,92 / 11,93",d:"<down>−0,3 %</down> en la venta"},
+  {k:"Inflación Bolivia",v:"7,83 % en 12 meses",d:"noviembre: 1,10 % (INE)"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"971 pb",d:"<up>+27 pb</up> el lunes; el más alto desde el 3 de diciembre"},
+  {k:"Merval (MSCI)",v:"87.164",d:"<up>+1,8 %</up> el lunes"},
+  {g:"Mundo"},
+  {k:"Futuros S&P 500",v:"≈ 7.110",d:"<up>+0,6 %</up> antes de la apertura, tras caer 1,15 % el lunes"},
+  {k:"Petróleo WTI / Brent",v:"≈ US$ 77,0 / 84,8",d:"WTI <down>−0,6 %</down> hoy; Brent: cierre del lunes"},
+  {k:"Oro (futuros)",v:"≈ US$ 3.732",d:"<up>+1,2 %</up> hoy, tras caer 1,5 % el lunes"},
+  {k:"Bitcoin",v:"≈ US$ 45.800",d:"<down>−2 %</down> en 24 horas"},
+  {k:"Tasa a 10 años EE.UU.",v:"≈ 4,85 %",d:"<down>levemente</down> frente a 4,87 %"}
+ ],
+ boardnote:"Dólares: datos propios de las 10:40 del martes (DolarApi, CriptoYa y dolarboliviahoy.com). El oficial y el mayorista de Argentina son del cierre del lunes 14, porque el mercado todavía no abrió. Riesgo país y Merval: cierres del lunes según Infobae. No encontramos un dato confirmado de reservas del lunes, por eso no lo mostramos. Futuros, petróleo, oro y bitcoin: Yahoo Finanzas (Reuters) a primera hora del martes. Tasa a 10 años: cierre del lunes. Todas las fuentes de cotizaciones respondieron.",
+ alertas:[
+  {n:"Riesgo país",v:"971 puntos",u:"Alarma si pasa de 1.000 varios días",e:"warn",t:"Atención"},
+  {n:"Inflación de noviembre",v:"Sale hoy a las 16:00",u:"Se espera ≈ 1,8 %; preocupa si supera el 2,2 % de octubre",e:"warn",t:"Atención"},
+  {n:"Brecha blue / oficial",v:"2,7 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Actividad económica",v:"≈ −1,8 % en el 3er trimestre (EMAE)",u:"Mañana el PBI confirmaría la recesión técnica",e:"bad",t:"Alerta"},
+  {n:"Tasas en EE.UU.",v:"85 % de chance de otra suba en enero",u:"Tasas más altas encarecen el crédito para Argentina",e:"warn",t:"Atención"},
+  {n:"Dólar oficial en Bolivia",v:"Bs 11,87",u:"Quinta baja seguida; alarma si vuelve a subir rápido",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Argentina · Economía",items:[
+   {t:"Hoy a las 16:00 sale la inflación de noviembre",x:"El INDEC publica hoy el dato de noviembre. Los analistas del REM del Banco Central esperan 1,8 %, menos que el 2,2 % de octubre. Las consultoras esperan entre 1,6 % y 2,1 %. En la Ciudad de Buenos Aires, la inflación de noviembre fue 1,6 %, con subas fuertes en transporte y servicios. En los primeros diez meses del año los precios del país subieron 26,3 %.",i:"El dato define cuánto ajustan varios sueldos, alquileres y planes. Si baja, los pesos pierden menos valor.",f:[["Canal 26","https://www.canal26.com/economia/2026/12/06/tras-el-22-de-octubre-el-indec-se-prepara-para-difundir-la-inflacion-de-noviembre-que-estiman-los-analistas/"],["Tiempo Argentino","https://tiempoar.com.ar/ta_article/caba-la-inflacion-fue-del-16-en-noviembre"]]},
+   {t:"Caputo se reúne con Bessent en Miami: recompra de bonos en la mesa",x:"El ministro de Economía se reúne hoy a las 13:30 (hora argentina) con el secretario del Tesoro de EE.UU., Scott Bessent. Milei dijo que con US$ 30.000 millones se podría recomprar la deuda y bajar el riesgo país, pero no dijo de dónde saldría el dinero. También se habla del swap de US$ 20.000 millones con EE.UU. Además, se firmó un memorando que abre la puerta a hasta US$ 3.500 millones del Eximbank para un proyecto de inteligencia artificial en Neuquén.",i:"Un apoyo claro de EE.UU. podría calmar a los bonos. Si no hay anuncios concretos, la desconfianza puede seguir.",f:[["La Nación","https://lanacion.com.ar/el-mundo/peter-lamelas-embajador-de-estados-unidos-en-la-argentina-antes-de-la-reunion-caputo-bessent-esten-nid15122026"],["Perfil","https://perfil.com/economia/el-riesgo-pais-arranca-la-semana-al-alza-mientras-el-mercado-espera-la-reunion-de-luis-caputo-con-scott-bessent-en-eeuu-atPrK4Z382Wm"]]},
+   {t:"Mañana el PBI y esta semana el FMI",x:"El miércoles 16 el INDEC publica el PBI del tercer trimestre, que confirmaría la recesión técnica. El Directorio del FMI trataría esta semana la tercera revisión, con un desembolso de unos US$ 900 millones. Argentina no cumplió la meta fiscal de mitad de año y necesita un perdón (waiver), aunque superó la meta de reservas. En enero vencen unos US$ 4.400 millones de bonos.",i:"El dinero del FMI y de otros organismos es parte del plan para pagar los bonos de enero.",f:[["iProfesional","https://www.iprofesional.com/finanzas/471698-veredicto-fmi-mantiene-vilo-argentina-impacta-bolsillo-diciembre-2026"]]}
+  ]},
+  {s:"Argentina · Política",items:[
+   {t:"Milei habló en el G20 y defendió la desregulación",x:"En la primera sesión de trabajo del G20 en Miami, Milei dijo que regular condena a una sociedad a la pobreza y que su gobierno lleva más de 20.000 desregulaciones. Habló poco más de cinco minutos, el máximo permitido. Hasta ahora no se informó una reunión a solas con Donald Trump. Hoy vuelve a hablar en la cumbre.",i:"La relación con EE.UU. es uno de los apoyos que mira el mercado. Las cifras del discurso son del propio Presidente.",f:[["Infobae","https://www.infobae.com/politica/2026/12/14/milei-hablo-en-la-cumbre-del-g20-y-defendio-su-politica-economica-argentina-es-un-ejemplo-supera-las-20000-desregulaciones/"],["La Gaceta","https://www.lagaceta.com.ar/nota/1166990/politica/milei-defendio-gestion-cumbre-g20-regular-condenar-sociedad-pobreza.html"]]},
+   {t:"Congreso: PASO el miércoles y Presupuesto el jueves",x:"Diputados sesiona el miércoles 16 a las 12 para suspender las PASO de 2027. El oficialismo cree que tiene el quórum de 129, pero no está asegurado. La sesión podría seguir hasta la madrugada del jueves. El jueves 17 el Senado trata el Presupuesto 2027, con $9,3 billones para las universidades. Como el Senado cambió el texto, debe volver a Diputados, que tiene otra sesión prevista el 22 de diciembre.",i:"Un Presupuesto aprobado es una señal de orden fiscal que el mercado espera antes de los pagos de 2027.",f:[["El Destape","https://www.eldestapeweb.com/politica/diputados-convoco-sesion-lla-quiere-resolver-suspension-paso-tratar-proyecto-soberania-20261211153348"],["Parlamentario","https://www.parlamentario.com/2026/12/10/con-la-modificacion-de-las-partidas-universitarias-el-senado-firmo-el-dictamen-del-presupuesto-2027/"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"Suben las acciones, pero caen los bonos y el riesgo país toca 971",x:"El lunes el MSCI Merval subió 1,8 %, a 87.164 puntos. En Nueva York ganaron Edenor (+3,8 %), YPF (+3,7 %) y Adecoagro (+3,4 %). En cambio, los bonos en dólares cayeron cerca de 1 % y el riesgo país subió 27 puntos, a 971, el nivel más alto desde el 3 de diciembre. Los analistas dicen que la idea de una recompra de deuda genera dudas sobre de dónde saldría el dinero. En el año, las acciones líderes caen 19 % en pesos.",i:"Un riesgo país cerca de 1.000 hace más caro que Argentina consiga crédito nuevo para pagar su deuda.",f:[["Infobae","https://www.infobae.com/economia/2026/12/14/suben-las-acciones-argentinas-mientras-caen-los-bonos-y-se-eleva-el-riesgo-pais/"],["Perfil","https://perfil.com/economia/el-riesgo-pais-arranca-la-semana-al-alza-mientras-el-mercado-espera-la-reunion-de-luis-caputo-con-scott-bessent-en-eeuu-atPrK4Z382Wm"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"Wall Street cayó más de 1 % por dudas sobre la inteligencia artificial",x:"El lunes el S&P 500 bajó 1,15 % y el Nasdaq 1,18 %. Nvidia cayó 3,1 %. Preocupa si el gran gasto en centros de datos dará ganancias. Hoy los futuros suben cerca de 0,6 %, después de buenos resultados de Oracle, cuyas ventas en la nube se duplicaron. Hoy sale en EE.UU. el índice de precios mayoristas (PPI).",i:"Cuando Wall Street cae, suele haber menos apetito por activos de riesgo, como los bonos argentinos.",f:[["Yahoo Finanzas (Reuters)","https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-advance-tech-005018842.html"],["Infobae","https://www.infobae.com/economia/2026/12/14/suben-las-acciones-argentinas-mientras-caen-los-bonos-y-se-eleva-el-riesgo-pais/"]]},
+   {t:"Trump y Xi se reúnen en Miami; la tregua comercial vence el 10 de enero",x:"Donald Trump y Xi Jinping se reúnen al margen del G20 en Florida, por cuarta vez este año. La tregua comercial entre los dos países vence el 10 de enero. Se habla de posibles rebajas de aranceles, de los chips y de compras chinas de productos agrícolas de EE.UU.",i:"Si la tregua se extiende, baja la tensión en el comercio mundial. Las compras agrícolas de China también importan para la soja argentina.",f:[["investingLive","https://investinglive.com/news/trump-and-xi-set-for-florida-talks-with-trade-truce-deadline-just-around-the-corner"]]},
+   {t:"Dólar fuerte y más subas de tasas: oro y bitcoin bajo presión",x:"El lunes el oro cayó 1,8 % porque el dólar llegó a su nivel más alto en unos 20 meses. El mercado da 85 % de probabilidad a otra suba de tasas de la Fed en enero. Hoy el oro rebota algo, el petróleo WTI baja a unos US$ 77 y el bitcoin cae otro 2 %, cerca de US$ 45.800. El jueves deciden tasas el Banco Central Europeo y el Banco de Inglaterra, y el viernes el Banco de Japón.",i:"Tasas altas en EE.UU. atraen dólares hacia ese país y encarecen el crédito para los países emergentes.",f:[["CNBC","https://cnbc.com/amp/2026/12/14/gold-price-today-metals-federal-reserve.html"],["Yahoo Finanzas (Reuters)","https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-advance-tech-005018842.html"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"Qué aumentos llegan en diciembre, gremio por gremio",x:"La mayoría de los convenios da subas de entre 1,5 % y 3,6 % este mes. Algunos ejemplos.",i:"Los bonos no remunerativos no suman para el aguinaldo ni para la jubilación. El aguinaldo vence el viernes 18, con tolerancia hasta el 24.",f:[["Noticias de Bariloche","https://www.noticiasdebariloche.com.ar/uno-por-uno-todos-los-trabajadores-que-recibiran-aumento-en-diciembre-2026-y-aguinaldo/"],["La Nación","https://www.lanacion.com.ar/economia/paritarias-con-aumento-cuanto-cobran-los-empleados-de-comercio-en-diciembre-de-2026-con-el-aguinaldo-nid01122026/"]],tabla:{cols:["Gremio","Diciembre"],rows:[
+    ["Comercio","1,9 %; básico de un vendedor ≈ $1,40 millones"],
+    ["Metalúrgicos (UOM)","4 % desde el 1° de diciembre"],
+    ["Mecánicos (SMATA)","2,5 %"],
+    ["Casas particulares","1,7 %"],
+    ["Sanidad (FATSA)","1,5 % y $60.000 no remunerativos"],
+    ["Choferes AMBA (UTA)","$200.000 de bono en diciembre y $100.000 en enero"]
+   ]}},
+   {t:"El dato de hoy será la base de las paritarias de 2027",x:"Comercio vuelve a negociar en enero de 2027. Otros gremios, como camioneros y plásticos, cobran en enero el aumento de diciembre. El dato de inflación de hoy será la referencia en esas mesas, en una economía que entró en recesión.",i:"Si la inflación baja más rápido que los aumentos ya pactados, los sueldos recuperan algo de poder de compra; si no, pierden.",f:[["La Nación","https://www.lanacion.com.ar/economia/paritarias-con-aumento-cuanto-cobran-los-empleados-de-comercio-en-diciembre-de-2026-con-el-aguinaldo-nid01122026/"],["Noticias de Bariloche","https://www.noticiasdebariloche.com.ar/uno-por-uno-todos-los-trabajadores-que-recibiran-aumento-en-diciembre-2026-y-aguinaldo/"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"El dólar oficial bajó a Bs 11,87, quinta baja seguida",x:"El Banco Central de Bolivia fijó el oficial en Bs 11,87 para este martes, 4 centavos menos que el lunes. El paralelo también bajó unos 2 o 3 centavos y está casi igual al oficial, cerca de Bs 11,90. El tipo de cambio es flexible desde fines de junio y puede moverse cada día.",i:"Con oficial y paralelo casi iguales, no hay ventaja en cambiar dólares fuera del banco.",f:[["Red Uno","https://www.reduno.com.bo/economia/necesitas-comprar-dolares-asi-cotiza-la-moneda-estadounidense-este-martes-20261215061925"]]},
+   {t:"Paz espera cerrar el año con más de US$ 2.000 millones en reservas líquidas",x:"El presidente Rodrigo Paz dijo que Bolivia cerraría 2026 con más de US$ 2.000 millones en reservas líquidas, frente a unos US$ 52 millones al llegar al Gobierno. Con el oro y otros activos, superarían los US$ 4.500 millones. También dijo que el déficit fiscal bajó 30 %. El presupuesto 2027 prevé un déficit de 6,7 % del PIB, frente a 9,2 % este año.",i:"Más reservas dan al Banco Central más margen para cuidar el valor del boliviano.",f:[["El Deber","https://eldeber.com.bo/economia/paz-dice-pais-cerrara-2026-us-2-000-millones-liquidos-reservas-internacionales_1797180636"]]},
+   {t:"El Gobierno reconoce malestar y dice que priorizará la economía",x:"El ministro de la Presidencia, Fernando Aramayo, dijo que muchos bolivianos están decepcionados. Según la encuesta de Ipsos Ciesmori de noviembre, la aprobación de la gestión bajó a 22 %. El Gobierno dice que pondrá el foco en la producción y en la recuperación económica con paz social, después de un año con la liberación del dólar y el fin del subsidio al diésel.",i:"El clima social pesa en temas pendientes, como el salario mínimo de 2027 y el precio de la gasolina.",f:[["Visión 360","https://www.vision360.bo/noticias/2026/12/12/81496-el-gobierno-reconoce-que-muchos-bolivianos-estan-decepcionados-y-decide-priorizar-la-economia"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación de noviembre (Argentina)","≈ 1,8 % esperado (REM)","sale hoy 16:00"],
+  ["Inflación anual (Argentina)","31,1 %","23,2 %"],
+  ["Crecimiento Argentina (FMI)","2,1 %","—"],
+  ["Tasa de la Fed","4,00–4,25 %","85 % de chance de suba en enero"],
+  ["Inflación Bolivia","9,2 % (Banco Central)","10,7 % (presupuesto)"],
+  ["Déficit fiscal Bolivia","9,2 % del PIB","6,7 % del PIB (presupuesto)"]
+ ]},
+ proynote:"Argentina: REM del BCRA y previsión del FMI de octubre. EE.UU.: proyecciones de la Reserva Federal y CME FedWatch. Bolivia: Banco Central de Bolivia y proyecto de presupuesto 2027. Al cerrar esta edición, el INDEC todavía no había publicado la inflación de noviembre.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta, el blue sube a 1700 y el USDT está cerca de 1758. El riesgo país subió a 971 puntos y el Merval ganó uno coma ocho por ciento. En Bolivia, el dólar oficial bajó a 11 con 87 bolivianos y el paralelo está casi igual. En el mundo, los futuros de Wall Street suben después de una caída de más de uno por ciento, y el bitcoin baja a unos 45 mil 800 dólares.",
+ perspectivas:[
+  {p:"Hoy",t:"Si la inflación de noviembre sale cerca o debajo de 1,8 % y la reunión con Bessent deja anuncios concretos, los bonos podrían recuperarse. Un dato peor o una reunión sin novedades pueden acercar el riesgo país a 1.000."},
+  {p:"Esta semana",t:"El PBI del miércoles, la sesión por las PASO y el Presupuesto del jueves pueden mover al mercado en cualquier dirección. La aprobación del FMI daría algo de alivio para los pagos de enero."},
+  {p:"Enero 2027",t:"El vencimiento de unos US$ 4.400 millones es la próxima prueba. Una recompra de deuda solo bajaría el riesgo país si se aclara de dónde sale el dinero."},
+  {p:"Sueldos en pesos",t:"Los aumentos de diciembre rondan entre 1,5 % y 3,6 %. Si la inflación sigue bajando, varios gremios podrían ganarle a los precios este mes; con la economía en recesión, las paritarias de 2027 serán más duras."},
+  {p:"Mundo",t:"Más subas de tasas en EE.UU. pueden seguir fortaleciendo al dólar y presionando al oro y al bitcoin. Un acuerdo entre Trump y Xi podría dar alivio al comercio mundial."},
+  {p:"Bolivia",t:"El dólar está tranquilo y las reservas suben. El malestar social, el salario mínimo de 2027 y el futuro subsidio a la gasolina pueden traer tensión en las próximas semanas."}
+ ],
+ agenda:[
+  ["Mar 15/12","INDEC publica la inflación de noviembre (16:00); Caputo se reúne con Bessent (13:30); reunión Trump–Xi; precios mayoristas (PPI) en EE.UU."],
+  ["Mié 16/12","INDEC publica el PBI del 3er trimestre; Diputados sesiona por la suspensión de las PASO (12:00)"],
+  ["Jue 17/12","El Senado vota el Presupuesto 2027; deciden tasas el BCE y el Banco de Inglaterra"],
+  ["Vie 18/12","Vence el pago del aguinaldo; decide tasas el Banco de Japón"],
+  ["Esta semana","El Directorio del FMI trataría la tercera revisión (día sin confirmar)"],
+  ["Mar 22/12","Diputados trataría el Presupuesto si el Senado lo cambia"],
+  ["Jue 24/12","Pago de intereses al FMI (unos US$ 338 millones); límite con tolerancia para el aguinaldo"],
+  ["Dom 10/01","Vence la tregua comercial entre EE.UU. y China"]
+ ]
+},
+
+{
  fecha:"2026-12-14", hora:"10:15", audio:"audio/2026-12-14.mp4", titulo:"Lunes 14 de diciembre de 2026",
  resumen:"Empieza una semana cargada. El martes el INDEC publica la inflación de noviembre, que se espera cerca de 1,8 %. El miércoles sale el PBI del tercer trimestre, que confirmaría la recesión técnica, y el jueves el Senado vota el Presupuesto 2027. El FMI trataría esta semana la revisión del acuerdo, con un desembolso de unos US$ 900 millones. El petróleo rebota cerca de 1 % por nuevos ataques en el Golfo. En Bolivia, el dólar oficial bajó a Bs 11,91.",
  tablero:[
