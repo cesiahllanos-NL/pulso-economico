@@ -304,7 +304,6 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     <nav class="secs" aria-label="Secciones">
       <a href="#mi-cambio">Pesos a bolivianos</a>
       <a href="#hoy">Hoy</a>
-      <a href="#calculadora">Calculadora</a>
       <a href="#evolucion">Gráficos</a>
       <a href="#dias">Días anteriores</a>
     </nav>
@@ -404,57 +403,6 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
       </div>
     </div>
     <p class="foot">El número grande es el precio de venta: lo que pagas por 1 dólar o 1 USDT. La brecha compara precios de venta con el oficial del mismo país.</p>
-  </section>
-
-  <section class="blk" id="calculadora">
-    <h2>Calculadora</h2>
-    <div class="card calc-card">
-      <form class="calc2" id="calc-form" autocomplete="off">
-        <label class="f-monto" for="calc-monto">Monto
-          <input id="calc-monto" type="number" inputmode="decimal" min="0" step="any" value="100">
-        </label>
-        <label for="calc-de">Tengo
-          <select id="calc-de" class="dash-select">
-            <option value="BOB" selected>Bolivianos (Bs)</option>
-            <option value="ARS">Pesos argentinos ($)</option>
-            <option value="USD">Dólares en efectivo (US$)</option>
-            <option value="USDT">USDT</option>
-          </select>
-        </label>
-        <button type="button" class="swap" id="calc-swap" aria-label="Invertir monedas" title="Invertir monedas">⇄</button>
-        <label for="calc-a">Quiero
-          <select id="calc-a" class="dash-select">
-            <option value="USD" selected>Dólares en efectivo (US$)</option>
-            <option value="USDT">USDT</option>
-            <option value="BOB">Bolivianos (Bs)</option>
-            <option value="ARS">Pesos argentinos ($)</option>
-          </select>
-        </label>
-        <label class="f-com" for="calc-com">Comisión %
-          <input id="calc-com" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="0">
-        </label>
-      </form>
-      <div class="chips" role="group" aria-label="Montos rápidos">
-        <button type="button" class="chip" data-m="10">10</button>
-        <button type="button" class="chip" data-m="50">50</button>
-        <button type="button" class="chip" data-m="100">100</button>
-        <button type="button" class="chip" data-m="500">500</button>
-        <button type="button" class="chip" data-m="1000">1.000</button>
-        <button type="button" class="chip" data-m="5000">5.000</button>
-      </div>
-      <div class="calc-out" aria-live="polite">
-        <span class="muted">Mejor opción</span>
-        <div class="res" data-draw="calcres">—</div>
-        <div class="muted" data-draw="calchow">—</div>
-      </div>
-      <div class="tw">
-        <table class="t routes">
-          <thead><tr><th>Cómo cambias</th><th>Cotización usada</th><th>Recibes</th><th>Vs. mejor</th></tr></thead>
-          <tbody data-draw="calctab"></tbody>
-        </table>
-      </div>
-      <p class="foot">Para comprar dólares se usa el precio de venta (lo que te cobran); para vender dólares, el de compra (lo que te pagan). El dólar en efectivo (US$) y el USDT son distintos: cada uno tiene su propia cotización. Entre Bs y $, o entre efectivo y USDT, se pasa por la otra moneda. La comisión se descuenta del resultado.</p>
-    </div>
   </section>
 
   <section class="blk" id="evolucion">
