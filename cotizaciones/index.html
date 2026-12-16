@@ -347,7 +347,7 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     <article class="card" id="tc-evo">
       <div class="sec-head"><h3>Cómo fue variando el tipo de cambio</h3><span class="unit">Bs por peso argentino</span></div>
       <div class="chart dash-skeleton" data-draw="tc-chart" role="img" aria-label="Tipo de cambio de pesos a bolivianos día por día"></div>
-      <p class="foot">Se calcula así: (precio del USDT en Bolivia − ganancia fija por USDT) ÷ precio del USDT en Argentina. Los dos precios del USDT son los de Binance P2P y se actualizan solos. El gráfico usa el cierre de cada día del dólar cripto en Argentina y del paralelo/USDT en Bolivia, así que puede diferir un poco del de hoy. El tipo de cambio se redondea hacia abajo a 4 decimales.</p>
+      <p class="foot">Se calcula así: (precio del USDT en Bolivia − ganancia fija por USDT) ÷ precio del USDT en Argentina. Los dos precios del USDT son los de Binance P2P y se actualizan solos. El gráfico usa el cierre de cada día del dólar cripto en Argentina y del paralelo/USDT en Bolivia, así que puede diferir un poco del de hoy. Se usa el tipo de cambio exacto, así la ganancia queda justo en lo fijado por cada USDT.</p>
     </article>
   </section>
 
@@ -854,7 +854,7 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
       if (!ar || !bo) return [];
       const ganancia = 0.5;
       const tc = (bo - ganancia) / ar;
-      const tc4 = Math.floor(tc * 10000) / 10000;
+      const tc4 = tc;
       return [{ tc, tc4, bs100k: Math.round(100000 * tc4 * 100) / 100, usdt_ar: ar, usdt_bo: bo }];
     }
   });
@@ -873,7 +873,7 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
   });
   const tcF = (v, d) => Number(v).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const tcRow = () => { const t = dash.data('tcambio'); return t.status === 'ok' && t.data && t.data[0] ? t.data[0] : null; };
-  dash.draw('tc4', (el) => { const r = tcRow(); el.textContent = r ? tcF(r.tc4, 4) : '—'; });
+  dash.draw('tc4', (el) => { const r = tcRow(); el.textContent = r ? tcF(r.tc4, 6) : '—'; });
   dash.draw('tc100k', (el) => { const r = tcRow(); el.textContent = r ? tcF(r.bs100k, 2) : '—'; });
   dash.draw('tcar', (el) => { const r = tcRow(); el.textContent = r ? tcF(r.usdt_ar, 2) : '—'; });
   dash.draw('tcbo', (el) => { const r = tcRow(); el.textContent = r ? tcF(r.usdt_bo, 2) : '—'; });
@@ -888,7 +888,7 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     const gan = usdt * bo - bs;
     return { monto, tc4, bs, usdt, gan, ganu: gan / bo, gana: gan / bo * ar };
   };
-  dash.draw('tcc-tc', (el) => { const c = window.tcCalc(); el.textContent = c ? tcF(c.tc4, 4) : '—'; });
+  dash.draw('tcc-tc', (el) => { const c = window.tcCalc(); el.textContent = c ? tcF(c.tc4, 6) : '—'; });
   dash.draw('tcc-bs', (el) => { const c = window.tcCalc(); el.textContent = c ? 'Bs ' + tcF(c.bs, 2) : '—'; });
   dash.draw('tcc-usdt', (el) => { const c = window.tcCalc(); el.textContent = c ? tcF(c.usdt, 2) + ' USDT' : '—'; });
   dash.draw('tcc-gan', (el) => { const c = window.tcCalc(); el.textContent = c ? 'Bs ' + tcF(c.gan, 2) : '—'; });
@@ -901,7 +901,7 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     const h = d.status === 'ok' ? String((d.data.find((x) => x.id === 'ar-usdt') || {}).hora || '') : '';
     const m = h.match(/^(\d{4})-(\d{2})-(\d{2})/);
     const fecha = m ? `${m[3]}/${m[2]}/${m[1]}` : 'hoy';
-    el.textContent = `Cotización del ${fecha}\n${tcF(c.monto, 0)} pesos argentinos = Bs ${tcF(c.bs, 2)}\nTipo de cambio: ${tcF(c.tc4, 4)} Bs por peso\nPago por QR.`;
+    el.textContent = `Cotización del ${fecha}\n${tcF(c.monto, 0)} pesos argentinos = Bs ${tcF(c.bs, 2)}\nTipo de cambio: ${tcF(c.tc4, 6)} Bs por peso\nPago por QR.`;
   });
   (function () {
     const f = document.getElementById('tc-form');
