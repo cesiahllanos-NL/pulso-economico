@@ -328,11 +328,14 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
         <form class="tcin" id="tc-form" autocomplete="off">
           <label for="tc-monto">Pesos que compro (ARS)<input id="tc-monto" type="number" inputmode="decimal" min="0" step="any" value="100000"></label>
         </form>
+        <div class="chips" id="tc-chips" role="group" aria-label="Montos rápidos"><button type="button" class="chip" data-tm="100000">100 mil</button><button type="button" class="chip" data-tm="1000000">1 millón</button><button type="button" class="chip" data-tm="5000000">5 millones</button><button type="button" class="chip" data-tm="20000000">20 millones</button></div>
         <div class="tcout" aria-live="polite">
           <div><span>Tipo de cambio</span><span data-draw="tcc-tc">—</span></div>
           <div><span>Pagas por QR</span><span data-draw="tcc-bs">—</span></div>
           <div><span>USDT que compras</span><span data-draw="tcc-usdt">—</span></div>
-          <div><span>Ganancia</span><span data-draw="tcc-gan">—</span></div>
+          <div><span>Ganancia en Bs</span><span data-draw="tcc-gan">—</span></div>
+          <div><span>Ganancia en USDT</span><span data-draw="tcc-ganu">—</span></div>
+          <div><span>Ganancia en pesos</span><span data-draw="tcc-gana">—</span></div>
         </div>
       </div>
     </div>
@@ -882,12 +885,15 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     if (!r || !isFinite(monto)) return null;
     const ar = r.usdt_ar, bo = r.usdt_bo, tc4 = r.tc4;
     const usdt = monto / ar, bs = monto * tc4;
-    return { monto, tc4, bs, usdt, gan: usdt * bo - bs };
+    const gan = usdt * bo - bs;
+    return { monto, tc4, bs, usdt, gan, ganu: gan / bo, gana: gan / bo * ar };
   };
   dash.draw('tcc-tc', (el) => { const c = window.tcCalc(); el.textContent = c ? tcF(c.tc4, 4) : '—'; });
   dash.draw('tcc-bs', (el) => { const c = window.tcCalc(); el.textContent = c ? 'Bs ' + tcF(c.bs, 2) : '—'; });
   dash.draw('tcc-usdt', (el) => { const c = window.tcCalc(); el.textContent = c ? tcF(c.usdt, 2) + ' USDT' : '—'; });
   dash.draw('tcc-gan', (el) => { const c = window.tcCalc(); el.textContent = c ? 'Bs ' + tcF(c.gan, 2) : '—'; });
+  dash.draw('tcc-ganu', (el) => { const c = window.tcCalc(); el.textContent = c ? tcF(c.ganu, 2) + ' USDT' : '—'; });
+  dash.draw('tcc-gana', (el) => { const c = window.tcCalc(); el.textContent = c ? '$ ' + tcF(c.gana, 0) : '—'; });
   dash.draw('tc-msg', (el) => {
     const c = window.tcCalc();
     if (!c) { el.textContent = '—'; return; }
@@ -899,8 +905,9 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
   });
   (function () {
     const f = document.getElementById('tc-form');
-    const go = () => ['tcc-tc', 'tcc-bs', 'tcc-usdt', 'tcc-gan', 'tc-msg'].forEach((n) => dash.draw(n));
+    const go = () => ['tcc-tc', 'tcc-bs', 'tcc-usdt', 'tcc-gan', 'tcc-ganu', 'tcc-gana', 'tc-msg'].forEach((n) => dash.draw(n));
     if (f) { f.addEventListener('input', go); f.addEventListener('submit', (e) => e.preventDefault()); }
+    document.querySelectorAll('#tc-chips .chip').forEach((ch) => ch.addEventListener('click', () => { const i = document.getElementById('tc-monto'); if (i) { i.value = ch.dataset.tm; go(); } }));
     const b = document.getElementById('tc-copiar'), ok = document.getElementById('tc-copiado');
     if (b) b.addEventListener('click', async () => {
       const el = document.querySelector('.cz [data-draw="tc-msg"]');
