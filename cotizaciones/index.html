@@ -276,6 +276,23 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
 .cz .top-row { display: flex; justify-content: space-between; align-items: center; gap: var(--cds-gap-sm); flex-wrap: wrap; }
 
 .cz .foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 70ch; }
+/* tu cambio ARS -> Bs */
+.cz .tcx { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md); }
+.cz .tc-hero { background: var(--c-bo); color: #fff; border-radius: calc(var(--cds-radius) * 1.5); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.cz .tc-hero .lbl { font-size: var(--cds-font-size-caption); opacity: .85; }
+.cz .tc-hero .tcbig { font-family: var(--font-anthropic-serif); font-size: clamp(44px, 8vw, 72px); line-height: 1; font-variant-numeric: tabular-nums; }
+.cz .tc-hero .sub { font-size: var(--cds-font-size-caption); opacity: .9; font-variant-numeric: tabular-nums; }
+.cz.bw .tc-hero { background: var(--color-fg); color: var(--color-bg); }
+.cz .tcin { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--cds-gap-sm); }
+.cz .tcin label { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cz .tcout { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--cds-gap-sm); margin-top: var(--cds-gap-md); }
+.cz .tcout div { padding: 8px 10px; border-radius: var(--cds-radius); background: color-mix(in srgb, var(--c-bo) 9%, transparent); display: flex; flex-direction: column; }
+.cz .tcout span:first-child { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cz .tcout span:last-child { font-size: var(--cds-font-size-heading); font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+.cz .msg { width: 100%; box-sizing: border-box; min-height: 110px; font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 10px; white-space: pre-wrap; }
+.cz .btnp { font: inherit; padding: 10px 18px; border-radius: var(--cds-radius); border: 0; background: var(--c-bo); color: #fff; cursor: pointer; min-height: 44px; }
+.cz.bw .btnp { background: var(--color-fg); color: var(--color-bg); }
+
 </style>
 
 <div class="cz">
@@ -285,6 +302,7 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     <p class="muted">Precios actualizados el <span data-draw="hora" data-source="cotiz" data-field="hora" data-where="id=ar-blue">—</span>.</p>
     <div class="top-row">
     <nav class="secs" aria-label="Secciones">
+      <a href="#mi-cambio">Pesos a bolivianos</a>
       <a href="#hoy">Hoy</a>
       <a href="#calculadora">Calculadora</a>
       <a href="#evolucion">Gráficos</a>
@@ -296,6 +314,40 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     </div>
     </div>
   </header>
+
+  <section class="blk" id="mi-cambio">
+    <h2>Pesos argentinos pagados en bolivianos</h2>
+    <div class="tcx">
+      <div class="tc-hero" id="tc-hero">
+        <span class="lbl">Tipo de cambio de hoy (Bs por cada peso argentino)</span>
+        <div class="tcbig" data-draw="tc4">—</div>
+        <span class="sub">100.000 pesos = Bs <b data-draw="tc100k">—</b></span>
+        <span class="sub">USDT en Argentina $ <b data-draw="tcar">—</b> · USDT en Bolivia Bs <b data-draw="tcbo">—</b></span>
+      </div>
+      <div class="card">
+        <h3>Calculadora</h3>
+        <form class="tcin" id="tc-form" autocomplete="off">
+          <label for="tc-monto">Pesos que compro (ARS)<input id="tc-monto" type="number" inputmode="decimal" min="0" step="any" value="100000"></label>
+        </form>
+        <div class="tcout" aria-live="polite">
+          <div><span>Tipo de cambio</span><span data-draw="tcc-tc">—</span></div>
+          <div><span>Pagas por QR</span><span data-draw="tcc-bs">—</span></div>
+          <div><span>USDT que compras</span><span data-draw="tcc-usdt">—</span></div>
+          <div><span>Ganancia</span><span data-draw="tcc-gan">—</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="tc-mensaje">
+      <h3>Mensaje para copiar y pegar</h3>
+      <div class="msg" data-draw="tc-msg">—</div>
+      <div><button type="button" class="btnp" id="tc-copiar">Copiar mensaje</button> <span class="muted" id="tc-copiado" hidden>Copiado.</span></div>
+    </div>
+    <article class="card" id="tc-evo">
+      <div class="sec-head"><h3>Cómo fue variando el tipo de cambio</h3><span class="unit">Bs por peso argentino</span></div>
+      <div class="chart dash-skeleton" data-draw="tc-chart" role="img" aria-label="Tipo de cambio de pesos a bolivianos día por día"></div>
+      <p class="foot">Se calcula así: (precio del USDT en Bolivia − ganancia fija por USDT) ÷ precio del USDT en Argentina. Los dos precios del USDT son los de Binance P2P y se actualizan solos. El gráfico usa el cierre de cada día del dólar cripto en Argentina y del paralelo/USDT en Bolivia, así que puede diferir un poco del de hoy. El tipo de cambio se redondea hacia abajo a 4 decimales.</p>
+    </article>
+  </section>
 
   <section class="blk" id="hoy">
     <div class="pais bo" id="bolivia">
@@ -839,6 +891,115 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
       const tv = tr.insertCell(); tv.className = 'n'; tv.textContent = window.czN(r.venta);
       window.czChg(tr.insertCell(), r.cambio);
     });
+  });
+</script>
+
+<script>
+  dash.calc('tcambio', {
+    inputs: ['cotiz'],
+    fn: (cotiz) => {
+      const ar = Number((cotiz.find((r) => r.id === 'ar-usdt') || {}).venta);
+      const bo = Number((cotiz.find((r) => r.id === 'bo-usdt') || {}).compra);
+      if (!ar || !bo) return [];
+      const ganancia = 0.5;
+      const tc = (bo - ganancia) / ar;
+      const tc4 = Math.floor(tc * 10000) / 10000;
+      return [{ tc, tc4, bs100k: Math.round(100000 * tc4 * 100) / 100, usdt_ar: ar, usdt_bo: bo }];
+    }
+  });
+  dash.calc('tchist', {
+    inputs: ['hist'],
+    fn: (hist) => {
+      const bo = new Map(), ar = new Map();
+      hist.forEach((r) => {
+        if (r.pais === 'Bolivia' && r.serie === 'Paralelo / USDT') bo.set(r.fecha, Number(r.venta));
+        if (r.pais === 'Argentina' && r.serie === 'Dólar cripto (USDT)') ar.set(r.fecha, Number(r.venta));
+      });
+      const ganancia = 0.5;
+      return [...ar.keys()].filter((f) => bo.has(f) && ar.get(f) > 0).sort()
+        .map((f) => ({ fecha: f, tc: Math.round((bo.get(f) - ganancia) / ar.get(f) * 1e6) / 1e6 }));
+    }
+  });
+  const tcF = (v, d) => Number(v).toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const tcRow = () => { const t = dash.data('tcambio'); return t.status === 'ok' && t.data && t.data[0] ? t.data[0] : null; };
+  dash.draw('tc4', (el) => { const r = tcRow(); el.textContent = r ? tcF(r.tc4, 4) : '—'; });
+  dash.draw('tc100k', (el) => { const r = tcRow(); el.textContent = r ? tcF(r.bs100k, 2) : '—'; });
+  dash.draw('tcar', (el) => { const r = tcRow(); el.textContent = r ? tcF(r.usdt_ar, 2) : '—'; });
+  dash.draw('tcbo', (el) => { const r = tcRow(); el.textContent = r ? tcF(r.usdt_bo, 2) : '—'; });
+
+  window.tcCalc = () => {
+    const r = tcRow();
+    const num = (id) => { const e = document.getElementById(id); const v = e ? parseFloat(String(e.value).replace(',', '.')) : NaN; return isFinite(v) ? v : NaN; };
+    const monto = num('tc-monto');
+    if (!r || !isFinite(monto)) return null;
+    const ar = r.usdt_ar, bo = r.usdt_bo, tc4 = r.tc4;
+    const usdt = monto / ar, bs = monto * tc4;
+    return { monto, tc4, bs, usdt, gan: usdt * bo - bs };
+  };
+  dash.draw('tcc-tc', (el) => { const c = window.tcCalc(); el.textContent = c ? tcF(c.tc4, 4) : '—'; });
+  dash.draw('tcc-bs', (el) => { const c = window.tcCalc(); el.textContent = c ? 'Bs ' + tcF(c.bs, 2) : '—'; });
+  dash.draw('tcc-usdt', (el) => { const c = window.tcCalc(); el.textContent = c ? tcF(c.usdt, 2) + ' USDT' : '—'; });
+  dash.draw('tcc-gan', (el) => { const c = window.tcCalc(); el.textContent = c ? 'Bs ' + tcF(c.gan, 2) : '—'; });
+  dash.draw('tc-msg', (el) => {
+    const c = window.tcCalc();
+    if (!c) { el.textContent = '—'; return; }
+    const d = dash.data('cotiz');
+    const h = d.status === 'ok' ? String((d.data.find((x) => x.id === 'ar-usdt') || {}).hora || '') : '';
+    const m = h.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    const fecha = m ? `${m[3]}/${m[2]}/${m[1]}` : 'hoy';
+    el.textContent = `Cotización del ${fecha}\n${tcF(c.monto, 0)} pesos argentinos = Bs ${tcF(c.bs, 2)}\nTipo de cambio: ${tcF(c.tc4, 4)} Bs por peso\nPago por QR.`;
+  });
+  (function () {
+    const f = document.getElementById('tc-form');
+    const go = () => ['tcc-tc', 'tcc-bs', 'tcc-usdt', 'tcc-gan', 'tc-msg'].forEach((n) => dash.draw(n));
+    if (f) { f.addEventListener('input', go); f.addEventListener('submit', (e) => e.preventDefault()); }
+    const b = document.getElementById('tc-copiar'), ok = document.getElementById('tc-copiado');
+    if (b) b.addEventListener('click', async () => {
+      const el = document.querySelector('.cz [data-draw="tc-msg"]');
+      const txt = el ? el.textContent : '';
+      try { await navigator.clipboard.writeText(txt); }
+      catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) {} ta.remove(); }
+      if (ok) { ok.hidden = false; setTimeout(() => { ok.hidden = true; }, 2000); }
+    });
+    let lw = document.documentElement.clientWidth, tt;
+    window.addEventListener('resize', () => { clearTimeout(tt); tt = setTimeout(() => { const w = document.documentElement.clientWidth; if (w !== lw) { lw = w; dash.draw('tc-chart'); } }, 150); });
+  })();
+  dash.draw('tc-chart', (el) => {
+    const src = dash.data('tchist');
+    if (src.status !== 'ok') { if (src.status !== 'loading') { el.classList.remove('dash-skeleton'); el.textContent = '—'; } return; }
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    const parse = d3.utcParse('%Y-%m-%d');
+    const pts = src.data.map((r) => ({ d: parse(r.fecha), v: Number(r.tc) })).filter((p) => p.d && isFinite(p.v));
+    if (!pts.length) { el.textContent = 'Sin datos.'; return; }
+    const W = Math.max(260, el.clientWidth), H = 240, m = { t: 10, r: 18, b: 24, l: 62 };
+    const x = d3.scaleUtc().domain(d3.extent(pts, (p) => p.d)).range([m.l, W - m.r]);
+    const ext = d3.extent(pts, (p) => p.v), pad = (ext[1] - ext[0]) * 0.08 || ext[1] * 0.02;
+    const y = d3.scaleLinear().domain([ext[0] - pad, ext[1] + pad]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('height', H);
+    const ty = y.ticks(5);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ty).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ty).tickFormat((v) => tcF(v, 4)).tickSizeOuter(0));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 80))).tickFormat(d3.utcFormat('%m/%y')).tickSizeOuter(0));
+    svg.append('path').attr('d', d3.area().x((p) => x(p.d)).y0(H - m.b).y1((p) => y(p.v))(pts)).style('fill', 'var(--c-bo)').style('fill-opacity', 0.08);
+    svg.append('path').attr('d', d3.line().x((p) => x(p.d)).y((p) => y(p.v))(pts)).attr('fill', 'none').attr('stroke-width', 2.2).style('stroke', 'var(--c-bo)');
+    const lp = pts[pts.length - 1];
+    svg.append('circle').attr('cx', x(lp.d)).attr('cy', y(lp.v)).attr('r', 4).style('fill', 'var(--c-bo)');
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+    const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+    const dates = pts.map((p) => +p.d);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev); const t = +x.invert(px);
+        let i = d3.bisectLeft(dates, t); if (i > 0 && (i >= dates.length || t - dates[i - 1] < dates[i] - t)) i--;
+        const p = pts[i], cx = x(p.d);
+        rule.attr('x1', cx).attr('x2', cx).attr('visibility', 'visible');
+        tip.attr('hidden', null).html('');
+        tip.append('div').attr('class', 't').text(d3.utcFormat('%d/%m/%Y')(p.d));
+        tip.append('div').text('Bs ' + tcF(p.v, 4) + ' por peso · 100.000 = Bs ' + tcF(p.v * 100000, 0));
+        const tw = tip.node().offsetWidth; tip.style('left', Math.min(Math.max(0, cx + 10), W - tw) + 'px').style('top', '4px');
+      })
+      .on('pointerleave', () => { rule.attr('visibility', 'hidden'); tip.attr('hidden', ''); });
   });
 </script>
 
