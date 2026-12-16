@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cotizaciones del dólar BO y AR · Pulso Económico</title>
+<meta name="description" content="Dólar oficial, paralelo, blue y USDT en Bolivia y Argentina: precios de hoy, brechas, calculadora, gráficos y días anteriores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<script>try{const t=localStorage.getItem('pulso-tema');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+/* Variables y cabecera de Pulso Económico (iguales a la página principal) */
+:root{color-scheme:light}
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --fg:#15202b; --muted:#5b6876; --line:#dde3ea;
+  --accent:#1d5fbf; --accent-soft:#e6eefa;
+  --up:#1f7a4d; --down:#b42318; --warn:#a15c00; --warn-soft:#fdf1dc; --ok-soft:#e3f3ea; --bad-soft:#fbe6e4;
+  --scr-bg:#ffffff; --scr-fg:#15202b; --scr-muted:#5b6876; --scr-kick:#1d5fbf; --scr-soft:#33414f; --scr-imp:#e6eefa; --scr-tile:#f0f3f7; --scr-cap:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.92) 35%);
+  --f-disp:"Archivo",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e141a; --surface:#151d25; --fg:#e6edf3; --muted:#9aa7b4; --line:#26313c;
+  --accent:#6ea8ff; --accent-soft:#1a2a40; --up:#4cc38a; --down:#ff7b6b; --warn:#f0b35a; --warn-soft:#2e2414; --ok-soft:#14291f; --bad-soft:#2f1715;  --scr-bg:#0f1722; --scr-fg:#eef3f8; --scr-muted:#93a1b0; --scr-kick:#7fb2ff; --scr-soft:#c9d4df; --scr-imp:rgba(127,178,255,.14); --scr-tile:rgba(255,255,255,.06); --scr-cap:linear-gradient(transparent,rgba(0,0,0,.7)); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --surface:#151d25; --fg:#e6edf3; --muted:#9aa7b4; --line:#26313c;
+  --accent:#6ea8ff; --accent-soft:#1a2a40; --up:#4cc38a; --down:#ff7b6b; --warn:#f0b35a; --warn-soft:#2e2414; --ok-soft:#14291f; --bad-soft:#2f1715;  --scr-bg:#0f1722; --scr-fg:#eef3f8; --scr-muted:#93a1b0; --scr-kick:#7fb2ff; --scr-soft:#c9d4df; --scr-imp:rgba(127,178,255,.14); --scr-tile:rgba(255,255,255,.06); --scr-cap:linear-gradient(transparent,rgba(0,0,0,.7)); color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:34px}
+.wrap>header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;border-bottom:3px solid var(--fg);padding-bottom:12px}
+.wrap>header h1{font-family:var(--f-disp);font-weight:800;font-size:2.3rem;letter-spacing:-.02em;margin:0;line-height:1}
+.kicker{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tabs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 -12px}
+.tabs a{font:600 .9rem var(--f-body);color:var(--muted);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--surface)}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+/* Equivalencias de las variables del dashboard con los colores de Pulso */
+:root{
+  --color-fg:var(--fg); --color-bg:var(--bg); --color-panel:var(--surface); --color-fg-muted:var(--muted); --color-border-line:var(--line);
+  --color-ok:var(--up); --color-bad:var(--down); --color-warn:var(--warn);
+  --font-anthropic-sans:var(--f-body); --font-anthropic-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --cds-gap-xs:4px; --cds-gap-sm:8px; --cds-gap-md:16px; --cds-gap-lg:24px; --cds-gap-xl:32px;
+  --cds-pad-sm:8px; --cds-pad-md:12px; --cds-pad-lg:16px;
+  --cds-font-size-caption:.82rem; --cds-font-size-body:15px; --cds-font-size-heading:1.25rem; --cds-font-size-title:2rem;
+  --cds-font-weight-medium:600; --cds-radius:10px;
+  --cds-chart-axis:color-mix(in srgb,var(--fg) 28%,var(--surface)); --cds-chart-grid:var(--line); --cds-chart-reference:var(--muted);
+  --cds-surface-popover:var(--surface); --cds-shadow-popover:0 6px 20px rgba(0,0,0,.14); --cds-border:var(--line); --cds-text-secondary:var(--muted);
+  --cds-dur-slow:320ms; --cds-ease-out:cubic-bezier(.2,.8,.2,1);
+}
+select.dash-select{font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg);background-color:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:8px 10px;width:100%;min-width:0;cursor:pointer}
+select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dash-skeleton{border-radius:var(--cds-radius);background:linear-gradient(90deg,color-mix(in srgb,var(--fg) 5%,transparent) 25%,color-mix(in srgb,var(--fg) 10%,transparent) 50%,color-mix(in srgb,var(--fg) 5%,transparent) 75%);background-size:200% 100%}
+@media (prefers-reduced-motion:no-preference){.dash-skeleton{animation:dsk 1.4s ease-in-out infinite}}
+@keyframes dsk{from{background-position:200% 0}to{background-position:-200% 0}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+/* Reemplazo mínimo de la API del dashboard: carga los JSON, calcula y dibuja. */
+(function () {
+  const SRC = { cotiz: './cotizaciones.json', hist: './historico.json' };
+  const res = {};
+  const calcs = [];
+  const draws = new Map();
+  const listeners = [];
+  Object.keys(SRC).forEach((k) => { res[k] = { status: 'loading', data: null }; });
+  const data = (id) => res[id] || { status: 'loading', data: null };
+  function compute() {
+    calcs.forEach((c) => { res[c.id] = { status: 'loading', data: null }; });
+    let changed = true;
+    while (changed) {
+      changed = false;
+      calcs.forEach((c) => {
+        if (res[c.id].status !== 'loading') return;
+        const ins = c.inputs.map(data);
+        if (ins.some((x) => x.status === 'error')) { res[c.id] = { status: 'error', data: null }; changed = true; return; }
+        if (ins.every((x) => x.status === 'ok')) {
+          try { res[c.id] = { status: 'ok', data: c.fn(...ins.map((x) => x.data)) }; }
+          catch (e) { console.error('calc ' + c.id, e); res[c.id] = { status: 'error', data: null }; }
+          changed = true;
+        }
+      });
+    }
+  }
+  function run(name) {
+    const fn = draws.get(name);
+    if (!fn) return;
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => {
+      try { fn(el); } catch (e) { console.error('draw ' + name, e); }
+    });
+  }
+  function runAll() {
+    draws.forEach((_, n) => run(n));
+    listeners.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+  }
+  window.dash = {
+    data,
+    calc(id, spec) { calcs.push({ id, inputs: spec.inputs || [], fn: spec.fn }); compute(); },
+    draw(name, fn) { if (typeof fn === 'function') draws.set(name, fn); run(name); },
+    onData(fn) { if (typeof fn === 'function') listeners.push(fn); }
+  };
+  function load(id) {
+    return fetch(SRC[id], { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then((d) => { res[id] = { status: 'ok', data: d }; })
+      .catch((e) => { console.error('No se pudo cargar ' + SRC[id], e); res[id] = { status: 'error', data: null }; })
+      .then(() => { compute(); runAll(); });
+  }
+  function start() {
+    Object.keys(SRC).forEach(load);
+    let lastW = document.documentElement.clientWidth, t;
+    const onResize = () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const w = document.documentElement.clientWidth;
+        if (w === lastW) return;
+        lastW = w; run('chart');
+      }, 150);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(document.documentElement);
+    else window.addEventListener('resize', onResize);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div style="display:grid;gap:6px">
+      <span class="kicker">Economía · Política · Mercados · Argentina, Bolivia y el mundo</span>
+      <h1>Pulso Económico</h1>
+    </div>
+    <nav class="tabs" aria-label="Apartados">
+      <a href="../">Noticiero</a>
+      <a href="./" aria-current="page">Cotizaciones del dólar</a>
+    </nav>
+  </header>
+
+<style>
+/* Layout: cabecera con navegación por secciones; cada país es un bloque con su color; tarjetas de precio en grilla. */
+.cz {
+  --c-bo: #1b8a5a; --c-bo-2: #d6a21e; --c-bo-3: #c8372d;
+  --c-ar: #3d8fd1; --c-ar-2: #8fc3ea;
+  --c-ofi: #6f7b8c; --c-cri: #d9822b;
+  --tint-bo: color-mix(in srgb, var(--c-bo) 10%, var(--color-panel));
+  --tint-ar: color-mix(in srgb, var(--c-ar) 10%, var(--color-panel));
+  display: flex; flex-direction: column; gap: var(--cds-gap-xl);
+  font-family: var(--font-anthropic-sans); color: var(--color-fg);
+}
+.cz h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.cz h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+.cz h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.cz p { margin: 0; }
+.cz .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.cz .num { font-variant-numeric: tabular-nums; }
+
+/* cabecera */
+.cz .top { display: flex; flex-direction: column; gap: var(--cds-gap-sm); padding-bottom: var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); }
+.cz .lead { color: var(--color-fg-muted); max-width: 64ch; }
+.cz .lead b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.cz nav.secs { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+.cz nav.secs a { font-size: var(--cds-font-size-caption); color: var(--color-fg); text-decoration: none; padding: 4px 12px; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-panel); }
+.cz nav.secs a:hover, .cz nav.secs a:focus-visible { border-color: var(--color-fg-muted); outline: none; }
+
+/* bloques por país */
+.cz .pais { display: flex; flex-direction: column; gap: var(--cds-gap-md); padding: var(--cds-pad-lg); border-radius: calc(var(--cds-radius) * 1.5); }
+.cz .pais.bo { background: var(--tint-bo); }
+.cz .pais.ar { background: var(--tint-ar); }
+.cz .pais-head { display: flex; align-items: center; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+.cz .flag { display: inline-flex; flex-direction: column; width: 22px; height: 15px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px var(--color-border-line); flex: none; }
+.cz .flag i { flex: 1; }
+.cz .flag.bo i:nth-child(1) { background: var(--c-bo-3); } .cz .flag.bo i:nth-child(2) { background: var(--c-bo-2); } .cz .flag.bo i:nth-child(3) { background: var(--c-bo); }
+.cz .flag.ar i:nth-child(1), .cz .flag.ar i:nth-child(3) { background: var(--c-ar-2); } .cz .flag.ar i:nth-child(2) { background: #fff; }
+.cz .unit { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+
+.cz .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); }
+.cz .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.cz .k-head { display: flex; align-items: center; gap: 8px; }
+.cz .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.cz .s-ofi { --s: var(--c-ofi); } .cz .s-bo { --s: var(--c-bo); } .cz .s-ar { --s: var(--c-ar); } .cz .s-cri { --s: var(--c-cri); }
+.cz .dot { background: var(--s); }
+.cz .big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.cz .big small { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-right: 4px; }
+.cz .cv { display: grid; grid-template-columns: 1fr 1fr; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); }
+.cz .cv div { display: flex; flex-direction: column; padding: 6px 8px; border-radius: calc(var(--cds-radius) * .6); background: color-mix(in srgb, var(--s) 8%, transparent); }
+.cz .cv span:first-child { color: var(--color-fg-muted); }
+.cz .cv span:last-child { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+.cz .pill { align-self: flex-start; font-size: var(--cds-font-size-caption); padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--color-warn) 14%, transparent); color: var(--color-fg); }
+.cz .pill b { font-variant-numeric: tabular-nums; font-weight: var(--cds-font-weight-medium); }
+.cz .pill.base { background: color-mix(in srgb, var(--c-ofi) 14%, transparent); }
+
+/* secciones generales */
+.cz section.blk { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+.cz .sec-head { display: flex; justify-content: space-between; align-items: center; gap: var(--cds-gap-md); flex-wrap: wrap; }
+
+/* calculadora */
+.cz .calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--cds-gap-md); align-items: end; }
+.cz .calc label, .cz .dia-ctl label { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: 0; }
+.cz input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background-color: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 8px 10px; font-variant-numeric: tabular-nums; width: 100%; box-sizing: border-box; }
+.cz input:focus-visible, .cz button:focus-visible { outline: 2px solid var(--c-ar); outline-offset: 1px; }
+.cz .calc .dash-select { width: 100%; }
+.cz .calc-out { margin-top: var(--cds-gap-md); padding: var(--cds-pad-md) var(--cds-pad-lg); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--c-bo) 9%, transparent); display: flex; flex-direction: column; gap: 4px; }
+.cz .calc-out .res { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* botones segmentados */
+.cz .seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 999px; overflow: hidden; background: var(--color-panel); }
+.cz .seg button { font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 14px; background: transparent; color: var(--color-fg-muted); border: 0; cursor: pointer; }
+.cz .seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+
+/* gráficos */
+.cz .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.cz .chart { position: relative; min-height: 240px; }
+.cz .chart svg { display: block; width: 100%; overflow: visible; }
+.cz .chart .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.cz .chart .axis path, .cz .chart .axis line { stroke: var(--cds-chart-axis); }
+.cz .chart .grid line { stroke: var(--cds-chart-grid); }
+.cz .chart .grid path { display: none; }
+.cz .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); white-space: nowrap; font-variant-numeric: tabular-nums; z-index: 2; display: flex; flex-direction: column; gap: 2px; }
+.cz .tip .t { color: var(--cds-text-secondary); }
+.cz .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.cz .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; padding: 0; list-style: none; }
+.cz .legend li { display: flex; align-items: center; gap: 6px; }
+.cz .legend i { width: 14px; height: 3px; border-radius: 2px; background: var(--s); }
+
+/* tablas */
+.cz .tw { overflow-x: auto; }
+.cz table.t { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.cz table.t th, .cz table.t td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.cz table.t th:first-child, .cz table.t td:first-child { text-align: left; }
+.cz table.t th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+.cz table.t td.n { font-weight: var(--cds-font-weight-medium); }
+.cz .chg { display: inline-block; padding: 1px 8px; border-radius: 999px; }
+.cz .chg.up { color: var(--color-bad); background: color-mix(in srgb, var(--color-bad) 12%, transparent); }
+.cz .chg.down { color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 12%, transparent); }
+.cz .chg.flat { color: var(--color-fg-muted); }
+.cz .rowname { display: inline-flex; align-items: center; gap: 8px; }
+
+/* días anteriores */
+.cz .dia-ctl { display: flex; flex-wrap: wrap; align-items: end; gap: var(--cds-gap-sm); }
+.cz .dia-ctl label { width: 190px; max-width: 100%; }
+.cz .btn { font: inherit; font-size: var(--cds-font-size-caption); padding: 8px 14px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+.cz .btn:hover { border-color: var(--color-fg-muted); }
+.cz .dia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+
+.cz .calc2 { display: grid; grid-template-columns: minmax(120px, 1.2fr) minmax(150px, 1.4fr) auto minmax(150px, 1.4fr) minmax(90px, .7fr); gap: var(--cds-gap-sm); align-items: end; }
+@media (max-width: 640px) { .cz .calc2 { grid-template-columns: 1fr auto 1fr; } .cz .calc2 .f-monto { grid-column: 1 / -1; } .cz .calc2 .f-com { grid-column: 1 / -1; } }
+.cz .calc2 label { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-width: 0; }
+.cz .calc2 .dash-select { width: 100%; }
+.cz .calc2 #calc-monto { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); }
+.cz .swap { font: inherit; font-size: 18px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; align-self: end; }
+.cz .swap:hover { border-color: var(--color-fg-muted); }
+@media (prefers-reduced-motion: no-preference) { .cz .swap { transition: transform var(--cds-dur-slow) var(--cds-ease-out); } .cz .swap:active { transform: rotate(180deg); } }
+.cz .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--cds-gap-sm); }
+.cz .chip { font: inherit; font-size: var(--cds-font-size-caption); padding: 4px 12px; border-radius: 999px; border: 1px solid var(--color-border-line); background: transparent; color: var(--color-fg); cursor: pointer; font-variant-numeric: tabular-nums; }
+.cz .chip:hover { background: var(--color-bg); }
+.cz table.routes tr.best td { background: color-mix(in srgb, var(--color-ok) 9%, transparent); }
+.cz table.routes td.r { font-weight: var(--cds-font-weight-medium); }
+.cz .tag-best { display: inline-block; margin-left: 8px; font-size: 11px; padding: 1px 8px; border-radius: 999px; color: var(--color-ok); background: color-mix(in srgb, var(--color-ok) 14%, transparent); }
+
+/* modo blanco y negro */
+.cz.bw { --c-bo: var(--color-fg); --c-ar: var(--color-fg); --c-ofi: color-mix(in srgb, var(--color-fg) 45%, var(--color-bg)); --c-cri: color-mix(in srgb, var(--color-fg) 70%, var(--color-bg));
+  --tint-bo: var(--color-panel); --tint-ar: var(--color-panel); }
+.cz.bw .pais { border: 1px solid var(--color-border-line); }
+.cz.bw .flag { filter: grayscale(1); }
+.cz.bw .calc-out { background: color-mix(in srgb, var(--color-fg) 6%, transparent); }
+.cz.bw .pill { background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
+.cz.bw .chg.up, .cz.bw .chg.down { color: var(--color-fg); background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
+.cz.bw .chg.down { background: transparent; box-shadow: inset 0 0 0 1px var(--color-border-line); }
+.cz.bw table.routes tr.best td { background: color-mix(in srgb, var(--color-fg) 7%, transparent); }
+.cz.bw .tag-best { color: var(--color-bg); background: var(--color-fg); }
+.cz.bw .legend .s-ofi i { background: repeating-linear-gradient(90deg, var(--s) 0 2px, transparent 2px 5px); }
+.cz.bw .legend .s-cri i { background: repeating-linear-gradient(90deg, var(--s) 0 6px, transparent 6px 9px); }
+.cz .top-row { display: flex; justify-content: space-between; align-items: center; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+
+.cz .foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 70ch; }
+</style>
+
+<div class="cz">
+  <header class="top" id="titulo">
+    <h1>Cotizaciones BOB y ARS</h1>
+    <p class="lead">En Bolivia el paralelo está <b data-draw="brecha" data-source="brechas" data-field="brecha" data-where="id=bo-paralelo">—</b> arriba del oficial; en Argentina el blue está <b data-draw="brecha" data-source="brechas" data-field="brecha" data-where="id=ar-blue">—</b> arriba del oficial.</p>
+    <p class="muted">Precios actualizados el <span data-draw="hora" data-source="cotiz" data-field="hora" data-where="id=ar-blue">—</span>.</p>
+    <div class="top-row">
+    <nav class="secs" aria-label="Secciones">
+      <a href="#hoy">Hoy</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#evolucion">Gráficos</a>
+      <a href="#dias">Días anteriores</a>
+    </nav>
+    <div class="seg" role="group" aria-label="Colores">
+      <button type="button" id="tema-color" data-tema="color" aria-pressed="true">Color</button>
+      <button type="button" id="tema-bw" data-tema="bw" aria-pressed="false">Blanco y negro</button>
+    </div>
+    </div>
+  </header>
+
+  <section class="blk" id="hoy">
+    <div class="pais bo" id="bolivia">
+      <div class="pais-head"><span class="flag bo" aria-hidden="true"><i></i><i></i><i></i></span><h2>Bolivia</h2><span class="unit">bolivianos (Bs) por dólar</span></div>
+      <div class="grid">
+        <article class="card s-ofi" id="bo-oficial">
+          <div class="k-head"><span class="dot"></span><h3>Dólar oficial</h3></div>
+          <p class="muted">Banco Central de Bolivia</p>
+          <div class="big"><small>Bs</small><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=bo-oficial">—</span></div>
+          <div class="cv"><div><span>Compra</span><span data-draw="v" data-source="cotiz" data-field="compra" data-where="id=bo-oficial">—</span></div><div><span>Venta</span><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=bo-oficial">—</span></div></div>
+          <span class="pill base">Referencia</span>
+        </article>
+        <article class="card s-bo" id="bo-paralelo">
+          <div class="k-head"><span class="dot"></span><h3>Dólar paralelo</h3></div>
+          <p class="muted">Promedio de casas P2P</p>
+          <div class="big"><small>Bs</small><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=bo-paralelo">—</span></div>
+          <div class="cv"><div><span>Compra</span><span data-draw="v" data-source="cotiz" data-field="compra" data-where="id=bo-paralelo">—</span></div><div><span>Venta</span><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=bo-paralelo">—</span></div></div>
+          <span class="pill">Brecha <b data-draw="brecha" data-source="brechas" data-field="brecha" data-where="id=bo-paralelo">—</b></span>
+        </article>
+        <article class="card s-cri" id="bo-usdt">
+          <div class="k-head"><span class="dot"></span><h3>USDT</h3></div>
+          <p class="muted">Binance P2P</p>
+          <div class="big"><small>Bs</small><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=bo-usdt">—</span></div>
+          <div class="cv"><div><span>Compra</span><span data-draw="v" data-source="cotiz" data-field="compra" data-where="id=bo-usdt">—</span></div><div><span>Venta</span><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=bo-usdt">—</span></div></div>
+          <span class="pill">Brecha <b data-draw="brecha" data-source="brechas" data-field="brecha" data-where="id=bo-usdt">—</b></span>
+        </article>
+      </div>
+    </div>
+
+    <div class="pais ar" id="argentina">
+      <div class="pais-head"><span class="flag ar" aria-hidden="true"><i></i><i></i><i></i></span><h2>Argentina</h2><span class="unit">pesos ($) por dólar</span></div>
+      <div class="grid">
+        <article class="card s-ofi" id="ar-oficial">
+          <div class="k-head"><span class="dot"></span><h3>Dólar oficial</h3></div>
+          <p class="muted">Banco Nación</p>
+          <div class="big"><small>$</small><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=ar-oficial">—</span></div>
+          <div class="cv"><div><span>Compra</span><span data-draw="v" data-source="cotiz" data-field="compra" data-where="id=ar-oficial">—</span></div><div><span>Venta</span><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=ar-oficial">—</span></div></div>
+          <span class="pill base">Referencia</span>
+        </article>
+        <article class="card s-ar" id="ar-blue">
+          <div class="k-head"><span class="dot"></span><h3>Dólar blue</h3></div>
+          <p class="muted">Mercado informal</p>
+          <div class="big"><small>$</small><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=ar-blue">—</span></div>
+          <div class="cv"><div><span>Compra</span><span data-draw="v" data-source="cotiz" data-field="compra" data-where="id=ar-blue">—</span></div><div><span>Venta</span><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=ar-blue">—</span></div></div>
+          <span class="pill">Brecha <b data-draw="brecha" data-source="brechas" data-field="brecha" data-where="id=ar-blue">—</b></span>
+        </article>
+        <article class="card s-cri" id="ar-usdt">
+          <div class="k-head"><span class="dot"></span><h3>USDT</h3></div>
+          <p class="muted">Binance P2P</p>
+          <div class="big"><small>$</small><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=ar-usdt">—</span></div>
+          <div class="cv"><div><span>Compra</span><span data-draw="v" data-source="cotiz" data-field="compra" data-where="id=ar-usdt">—</span></div><div><span>Venta</span><span data-draw="v" data-source="cotiz" data-field="venta" data-where="id=ar-usdt">—</span></div></div>
+          <span class="pill">Brecha <b data-draw="brecha" data-source="brechas" data-field="brecha" data-where="id=ar-usdt">—</b></span>
+        </article>
+      </div>
+    </div>
+    <p class="foot">El número grande es el precio de venta: lo que pagas por 1 dólar o 1 USDT. La brecha compara precios de venta con el oficial del mismo país.</p>
+  </section>
+
+  <section class="blk" id="calculadora">
+    <h2>Calculadora</h2>
+    <div class="card calc-card">
+      <form class="calc2" id="calc-form" autocomplete="off">
+        <label class="f-monto" for="calc-monto">Monto
+          <input id="calc-monto" type="number" inputmode="decimal" min="0" step="any" value="100">
+        </label>
+        <label for="calc-de">Tengo
+          <select id="calc-de" class="dash-select">
+            <option value="BOB" selected>Bolivianos (Bs)</option>
+            <option value="ARS">Pesos argentinos ($)</option>
+            <option value="USD">Dólares en efectivo (US$)</option>
+            <option value="USDT">USDT</option>
+          </select>
+        </label>
+        <button type="button" class="swap" id="calc-swap" aria-label="Invertir monedas" title="Invertir monedas">⇄</button>
+        <label for="calc-a">Quiero
+          <select id="calc-a" class="dash-select">
+            <option value="USD" selected>Dólares en efectivo (US$)</option>
+            <option value="USDT">USDT</option>
+            <option value="BOB">Bolivianos (Bs)</option>
+            <option value="ARS">Pesos argentinos ($)</option>
+          </select>
+        </label>
+        <label class="f-com" for="calc-com">Comisión %
+          <input id="calc-com" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="0">
+        </label>
+      </form>
+      <div class="chips" role="group" aria-label="Montos rápidos">
+        <button type="button" class="chip" data-m="10">10</button>
+        <button type="button" class="chip" data-m="50">50</button>
+        <button type="button" class="chip" data-m="100">100</button>
+        <button type="button" class="chip" data-m="500">500</button>
+        <button type="button" class="chip" data-m="1000">1.000</button>
+        <button type="button" class="chip" data-m="5000">5.000</button>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span class="muted">Mejor opción</span>
+        <div class="res" data-draw="calcres">—</div>
+        <div class="muted" data-draw="calchow">—</div>
+      </div>
+      <div class="tw">
+        <table class="t routes">
+          <thead><tr><th>Cómo cambias</th><th>Cotización usada</th><th>Recibes</th><th>Vs. mejor</th></tr></thead>
+          <tbody data-draw="calctab"></tbody>
+        </table>
+      </div>
+      <p class="foot">Para comprar dólares se usa el precio de venta (lo que te cobran); para vender dólares, el de compra (lo que te pagan). El dólar en efectivo (US$) y el USDT son distintos: cada uno tiene su propia cotización. Entre Bs y $, o entre efectivo y USDT, se pasa por la otra moneda. La comisión se descuenta del resultado.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="evolucion">
+    <div class="sec-head">
+      <h2>Cuánto subió el dólar</h2>
+      <div class="seg" role="group" aria-label="Ver por">
+        <button type="button" id="modo-diario" data-modo="diario" aria-pressed="true">Diario · 30 días</button>
+        <button type="button" id="modo-semanal" data-modo="semanal" aria-pressed="false">Semanal · 52 semanas</button>
+      </div>
+    </div>
+    <div class="charts">
+      <article class="card" id="evo-bo">
+        <div class="pais-head"><span class="flag bo" aria-hidden="true"><i></i><i></i><i></i></span><h3>Bolivia</h3><span class="unit">Bs por dólar</span></div>
+        <ul class="legend"><li class="s-ofi"><i></i>Dólar oficial</li><li class="s-bo"><i></i>Paralelo / USDT</li></ul>
+        <div class="chart dash-skeleton" data-draw="chart" data-pais="Bolivia" data-source="hist semanal" role="img" aria-label="Precio de venta del dólar en Bolivia"></div>
+        <div class="tw">
+          <table class="t" data-source="variacion" data-row-key="id">
+            <thead><tr><th data-field="serie">Precio de venta</th><th data-field="dia">Vs. ayer</th><th data-field="semana">Vs. 7 días</th><th data-field="mes">Vs. 30 días</th></tr></thead>
+            <tbody data-draw="vartab" data-pais="Bolivia"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="card" id="evo-ar">
+        <div class="pais-head"><span class="flag ar" aria-hidden="true"><i></i><i></i><i></i></span><h3>Argentina</h3><span class="unit">$ por dólar</span></div>
+        <ul class="legend"><li class="s-ofi"><i></i>Dólar oficial</li><li class="s-ar"><i></i>Dólar blue</li><li class="s-cri"><i></i>Dólar cripto (USDT)</li></ul>
+        <div class="chart dash-skeleton" data-draw="chart" data-pais="Argentina" data-source="hist semanal" role="img" aria-label="Precio de venta del dólar en Argentina"></div>
+        <div class="tw">
+          <table class="t" data-source="variacion" data-row-key="id">
+            <thead><tr><th data-field="serie">Precio de venta</th><th data-field="dia">Vs. ayer</th><th data-field="semana">Vs. 7 días</th><th data-field="mes">Vs. 30 días</th></tr></thead>
+            <tbody data-draw="vartab" data-pais="Argentina"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+    <p class="foot">En semanal, cada punto es el precio del último día de esa semana. Rojo es suba y verde es baja. Pasa el dedo o el mouse por el gráfico para ver cada día.</p>
+  </section>
+
+  <section class="blk" id="dias">
+    <h2>Días anteriores</h2>
+    <div class="card">
+      <form class="dia-ctl" id="dia-form" autocomplete="off">
+        <button type="button" class="btn" id="dia-prev" aria-label="Día anterior">← Día anterior</button>
+        <label for="dia-fecha">Elige un día
+          <input id="dia-fecha" type="date" min="2025-11-25">
+        </label>
+        <button type="button" class="btn" id="dia-next" aria-label="Día siguiente">Día siguiente →</button>
+        <button type="button" class="btn" id="dia-hoy">Último día</button>
+      </form>
+      <p class="muted" data-draw="diatitulo">—</p>
+      <div class="dia-grid">
+        <div class="tw">
+          <table class="t" data-source="diario" data-row-key="fecha,pais,serie">
+            <thead><tr><th data-field="serie">Bolivia</th><th data-field="venta">Venta (Bs)</th><th data-field="cambio">Vs. día anterior</th></tr></thead>
+            <tbody data-draw="diatab" data-pais="Bolivia"></tbody>
+          </table>
+        </div>
+        <div class="tw">
+          <table class="t" data-source="diario" data-row-key="fecha,pais,serie">
+            <thead><tr><th data-field="serie">Argentina</th><th data-field="venta">Venta ($)</th><th data-field="cambio">Vs. día anterior</th></tr></thead>
+            <tbody data-draw="diatab" data-pais="Argentina"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">Fuentes: dolarapi.com, criptoya.com y dolarboliviahoy.com para los precios de hoy; dolarbolivia.net y argentinadatos.com para el historial (cierre de cada día). Por eso el último punto de los gráficos puede diferir un poco de las tarjetas. Los datos se actualizan una vez por día.</p>
+</div>
+</div>
+
+<script>
+  window.czSeries = { Bolivia: ['Dólar oficial', 'Paralelo / USDT'], Argentina: ['Dólar oficial', 'Dólar blue', 'Dólar cripto (USDT)'] };
+  window.czColor = {
+    'Bolivia|Dólar oficial': 'var(--c-ofi)', 'Bolivia|Paralelo / USDT': 'var(--c-bo)',
+    'Argentina|Dólar oficial': 'var(--c-ofi)', 'Argentina|Dólar blue': 'var(--c-ar)', 'Argentina|Dólar cripto (USDT)': 'var(--c-cri)'
+  };
+  window.czModo = 'diario';
+  window.czDia = null;
+  window.czN = (v, dec = 2) => Number(v).toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  window.czPct = (x) => (x == null || !isFinite(x) ? '—' : (x > 0 ? '+' : '') + Number(x).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %');
+  window.czChg = (td, x) => {
+    const s = document.createElement('span');
+    s.className = 'chg ' + (x > 0 ? 'up' : x < 0 ? 'down' : 'flat');
+    s.textContent = (x > 0 ? '▲ ' : x < 0 ? '▼ ' : '') + window.czPct(x);
+    td.replaceChildren(s);
+  };
+  window.czName = (td, pais, serie) => {
+    const w = document.createElement('span'); w.className = 'rowname';
+    const d = document.createElement('span'); d.className = 'dot'; d.style.background = window.czColor[pais + '|' + serie];
+    w.append(d, serie); td.replaceChildren(w);
+  };
+</script>
+
+<script>
+  dash.calc('brechas', {
+    title: 'Brecha con el oficial',
+    description: 'Cuánto más caro está cada dólar o USDT que el oficial del mismo país, comparando precios de venta.',
+    inputs: ['cotiz'],
+    fn: (cotiz) => {
+      const ofi = {};
+      cotiz.forEach((r) => { if (r.tipo === 'Dólar oficial') ofi[r.pais] = Number(r.venta); });
+      return cotiz.filter((r) => r.tipo !== 'Dólar oficial' && ofi[r.pais])
+        .map((r) => ({ id: r.id, brecha: Math.round((Number(r.venta) / ofi[r.pais] - 1) * 1000) / 10 }));
+    }
+  });
+
+  dash.calc('semanal', {
+    title: 'Cierre semanal',
+    description: 'Precio de venta del último día de cada semana (semana de lunes a domingo).',
+    inputs: ['hist'],
+    fn: (hist) => {
+      const last = new Map();
+      hist.forEach((r) => {
+        const d = new Date(r.fecha + 'T00:00:00Z');
+        const wk = new Date(d); wk.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+        const k = r.pais + '|' + r.serie + '|' + wk.toISOString().slice(0, 10);
+        const prev = last.get(k);
+        if (!prev || prev.fecha < r.fecha) last.set(k, { fecha: r.fecha, pais: r.pais, serie: r.serie, venta: Number(r.venta) });
+      });
+      return [...last.values()].sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+    }
+  });
+
+  dash.calc('diario', {
+    title: 'Cambio día a día',
+    description: 'Precio de venta de cada día y su cambio en % frente al día anterior con datos.',
+    inputs: ['hist'],
+    fn: (hist) => {
+      const g = new Map();
+      hist.forEach((r) => { const k = r.pais + '|' + r.serie; if (!g.has(k)) g.set(k, []); g.get(k).push(r); });
+      const out = [];
+      g.forEach((rows) => {
+        rows.sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+        rows.forEach((r, i) => {
+          const v = Number(r.venta), p = i ? Number(rows[i - 1].venta) : null;
+          out.push({ fecha: r.fecha, pais: r.pais, serie: r.serie, venta: v, cambio: p ? Math.round((v / p - 1) * 10000) / 100 : null });
+        });
+      });
+      return out;
+    }
+  });
+
+  dash.calc('variacion', {
+    title: 'Variación del precio de venta',
+    description: 'Cambio en % del último precio de venta frente al día anterior, a 7 días y a 30 días antes.',
+    inputs: ['hist'],
+    fn: (hist) => {
+      const ids = { 'Bolivia|Dólar oficial': 'bo-oficial', 'Bolivia|Paralelo / USDT': 'bo-paralelo', 'Argentina|Dólar oficial': 'ar-oficial', 'Argentina|Dólar blue': 'ar-blue', 'Argentina|Dólar cripto (USDT)': 'ar-cripto' };
+      const g = new Map();
+      hist.forEach((r) => { const k = r.pais + '|' + r.serie; if (!g.has(k)) g.set(k, []); g.get(k).push(r); });
+      const pct = (a, b) => (b ? Math.round((a / b - 1) * 10000) / 100 : null);
+      const out = [];
+      g.forEach((rows, k) => {
+        rows.sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+        const last = rows[rows.length - 1];
+        const at = (days) => {
+          const d = new Date(last.fecha + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - days);
+          const iso = d.toISOString().slice(0, 10);
+          let best = null; rows.forEach((r) => { if (r.fecha <= iso) best = r; });
+          return best ? Number(best.venta) : null;
+        };
+        const v = Number(last.venta);
+        out.push({ id: ids[k] || k, pais: last.pais, serie: last.serie, venta: v, dia: pct(v, Number(rows[rows.length - 2]?.venta)), semana: pct(v, at(7)), mes: pct(v, at(30)) });
+      });
+      return out;
+    }
+  });
+</script>
+
+<script>
+  const czCell = (src, el) => {
+    const d = dash.data(src);
+    if (d.status !== 'ok') return null;
+    const [k, v] = el.dataset.where.split('=');
+    const row = (d.data || []).find((r) => String(r[k]) === v);
+    return row ? row[el.dataset.field] : null;
+  };
+  dash.draw('v', (el) => { const val = czCell('cotiz', el); el.textContent = val == null ? '—' : window.czN(val); });
+  dash.draw('brecha', (el) => { const val = czCell('brechas', el); el.textContent = val == null ? '—' : '+' + Number(val).toLocaleString('es-AR', { maximumFractionDigits: 1 }) + ' %'; });
+  dash.draw('hora', (el) => {
+    const val = czCell('cotiz', el);
+    if (val == null) { el.textContent = '—'; return; }
+    const m = String(val).match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/);
+    el.textContent = m ? `${m[3]}/${m[2]}/${m[1]}` + (m[4] ? ' a las ' + m[4] : '') : String(val);
+  });
+
+  /* calculadora */
+  window.czRoutes = (de, a) => {
+    const R = [];
+    if (de === a) return R;
+    const L = { 'bo-oficial': 'Dólar oficial (Bolivia)', 'bo-paralelo': 'Dólar paralelo (Bolivia)', 'bo-usdt': 'USDT en Bolivia', 'ar-oficial': 'Dólar oficial (Argentina)', 'ar-blue': 'Dólar blue (Argentina)', 'ar-usdt': 'USDT en Argentina' };
+    const por = { BOB: { USD: ['bo-oficial', 'bo-paralelo'], USDT: ['bo-usdt'] }, ARS: { USD: ['ar-oficial', 'ar-blue'], USDT: ['ar-usdt'] } };
+    const dol = (m) => m === 'USD' || m === 'USDT';
+    const loc = (m) => m === 'BOB' || m === 'ARS';
+    if (dol(de) && loc(a)) por[a][de].forEach((id) => R.push({ name: L[id], legs: [{ id, campo: 'compra', op: 'mul' }] }));
+    else if (loc(de) && dol(a)) por[de][a].forEach((id) => R.push({ name: L[id], legs: [{ id, campo: 'venta', op: 'div' }] }));
+    else if (dol(de) && dol(a)) {
+      // efectivo <-> USDT pasando por moneda local
+      [['BOB', 'Vía bolivianos'], ['ARS', 'Vía pesos']].forEach(([m, n]) => {
+        const v1 = de === 'USD' ? por[m].USD[1] : por[m].USDT[0];
+        const v2 = a === 'USD' ? por[m].USD[1] : por[m].USDT[0];
+        R.push({ name: n + (de === 'USD' ? ' (vendes efectivo al ' + (m === 'BOB' ? 'paralelo' : 'blue') + ', compras USDT)' : ' (vendes USDT, compras efectivo al ' + (m === 'BOB' ? 'paralelo' : 'blue') + ')'), legs: [{ id: v1, campo: 'compra', op: 'mul' }, { id: v2, campo: 'venta', op: 'div' }] });
+      });
+    } else {
+      const pares = [['bo-usdt', 'ar-usdt', 'Vía USDT'], ['bo-paralelo', 'ar-blue', 'Efectivo: paralelo y blue'], ['bo-oficial', 'ar-oficial', 'Oficial en los dos']];
+      pares.forEach(([b, r, n]) => {
+        const first = de === 'BOB' ? b : r, second = de === 'BOB' ? r : b;
+        R.push({ name: n, legs: [{ id: first, campo: 'venta', op: 'div' }, { id: second, campo: 'compra', op: 'mul' }] });
+      });
+    }
+    return R;
+  };
+  window.czSym = { USD: 'US$', USDT: 'USDT', BOB: 'Bs', ARS: '$' };
+  window.czCalc = () => {
+    const g = (id) => document.getElementById(id);
+    const d = dash.data('cotiz');
+    if (d.status !== 'ok' || !g('calc-monto') || !g('calc-de') || !g('calc-a')) return null;
+    const de = g('calc-de').value, a = g('calc-a').value;
+    const monto = parseFloat(String(g('calc-monto').value).replace(',', '.'));
+    let com = parseFloat(String(g('calc-com') ? g('calc-com').value : '0').replace(',', '.')); if (!isFinite(com) || com < 0) com = 0;
+    const byId = Object.fromEntries(d.data.map((r) => [r.id, r]));
+    const rutas = window.czRoutes(de, a).map((rt) => {
+      let v = monto, ok = true;
+      rt.legs.forEach((l) => { const t = Number(byId[l.id]?.[l.campo]); if (!t) ok = false; v = l.op === 'mul' ? v * t : v / t; });
+      return { ...rt, res: ok ? v * (1 - com / 100) : NaN };
+    }).filter((r) => isFinite(r.res));
+    const best = rutas.reduce((m, r) => (!m || r.res > m.res ? r : m), null);
+    return { de, a, monto, com, rutas, best, byId };
+  };
+  const czMoney = (sym, v) => (sym === 'US$' || sym === 'USDT' ? window.czN(v) + ' ' + sym : sym + ' ' + window.czN(v));
+  (function () {
+    const f = document.getElementById('calc-form');
+    if (!f) return;
+    const go = () => { dash.draw('calcres'); dash.draw('calchow'); dash.draw('calctab'); };
+    f.addEventListener('submit', (e) => e.preventDefault());
+    f.addEventListener('input', go); f.addEventListener('change', go);
+    const de = document.getElementById('calc-de'), a = document.getElementById('calc-a');
+    const sw = document.getElementById('calc-swap');
+    if (sw && de && a) sw.addEventListener('click', () => { const t = de.value; de.value = a.value; a.value = t; go(); });
+    document.querySelectorAll('.cz .chip').forEach((c) => c.addEventListener('click', () => {
+      const m = document.getElementById('calc-monto'); if (m) { m.value = c.dataset.m; go(); }
+    }));
+  })();
+  dash.draw('calcres', (el) => {
+    const c = window.czCalc();
+    if (!c || !isFinite(c.monto) || !c.best) { el.textContent = '—'; return; }
+    el.textContent = czMoney(window.czSym[c.a], c.best.res);
+  });
+  dash.draw('calchow', (el) => {
+    const c = window.czCalc();
+    if (!c) { el.textContent = '—'; return; }
+    if (c.de === c.a) { el.textContent = 'Elige dos monedas distintas.'; return; }
+    if (!isFinite(c.monto)) { el.textContent = 'Escribe un monto.'; return; }
+    if (!c.best) { el.textContent = '—'; return; }
+    el.textContent = `${czMoney(window.czSym[c.de], c.monto)} cambiando con: ${c.best.name.toLowerCase()}` + (c.com ? `, ya descontada una comisión de ${c.com.toLocaleString('es-AR')} %.` : '.');
+  });
+  dash.draw('calctab', (tb) => {
+    const c = window.czCalc();
+    tb.replaceChildren();
+    if (!c || !c.rutas.length || !isFinite(c.monto)) {
+      const td = tb.insertRow().insertCell(); td.colSpan = 4;
+      td.textContent = !c ? '—' : c.de === c.a ? 'Elige dos monedas distintas.' : 'Escribe un monto.';
+      return;
+    }
+    [...c.rutas].sort((x, y) => y.res - x.res).forEach((r) => {
+      const tr = tb.insertRow(); if (r === c.best) tr.className = 'best';
+      const n = tr.insertCell(); n.textContent = r.name;
+      if (r === c.best) { const t = document.createElement('span'); t.className = 'tag-best'; t.textContent = 'Mejor'; n.append(t); }
+      const q = tr.insertCell();
+      r.legs.forEach((l, i) => {
+        const row = c.byId[l.id];
+        if (i) q.append(' y ');
+        const b = document.createElement('span');
+        b.dataset.source = 'cotiz'; b.dataset.field = l.campo; b.dataset.where = 'id=' + l.id;
+        b.textContent = window.czN(row[l.campo]);
+        q.append((row.moneda === 'BOB' ? 'Bs ' : '$ '), b);
+      });
+      const v = tr.insertCell(); v.className = 'r'; v.textContent = czMoney(window.czSym[c.a], r.res);
+      const dlt = tr.insertCell();
+      if (r === c.best) dlt.textContent = '—';
+      else { const s = document.createElement('span'); s.className = 'chg up'; s.textContent = '−' + czMoney(window.czSym[c.a], c.best.res - r.res); dlt.append(s); }
+    });
+  });
+
+  /* gráficos */
+  document.querySelectorAll('.cz .seg button[data-modo]').forEach((b) => {
+    b.addEventListener('click', () => {
+      window.czModo = b.dataset.modo;
+      document.querySelectorAll('.cz .seg button[data-modo]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      dash.draw('chart');
+    });
+  });
+
+  dash.draw('vartab', (tb) => {
+    const d = dash.data('variacion');
+    tb.replaceChildren();
+    if (d.status !== 'ok') {
+      const td = tb.insertRow().insertCell(); td.colSpan = 4;
+      td.textContent = d.status === 'error' ? 'No se pudo calcular la variación.' : '—';
+      return;
+    }
+    const order = window.czSeries[tb.dataset.pais];
+    d.data.filter((r) => r.pais === tb.dataset.pais).sort((a, b) => order.indexOf(a.serie) - order.indexOf(b.serie)).forEach((r) => {
+      const tr = tb.insertRow(); tr.dataset.key = r.id;
+      window.czName(tr.insertCell(), r.pais, r.serie);
+      ['dia', 'semana', 'mes'].forEach((f) => window.czChg(tr.insertCell(), r[f]));
+    });
+  });
+
+  dash.draw('chart', (el) => {
+    const modo = window.czModo || 'diario';
+    const src = dash.data(modo === 'diario' ? 'hist' : 'semanal');
+    if (src.status !== 'ok') {
+      if (src.status === 'error') { el.classList.remove('dash-skeleton'); el.textContent = 'No se pudo cargar el historial.'; }
+      else if (src.status !== 'loading') { el.classList.remove('dash-skeleton'); el.textContent = '—'; }
+      return;
+    }
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    const pais = el.dataset.pais, order = window.czSeries[pais];
+    const parse = d3.utcParse('%Y-%m-%d');
+    let rows = src.data.filter((r) => r.pais === pais).map((r) => ({ ...r, d: parse(r.fecha), v: Number(r.venta) }));
+    if (!rows.length) { el.textContent = 'Sin datos.'; return; }
+    const maxD = d3.max(rows, (r) => r.d);
+    const from = d3.utcDay.offset(maxD, modo === 'diario' ? -30 : -364);
+    rows = rows.filter((r) => r.d >= from);
+    const series = order.map((s) => ({ s, c: window.czColor[pais + '|' + s], pts: rows.filter((r) => r.serie === s).sort((a, b) => a.d - b.d) })).filter((x) => x.pts.length);
+    const W = Math.max(260, el.clientWidth), H = 240;
+    const ext = d3.extent(rows, (r) => r.v), pad = (ext[1] - ext[0]) * 0.08 || ext[1] * 0.01;
+    const y = d3.scaleLinear().domain([ext[0] - pad, ext[1] + pad]).nice();
+    const big = ext[1] >= 100;
+    const yFmt = (v) => v.toLocaleString('es-AR', big ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const svg = d3.select(el).append('svg').attr('height', H).attr('role', 'img').attr('aria-label', 'Precio de venta del dólar en ' + pais + (modo === 'diario' ? ', últimos 30 días' : ', últimas 52 semanas'));
+    const ticksY = y.ticks(5);
+    const probe = svg.append('g').attr('class', 'axis');
+    let wMax = 0; ticksY.forEach((t) => { const n = probe.append('text').text(yFmt(t)); wMax = Math.max(wMax, n.node().getComputedTextLength()); });
+    probe.remove();
+    const m = { t: 10, r: 18, b: 24, l: Math.ceil(wMax) + 10 };
+    const x = d3.scaleUtc().domain([from, maxD]).range([m.l, W - m.r]);
+    y.range([H - m.b, m.t]);
+    const xFmt = modo === 'diario' ? d3.utcFormat('%d/%m') : ((d) => d3.utcFormat('%m/%y')(d));
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticksY).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticksY).tickFormat(yFmt).tickSizeOuter(0));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 80))).tickFormat(xFmt).tickSizeOuter(0));
+    const line = d3.line().x((p) => x(p.d)).y((p) => y(p.v));
+    const area = d3.area().x((p) => x(p.d)).y0(H - m.b).y1((p) => y(p.v));
+    series.forEach((sr, i) => {
+      if (i === series.length - 1 || sr.s !== 'Dólar oficial') svg.append('path').attr('d', area(sr.pts)).style('fill', sr.c).style('fill-opacity', 0.06);
+      const bw = !!el.closest('.cz.bw');
+      const dash_ = bw ? (sr.s === 'Dólar oficial' ? '2 3' : /cripto|USDT/.test(sr.s) && pais === 'Argentina' ? '7 4' : null) : null;
+      svg.append('path').attr('d', line(sr.pts)).attr('fill', 'none').attr('stroke-width', 2.2).attr('stroke-linejoin', 'round').attr('stroke-dasharray', dash_).style('stroke', sr.c);
+      const lp = sr.pts[sr.pts.length - 1];
+      svg.append('circle').attr('cx', x(lp.d)).attr('cy', y(lp.v)).attr('r', 4).style('fill', sr.c).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+      if (modo === 'semanal') svg.append('g').selectAll('circle').data(sr.pts).join('circle').attr('cx', (p) => x(p.d)).attr('cy', (p) => y(p.v)).attr('r', 1.8).style('fill', sr.c);
+    });
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('visibility', 'hidden');
+    const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+    const dates = [...new Set(rows.map((r) => +r.d))].sort((a, b) => a - b);
+    const dFmt = modo === 'diario' ? d3.utcFormat('%d/%m/%Y') : ((d) => 'Semana al ' + d3.utcFormat('%d/%m/%Y')(d));
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const t = +x.invert(px);
+        let i = d3.bisectLeft(dates, t); if (i > 0 && (i >= dates.length || t - dates[i - 1] < dates[i] - t)) i--;
+        const dd = dates[i], cx = x(new Date(dd));
+        rule.attr('x1', cx).attr('x2', cx).attr('visibility', 'visible');
+        tip.attr('hidden', null).html('');
+        tip.append('div').attr('class', 't').text(dFmt(new Date(dd)));
+        series.forEach((sr) => {
+          const p = sr.pts.find((q) => +q.d === dd);
+          if (p) { const r = tip.append('div'); r.append('i').style('background', sr.c); r.append('span').text(sr.s + ': ' + window.czN(p.v)); }
+        });
+        const tw = tip.node().offsetWidth;
+        tip.style('left', Math.min(Math.max(0, cx + 10), W - tw) + 'px').style('top', '4px');
+      })
+      .on('pointerleave', () => { rule.attr('visibility', 'hidden'); tip.attr('hidden', ''); });
+  });
+
+  /* días anteriores */
+  window.czDias = () => {
+    const d = dash.data('diario');
+    return d.status === 'ok' ? [...new Set(d.data.map((r) => r.fecha))].sort() : [];
+  };
+  window.czDiaActual = () => {
+    const dias = window.czDias();
+    if (!dias.length) return null;
+    const want = window.czDia || dias[dias.length - 1];
+    let best = dias[0]; dias.forEach((f) => { if (f <= want) best = f; });
+    return best;
+  };
+  (function () {
+    const inp = document.getElementById('dia-fecha');
+    const redraw = () => { dash.draw('diatab'); dash.draw('diatitulo'); };
+    const mover = (k) => {
+      const dias = window.czDias(); const cur = window.czDiaActual();
+      if (!dias.length || !cur) return;
+      const i = Math.min(dias.length - 1, Math.max(0, dias.indexOf(cur) + k));
+      window.czDia = dias[i]; if (inp) inp.value = dias[i]; redraw();
+    };
+    if (inp) inp.addEventListener('change', () => { window.czDia = inp.value || null; redraw(); });
+    const p = document.getElementById('dia-prev'), n = document.getElementById('dia-next'), h = document.getElementById('dia-hoy');
+    if (p) p.addEventListener('click', () => mover(-1));
+    if (n) n.addEventListener('click', () => mover(1));
+    if (h) h.addEventListener('click', () => { window.czDia = null; const dias = window.czDias(); if (inp && dias.length) inp.value = dias[dias.length - 1]; redraw(); });
+    dash.onData(() => {
+      const dias = window.czDias();
+      if (inp && dias.length) { if (!inp.value) inp.value = window.czDiaActual(); }
+    });
+  })();
+
+  dash.draw('diatitulo', (el) => {
+    const f = window.czDiaActual();
+    if (!f) { el.textContent = '—'; return; }
+    const [Y, M, D] = f.split('-');
+    const nombre = new Date(f + 'T12:00:00Z').toLocaleDateString('es-AR', { weekday: 'long', timeZone: 'UTC' });
+    const pedido = window.czDia && window.czDia !== f ? ` (no hay datos del ${window.czDia.split('-').reverse().join('/')}, muestro el día anterior con datos)` : '';
+    el.textContent = `Precios de cierre del ${nombre} ${D}/${M}/${Y}` + pedido + '.';
+  });
+
+  dash.draw('diatab', (tb) => {
+    const d = dash.data('diario');
+    tb.replaceChildren();
+    if (d.status !== 'ok') {
+      const td = tb.insertRow().insertCell(); td.colSpan = 3;
+      td.textContent = d.status === 'error' ? 'No se pudo cargar el historial.' : '—';
+      return;
+    }
+    const f = window.czDiaActual(), pais = tb.dataset.pais, order = window.czSeries[pais];
+    const rows = d.data.filter((r) => r.fecha === f && r.pais === pais).sort((a, b) => order.indexOf(a.serie) - order.indexOf(b.serie));
+    if (!rows.length) { const td = tb.insertRow().insertCell(); td.colSpan = 3; td.textContent = 'No hay datos de ese día.'; return; }
+    rows.forEach((r) => {
+      const tr = tb.insertRow(); tr.dataset.key = [r.fecha, r.pais, r.serie].map(encodeURIComponent).join(',');
+      window.czName(tr.insertCell(), r.pais, r.serie);
+      const tv = tr.insertCell(); tv.className = 'n'; tv.textContent = window.czN(r.venta);
+      window.czChg(tr.insertCell(), r.cambio);
+    });
+  });
+</script>
+
+<script>
+  (function () {
+    const root = document.querySelector('.cz');
+    if (!root) return;
+    const btns = document.querySelectorAll('.cz .seg button[data-tema]');
+    const aplicar = (t) => {
+      root.classList.toggle('bw', t === 'bw');
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.tema === t)));
+      dash.draw('chart');
+    };
+    let t = 'color';
+    try { t = localStorage.getItem('cz-tema') || 'color'; } catch (e) {}
+    aplicar(t);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      try { localStorage.setItem('cz-tema', b.dataset.tema); } catch (e) {}
+      aplicar(b.dataset.tema);
+    }));
+  })();
+</script>
+</body>
+</html>
