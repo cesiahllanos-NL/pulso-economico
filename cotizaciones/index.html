@@ -277,16 +277,17 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
 
 .cz .foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); max-width: 70ch; }
 /* tu cambio ARS -> Bs */
-.cz .tcx { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md); }
-.cz .tc-hero { background: var(--c-bo); color: #fff; border-radius: calc(var(--cds-radius) * 1.6); padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.cz .tcx { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--cds-gap-md); align-items: stretch; }
+.cz .tc-hero { container-type: inline-size; background: var(--c-bo); color: #fff; border-radius: calc(var(--cds-radius) * 1.6); padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
 .cz .tc-hero .main { display: flex; flex-direction: column; gap: 6px; }
-.cz .tc-hero .side { display: flex; flex-direction: column; gap: 10px; }
+.cz .tc-hero .side { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cz .tc-hero .side .kv:first-child { grid-column: 1 / -1; }
 .cz .tc-hero .lbl { font-size: clamp(15px, 1.6vw, 18px); font-weight: 600; opacity: .9; }
-.cz .tc-hero .tcbig { font-family: Archivo, var(--font-anthropic-sans); font-weight: 800; font-size: clamp(52px, 7vw, 88px); line-height: .95; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cz .tc-hero .tcbig { font-family: Archivo, var(--font-anthropic-sans); font-weight: 800; font-size: clamp(40px, 17cqi, 84px); line-height: .95; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cz .tc-hero .unitbig { font-size: clamp(15px, 1.6vw, 18px); opacity: .9; }
 .cz .tc-hero .kv { background: rgba(255,255,255,.14); border-radius: var(--cds-radius); padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
 .cz .tc-hero .kv span { font-size: 14px; opacity: .9; }
-.cz .tc-hero .kv b { font-family: Archivo, var(--font-anthropic-sans); font-weight: 800; font-size: clamp(22px, 3vw, 32px); font-variant-numeric: tabular-nums; }
+.cz .tc-hero .kv b { font-family: Archivo, var(--font-anthropic-sans); font-weight: 800; font-size: clamp(18px, 7cqi, 30px); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cz.bw .tc-hero { background: var(--color-fg); color: var(--color-bg); }
 .cz.bw .tc-hero .kv { background: color-mix(in srgb, var(--color-bg) 14%, transparent); }
 .cz .tcin { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--cds-gap-sm); }
@@ -327,11 +328,12 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
         <div class="main">
           <span class="lbl">Tipo de cambio de hoy</span>
           <div class="tcbig" data-draw="tc4">—</div>
-          <span class="unitbig">bolivianos por cada peso argentino</span>
+          <span class="unitbig">bolivianos por cada peso argentino · precios de Binance P2P</span>
         </div>
         <div class="side">
           <div class="kv"><span>100.000 pesos argentinos</span><b>Bs <i style="font-style:normal" data-draw="tc100k">—</i></b></div>
-          <div class="kv"><span>USDT en Argentina · USDT en Bolivia (Binance P2P)</span><b>$ <i style="font-style:normal" data-draw="tcar">—</i> · Bs <i style="font-style:normal" data-draw="tcbo">—</i></b></div>
+          <div class="kv"><span>USDT en Argentina</span><b>$ <i style="font-style:normal" data-draw="tcar">—</i></b></div>
+          <div class="kv"><span>USDT en Bolivia</span><b>Bs <i style="font-style:normal" data-draw="tcbo">—</i></b></div>
         </div>
       </div>
       <div class="card">
