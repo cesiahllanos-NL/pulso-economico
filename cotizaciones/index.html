@@ -326,12 +326,12 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     <div class="tcx">
       <div class="tc-hero" id="tc-hero">
         <div class="main">
-          <span class="lbl">Tipo de cambio de hoy · desde 500 mil pesos</span>
+          <span class="lbl">Tipo de cambio de hoy · más de 500 mil pesos</span>
           <div class="tcbig" data-draw="tc4">—</div>
           <span class="unitbig">bolivianos por cada peso argentino · precios de Binance P2P</span>
         </div>
         <div class="side">
-          <div class="kv"><span>Menos de 500 mil pesos (ganancia mínima Bs 60)</span><b><i style="font-style:normal" data-draw="tcchico">—</i></b></div>
+          <div class="kv"><span>Hasta 500 mil pesos (ganancia mínima Bs 60)</span><b><i style="font-style:normal" data-draw="tcchico">—</i></b></div>
           <div class="kv"><span>USDT en Argentina</span><b>$ <i style="font-style:normal" data-draw="tcar">—</i></b></div>
           <div class="kv"><span>USDT en Bolivia</span><b>Bs <i style="font-style:normal" data-draw="tcbo">—</i></b></div>
         </div>
@@ -360,7 +360,7 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     <article class="card" id="tc-evo">
       <div class="sec-head"><h3>Cómo fue variando el tipo de cambio</h3><span class="unit">Bs por peso argentino</span></div>
       <div class="chart dash-skeleton" data-draw="tc-chart" role="img" aria-label="Tipo de cambio de pesos a bolivianos día por día"></div>
-      <p class="foot">Se calcula así: (precio del USDT en Bolivia − ganancia por USDT) ÷ precio del USDT en Argentina. Ganancia: Bs 0,50 por USDT desde 500 mil pesos y Bs 1,00 por USDT para menos de 500 mil, con un mínimo de Bs 60 por operación (por eso en montos muy chicos el tipo de cambio de la calculadora baja un poco). Los dos precios del USDT son los de Binance P2P y se actualizan solos. El gráfico usa el cierre de cada día del dólar cripto en Argentina y del paralelo/USDT en Bolivia, así que puede diferir un poco del de hoy. Se usa el tipo de cambio exacto, así la ganancia queda justo en lo fijado por cada USDT.</p>
+      <p class="foot">Se calcula así: (precio del USDT en Bolivia − ganancia por USDT) ÷ precio del USDT en Argentina. Ganancia: Bs 0,50 por USDT para más de 500 mil pesos y Bs 1,00 por USDT hasta 500 mil, con un mínimo de Bs 60 por operación (por eso en montos muy chicos el tipo de cambio de la calculadora baja un poco). Los dos precios del USDT son los de Binance P2P y se actualizan solos. El gráfico usa el cierre de cada día del dólar cripto en Argentina y del paralelo/USDT en Bolivia, así que puede diferir un poco del de hoy. Se usa el tipo de cambio exacto, así la ganancia queda justo en lo fijado por cada USDT.</p>
     </article>
   </section>
 
@@ -895,11 +895,11 @@ select.dash-select:focus-visible{outline:2px solid var(--accent);outline-offset:
     const num = (id) => { const e = document.getElementById(id); const v = e ? parseFloat(String(e.value).replace(',', '.')) : NaN; return isFinite(v) ? v : NaN; };
     const monto = num('tc-monto');
     if (!r || !isFinite(monto) || monto <= 0) return null;
-    /* Ganancia: Bs 0,50 por USDT desde 500 mil pesos; Bs 1,00 por USDT por debajo, con un mínimo de Bs 60 por operación. */
+    /* Ganancia: Bs 0,50 por USDT para más de 500 mil pesos; Bs 1,00 por USDT hasta 500 mil, con un mínimo de Bs 60 por operación. */
     const ar = r.usdt_ar, bo = r.usdt_bo, usdt = monto / ar;
-    const gan = monto >= 500000 ? usdt * 0.5 : Math.max(usdt * 1, 60);
+    const gan = monto > 500000 ? usdt * 0.5 : Math.max(usdt * 1, 60);
     const bs = usdt * bo - gan, tc4 = bs / monto;
-    return { monto, tc4, bs, usdt, gan, ganu: gan / bo, gana: gan / bo * ar, minimo: monto < 500000 && usdt * 1 < 60 };
+    return { monto, tc4, bs, usdt, gan, ganu: gan / bo, gana: gan / bo * ar, minimo: monto <= 500000 && usdt * 1 < 60 };
   };
   dash.draw('tcc-tc', (el) => { const c = window.tcCalc(); el.textContent = c ? tcF(c.tc4, 6) : '—'; });
   dash.draw('tcc-bs', (el) => { const c = window.tcCalc(); el.textContent = c ? 'Bs ' + tcF(c.bs, 2) : '—'; });
