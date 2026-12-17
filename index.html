@@ -163,6 +163,97 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-17", hora:"09:20", audio:"audio/2026-12-17.mp4", titulo:"Jueves 17 de diciembre de 2026",
+ resumen:"Día de datos fuertes en Argentina. El INDEC confirmó la recesión técnica: el PBI cayó 1,6 % en el tercer trimestre. Aun así, el riesgo país bajó 70 puntos, a 877, y el Banco Central compró US$ 175 millones, su mayor compra en dos meses. Diputados convirtió en ley la suspensión de las PASO de 2027 y el nuevo régimen de biocombustibles. Hoy el Senado vota el Presupuesto 2027. Wall Street rebotó 1,2 % y el petróleo subió 3 %. En Bolivia, el dólar oficial bajó a Bs 11,81.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.595 / $1.645",d:"cierre del miércoles; <down>−0,3 %</down>"},
+  {k:"Blue",v:"$1.680 / $1.700",d:"<down>−0,3 %</down>"},
+  {k:"USDT",v:"$1.741 / $1.748",d:"<down>−0,6 %</down> en la venta"},
+  {k:"MEP / CCL",v:"$1.650 / $1.751",d:"<down>−0,8 %</down> / <down>−0,9 %</down>"},
+  {k:"Mayorista",v:"$1.618",d:"cierre del miércoles; <down>−0,4 %</down>"},
+  {k:"Reservas del BCRA",v:"US$ 50.248 millones",d:"<up>+US$ 115 millones</up>; el nivel más alto desde el 4 de noviembre"},
+  {g:"Dólar en Bolivia (compra / venta)"},
+  {k:"Oficial (BCB)",v:"Bs 11,81",d:"<down>−0,02</down> frente al miércoles (11,83)"},
+  {k:"Paralelo",v:"Bs 11,84 / 11,86",d:"<down>−0,2 %</down>"},
+  {k:"USDT",v:"Bs 11,85 / 11,89",d:"<down>−0,2 %</down> en la venta"},
+  {k:"Inflación Bolivia",v:"7,83 % en 12 meses",d:"noviembre: 1,10 % (INE)"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"877 pb",d:"<down>−70 pb</down> el miércoles; el más bajo desde el 18 de noviembre"},
+  {k:"Merval (MSCI)",v:"87.880",d:"<down>−1,5 %</down> el miércoles; cortó cinco subas seguidas"},
+  {g:"Mundo"},
+  {k:"S&P 500",v:"6.974",d:"<up>+1,2 %</up> el miércoles, impulsado por los fabricantes de chips"},
+  {k:"Petróleo WTI / Brent",v:"≈ US$ 78,3 / 86,2",d:"<up>+3 %</up> el miércoles"},
+  {k:"Oro",v:"≈ US$ 3.640",d:"<down>−1,7 %</down> el miércoles"},
+  {k:"Bitcoin",v:"≈ US$ 44.000",d:"<down>−0,9 %</down> en 24 horas"},
+  {k:"Tasa a 10 años EE.UU.",v:"≈ 4,90 %",d:"<up>+0,06</up> punto el miércoles"}
+ ],
+ boardnote:"Dólares: datos propios de las 08:34 del jueves (DolarApi, CriptoYa y dolarboliviahoy.com). El oficial de Argentina es el cierre del miércoles 16, porque el mercado todavía no abrió. El oficial de Bolivia es el que fijó el BCB para el jueves (Red Uno); nuestra fuente automática aún mostraba Bs 11,83. MEP y CCL: Infobae. Mayorista y reservas: Infobae. Riesgo país y Merval: cierres del miércoles según Infobae, Minuto de Cierre y Rava. S&P 500 y tasa a 10 años: cierre del miércoles (Portfolio Terminal). Petróleo, oro y bitcoin: Why It Moved, con datos del miércoles. No encontramos un dato confirmado de los futuros de Wall Street de hoy, por eso mostramos el cierre del miércoles.",
+ alertas:[
+  {n:"Riesgo país",v:"877 puntos",u:"Bajó 70 puntos en un día; alarma si vuelve a pasar de 1.000",e:"ok",t:"Mejora"},
+  {n:"Inflación de noviembre",v:"1,5 % mensual",u:"La más baja del año; 31,9 % en 12 meses (INDEC)",e:"ok",t:"Mejora"},
+  {n:"Brecha blue / oficial",v:"3,3 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Actividad económica",v:"PBI −1,6 % en el 3er trimestre",u:"Segunda caída seguida: recesión técnica confirmada",e:"bad",t:"Alerta"},
+  {n:"Tasas en el mundo",v:"Hoy deciden el BCE y el Banco de Inglaterra",u:"Se esperan subas; tasas más altas encarecen el crédito para Argentina",e:"warn",t:"Atención"},
+  {n:"Dólar oficial en Bolivia",v:"Bs 11,81",u:"Séptima baja seguida; alarma si vuelve a subir rápido",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Argentina · Economía",items:[
+   {t:"El INDEC confirmó la recesión: el PBI cayó 1,6 % en el tercer trimestre",x:"La economía cayó 1,6 % frente al segundo trimestre y suma dos trimestres seguidos de baja, lo que se llama recesión técnica. Frente al mismo trimestre de 2025, la caída fue de 1,3 %. En los nueve meses del año, el PBI creció apenas 1 %. La inversión cayó 4,1 % y el consumo de los hogares subió 0,9 %, después de caer 2,5 %. Los sectores que más cayeron fueron la intermediación financiera (−5,8 %), la industria (−3,7 %) y el comercio (−2,3 %). Crecieron la pesca, la minería y los hoteles y restaurantes. La caída fue un poco menor que el 1,8 % que anticipaba el EMAE.",i:"Con la economía en baja hay menos ventas y menos empleo. Que la inversión caiga por sexto trimestre seguido es una mala señal para el crecimiento futuro.",f:[["C5N","https://www.c5n.com/economia/el-indec-confirmo-la-recesion-que-niega-el-gobierno-el-pbi-cayo-16-el-tercer-trimestre-n257253"],["Río Negro","https://www.rionegro.com.ar/economia/el-indec-ratifico-la-recesion-tecnica-empeoro-un-dato-clave-y-confirmo-que-el-pbi-cayo-en-el-tercer-trimestre-de-2026-4839483/"]]},
+   {t:"El Banco Central hizo su mayor compra de dólares en dos meses",x:"El miércoles el BCRA compró US$ 175 millones. En diciembre ya suma US$ 470 millones y en todo 2026, US$ 16.951 millones, por encima de los más de US$ 10.000 millones que proyectaba el equipo económico. Las reservas subieron a US$ 50.248 millones. El dólar mayorista bajó por segundo día, a $1.618.",i:"Más reservas dan más respaldo para pagar los US$ 4.370 millones de bonos que vencen el 9 de enero.",f:[["Infobae","https://www.infobae.com/economia/2026/12/16/el-banco-central-efectuo-la-mayor-compra-de-dolares-en-dos-meses-y-suma-casi-usd-17000-millones-en-2026/"],["Infobae","https://www.infobae.com/economia/2026/12/16/el-dolar-bajo-por-segundo-dia-cuales-son-los-cuatro-factores-de-corto-plazo-que-favorecen-la-renovada-calma-cambiaria/"]]}
+  ]},
+  {s:"Argentina · Política",items:[
+   {t:"Es ley: se suspenden las PASO de 2027",x:"Diputados aprobó la reforma electoral que ya tenía media sanción del Senado. En general salió con 139 votos a favor, 113 en contra y una abstención. El capítulo de las PASO fue el más ajustado: 133 a favor y 118 en contra. La suspensión vale solo para 2027. La ley también incluye Ficha Limpia, que impide ser candidato a quien tenga una condena confirmada en segunda instancia por delitos dolosos, cambios en la Boleta Única de Papel y el fin de la elección directa de los parlamentarios del Mercosur.",i:"El Gobierno logró los votos que el mercado esperaba. El calendario electoral de 2027 queda más corto.",f:[["Parlamentario","https://www.parlamentario.com/2026/12/16/diputados-se-sanciono-la-reforma-electoral-con-la-suspension-de-las-paso-en-2027/"],["Infobae","https://www.infobae.com/politica/2026/12/16/uno-por-uno-asi-votaron-los-diputados-la-reforma-politica-que-suspendio-las-paso-para-las-elecciones-de-2027/"]]},
+   {t:"Nueva ley de biocombustibles: más bioetanol en la nafta",x:"En la madrugada del jueves, Diputados convirtió en ley el nuevo régimen de biocombustibles, con 145 votos a favor, 69 en contra y 23 abstenciones. El bioetanol en la nafta sube de 12 % a 15 % y el biodiésel en el gasoil sube hasta 10 %. El régimen rige hasta 2041 para el bioetanol y hasta 2036 para el biodiésel. El PRO se abstuvo y varias provincias advirtieron por el impacto en las pymes de biodiésel.",i:"Más mezcla con biocombustibles significa más demanda de maíz, caña y soja del país.",f:[["El Cronista","https://www.cronista.com/economia-politica/diputados-convirtio-en-ley-el-nuevo-regimen-de-biocombustibles-suben-los-cortes-de-bioetanol-y-biodiesel/"],["La Gaceta","https://www.lagaceta.com.ar/nota/1167355/politica/diputados-aprobo-ley-biocombustibles-eleva-al-15porciento-corte-bioetanol-naftas.html"]]},
+   {t:"Hoy el Senado vota el Presupuesto 2027",x:"La sesión empieza a las 11. Además del Presupuesto, se tratan el Súper RIGI y la Ley Hojarasca. El acuerdo del oficialismo con aliados fija $9,3 billones para las universidades; el peronismo insistirá con los $11 billones que votó Diputados. Los gremios universitarios convocaron a un paro y una marcha frente al Congreso. Si el Senado cambia el texto, vuelve a Diputados, que lo trataría el martes 22.",i:"Un Presupuesto aprobado es una señal de orden fiscal que el mercado espera antes de los pagos de 2027.",f:[["Aire de Santa Fe","https://www.airedesantafe.com.ar/politica/presupuesto-2027-el-senado-debate-proyectos-claves-negociar-apoyos-n680415"],["Mejor Informado","https://www.mejorinformado.com/nacionales/fondos-universidades-oficialismo-busca-aprobar-presupuesto-2027-senado_1797502411"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"El riesgo país bajó a 877 puntos; las acciones tomaron ganancias",x:"El miércoles el riesgo país bajó 70 puntos (7,4 %), a 877, su nivel más bajo desde el 18 de noviembre. Los bonos en dólares subieron hasta 2,6 %, con el Global 2041 a la cabeza. Las acciones, en cambio, bajaron: el MSCI Merval cayó 1,5 %, a 87.880 puntos, y cortó cinco subas seguidas. En Nueva York bajaron Central Puerto e IRSA (−2,4 %) y subió Banco Macro (+1,9 %).",i:"El apoyo de EE.UU. con el swap y el aval del FMI siguen pesando más que el mal dato del PBI.",f:[["Infobae","https://www.infobae.com/economia/2026/12/17/el-apoyo-explicito-de-estados-unidos-y-el-cumplimiento-de-una-meta-clave-impulsaron-la-fuerte-baja-del-riesgo-pais/"],["Minuto de Cierre","https://www.minutodecierre.com/nota/2026-12-16-19-31-0-los-bonos-argentinos-saltaron-hasta-2-6-y-el-riesgo-pais-cayo-a-877-puntos-tras-el-respaldo-de-estados-unidos"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"Wall Street rebotó 1,2 % con los fabricantes de chips",x:"El miércoles el S&P 500 subió 1,17 %, a 6.974 puntos, y el Nasdaq 1,48 %. Lideraron Nvidia (+3,4 %), Micron (+7,9 %) y AMD (+9,3 %). Las ventas minoristas de noviembre en EE.UU. quedaron sin cambios, como se esperaba, porque bajó la nafta; sin contar autos, combustible y otros rubros subieron 0,7 %. Un economista de BMO dijo que el dato sube la chance de otra suba de tasas de la Fed en enero.",i:"Si la Fed sigue subiendo tasas, el dólar se fortalece y el crédito se encarece para países como Argentina.",f:[["Portfolio Terminal","https://portfolio-terminal.com/markets/stock-market-close/december-16-2026"],["Investing.com (Reuters)","https://www.investing.com/news/economic-indicators/us-retail-sales-unchanged-in-november-as-expected-5090182"]]},
+   {t:"Hoy deciden tasas el BCE y el Banco de Inglaterra",x:"El mercado espera que el Banco Central Europeo suba su tasa 0,25 punto, a 2,75 %, la tercera suba del año. Para el Banco de Inglaterra la chance de una suba a 4,25 % es cercana a 80 %. El Banco de Inglaterra anuncia a las 9 de la mañana de Argentina y el BCE a las 10:15.",i:"Si suben las tasas en Europa y EE.UU. al mismo tiempo, se encarece el dinero en todo el mundo.",f:[["CNBC","https://www.cnbc.com/2026/12/16/bank-of-england-ecb-interest-rate-decisions-december-2026.html"]]},
+   {t:"El petróleo subió 3 %; oro y bitcoin, en baja",x:"El WTI cerró el miércoles en US$ 78,34 y el Brent en US$ 86,18. Subieron por una baja sorpresiva de las reservas de crudo en EE.UU. y por ataques a petroleros en el Golfo. El oro cayó 1,7 %, a unos US$ 3.640, y el bitcoin está cerca de US$ 44.000, con el dólar cerca de su nivel más alto en 21 meses.",i:"Un petróleo más caro ayuda a las exportaciones de energía de Argentina, pero puede presionar la inflación en el mundo.",f:[["Why It Moved","https://whyitmoved.substack.com/p/oil-jumps-3-on-surprise-us-stock"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"Jubilaciones: los montos estimados de enero y el bono sin definir",x:"Con la suba de 1,52 % por la inflación de noviembre, la jubilación mínima pasaría a $460.694 en enero. Con el bono de $70.000 llegaría a $530.694 bruto. Los montos oficiales salen en una resolución de la Anses. Sobre el bono hay versiones distintas: algunos medios dicen que sigue en $70.000 y otros que el Gobierno todavía no lo confirmó.",i:"Como el bono está congelado desde marzo de 2024, la mínima con bono sube en la práctica cerca de 1,3 %.",f:[["La Nación","https://www.lanacion.com.ar/economia/jubilaciones-de-anses-cuanto-cobro-en-enero-2027-con-el-aumento-y-el-bono-nid16122026/"],["iProfesional","https://www.iprofesional.com/actualidad/472292-anses-cuanto-cobraran-los-jubilados-en-enero-con-el-aumento-del-152"]]},
+   {t:"Mañana vence el aguinaldo",x:"El medio aguinaldo debe pagarse hasta el viernes 18, con tolerancia hasta el 24. Los aumentos de diciembre de la mayoría de los gremios van de 1,5 % a 3,6 %, iguales o mayores que la inflación de noviembre.",i:"Con la economía en recesión, las paritarias de 2027 serán más duras.",f:[["Noticias de Bariloche","https://www.noticiasdebariloche.com.ar/uno-por-uno-todos-los-trabajadores-que-recibiran-aumento-en-diciembre-2026-y-aguinaldo/"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"El dólar oficial bajó a Bs 11,81, séptima baja seguida",x:"El Banco Central de Bolivia fijó el oficial en Bs 11,81 para este jueves, 2 centavos menos que el miércoles. El paralelo también bajó 2 centavos, según dolarboliviahoy.com. El tipo de cambio es flexible desde fines de junio y puede moverse cada día.",i:"Con oficial y paralelo casi iguales, no hay ventaja en cambiar dólares fuera del banco.",f:[["Red Uno","https://www.reduno.com.bo/economia/dolar-en-bolivia-asi-amanecieron-las-cotizaciones-oficial-y-paralela-este-jueves-17-de-diciembre-20261217061652"]]},
+   {t:"El BCB liberó US$ 30,1 millones para devolver depósitos",x:"El Banco Central transfirió US$ 30,1 millones a los bancos para devolver depósitos en dólares de entre US$ 20.001 y US$ 50.000. El dinero ya está en las cuentas de las entidades, que deben entregarlo a sus clientes. Según El Deber, hasta noviembre se habían devuelto US$ 594 millones y quedaban US$ 1.366 millones pendientes.",i:"Si tienes ahorros en dólares retenidos en ese rango, consulta a tu banco cuándo puedes retirarlos.",f:[["Los Tiempos","https://www.lostiempos.com/actualidad/economia/20261216/bcb-devuelve-us-301-millones-entidades-financieras-devolucion-depositos"],["El Deber","https://eldeber.com.bo/economia/banco-central-devuelve-us-30-1-millones-banca-restituir-ahorros_1797374133"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 % (REM)","23,2 % (REM) · 20 % (meta FMI)"],
+  ["Crecimiento Argentina","+1 % en 9 meses (INDEC) · ≈ 1 % (FMI)","3 % (FMI)"],
+  ["Superávit primario Argentina (FMI)","1,4 % del PBI","1,4 % del PBI"],
+  ["Tasa de la Fed","4,00–4,25 %","al menos 0,5 punto más (proyección Fed)"],
+  ["Inflación Bolivia","9,2 % (Banco Central)","10,7 % (presupuesto)"],
+  ["Déficit fiscal Bolivia","9,2 % del PIB","6,7 % del PIB (presupuesto)"]
+ ]},
+ proynote:"Argentina: REM del BCRA, PBI del INDEC (16/12) y metas del acuerdo con el FMI tras la tercera revisión. EE.UU.: proyecciones de la Reserva Federal según Reuters. Bolivia: Banco Central de Bolivia y proyecto de presupuesto 2027.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación bajó a 1645 pesos para la venta, el blue está en 1700 y el USDT cerca de 1748. El riesgo país bajó a 877 puntos, pero el Merval perdió uno coma cinco por ciento. Las reservas del Banco Central llegaron a 50 mil 248 millones de dólares. En Bolivia, el dólar oficial bajó a 11 con 81 bolivianos y el paralelo está casi igual. En el mundo, Wall Street subió uno coma dos por ciento y el petróleo, tres por ciento.",
+ perspectivas:[
+  {p:"Hoy",t:"El Senado vota el Presupuesto 2027. Si se aprueba con cambios, vuelve a Diputados el martes 22. A la mañana deciden tasas el Banco de Inglaterra y el BCE."},
+  {p:"Esta semana",t:"El riesgo país ya está debajo de 900 puntos. Falta conocer el monto y la fecha de la posible recompra de deuda."},
+  {p:"Enero 2027",t:"Con el dinero del FMI y las compras del Banco Central, el pago de unos US$ 4.370 millones del 9 de enero está más cubierto."},
+  {p:"Sueldos en pesos",t:"El aguinaldo vence mañana. Jubilaciones y AUH suben 1,52 % en enero, pero el bono sigue congelado. La recesión hará más duras las paritarias de 2027."},
+  {p:"Mundo",t:"Si la Fed, el BCE y el Banco de Inglaterra siguen subiendo tasas, el dólar puede seguir fuerte y presionar al oro, al bitcoin y a los bonos de países emergentes."},
+  {p:"Bolivia",t:"El dólar sigue bajando y el BCB continúa devolviendo depósitos. El salario mínimo de 2027 y el precio de la gasolina son los temas que pueden traer tensión."}
+ ],
+ agenda:[
+  ["Jue 17/12","El Senado vota el Presupuesto 2027, el Súper RIGI y la Ley Hojarasca (11:00); deciden tasas el Banco de Inglaterra (09:00 hora argentina) y el BCE (10:15)"],
+  ["Vie 18/12","Vence el pago del aguinaldo; decide tasas el Banco de Japón"],
+  ["Lun 21/12","INDEC: actividad económica (EMAE) de octubre"],
+  ["Mar 22/12","Diputados trataría el Presupuesto si el Senado lo cambia"],
+  ["Jue 24/12","Pago de intereses al FMI (unos US$ 340 millones); límite con tolerancia para el aguinaldo"],
+  ["Sáb 09/01","Vencen unos US$ 4.370 millones de bonos en dólares"],
+  ["Dom 10/01","Vence la tregua comercial entre EE.UU. y China"]
+ ]
+},
+
+{
  fecha:"2026-12-16", hora:"09:20", audio:"audio/2026-12-16.mp4", titulo:"Miércoles 16 de diciembre de 2026",
  resumen:"Buen martes para Argentina. El FMI aprobó la tercera revisión y girará unos US$ 900 millones. Tras reunirse con Scott Bessent, Luis Caputo confirmó que sigue el swap con EE.UU. y dijo que analizan recomprar deuda. El riesgo país bajó a 947 puntos y el Merval subió 2,3 %. Wall Street, en cambio, cayó 1,3 % por miedo a otra suba de tasas. Hoy el INDEC publica el PBI del tercer trimestre y Diputados sesiona desde las 12 para suspender las PASO. En Bolivia, el dólar oficial bajó a Bs 11,83.",
  tablero:[
