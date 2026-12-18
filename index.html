@@ -163,6 +163,95 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-18", hora:"09:20", audio:"audio/2026-12-18.mp4", titulo:"Viernes 18 de diciembre de 2026",
+ resumen:"Gran jueves para los mercados. El riesgo país bajó 62 puntos, a 816, y el Merval subió 3,6 %. Las reservas del Banco Central saltaron a US$ 51.574 millones, el nivel más alto desde 2019, con el dinero del FMI. El Senado aprobó el Presupuesto 2027 y el Súper RIGI con cambios, por lo que vuelven a Diputados, y convirtió en ley la Ley Hojarasca. Wall Street subió 3,2 %, con Nvidia a la cabeza. El BCE subió su tasa y el Banco de Inglaterra la mantuvo; hoy el Banco de Japón la subió a 1,5 %. En Bolivia, el dólar oficial bajó a Bs 11,75 y el FMI giró US$ 214 millones.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.595 / $1.645",d:"cierre del jueves; sin cambios"},
+  {k:"Blue",v:"$1.675 / $1.695",d:"<down>−0,3 %</down>"},
+  {k:"USDT",v:"$1.737 / $1.744",d:"<down>−0,2 %</down> en la venta"},
+  {k:"MEP / CCL",v:"$1.679 / $1.747",d:"precios de venta; el jueves se movieron menos de $1"},
+  {k:"Mayorista",v:"$1.619",d:"cierre del jueves; <up>+0,1 %</up>"},
+  {k:"Reservas del BCRA",v:"US$ 51.574 millones",d:"<up>+US$ 1.326 millones</up>; el nivel más alto desde septiembre de 2019"},
+  {g:"Dólar en Bolivia (compra / venta)"},
+  {k:"Oficial (BCB)",v:"Bs 11,75",d:"<down>−0,06</down> frente al jueves (11,81)"},
+  {k:"Paralelo",v:"Bs 11,83 / 11,85",d:"casi sin cambios"},
+  {k:"USDT",v:"Bs 11,84 / 11,88",d:"<down>−0,1 %</down> en la venta"},
+  {k:"Inflación Bolivia",v:"7,83 % en 12 meses",d:"noviembre: 1,10 % (INE)"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"816 pb",d:"<down>−62 pb</down> el jueves; el más bajo desde el 2 de noviembre"},
+  {k:"Merval (MSCI)",v:"91.152",d:"<up>+3,6 %</up> el jueves; el más alto desde el 30 de octubre"},
+  {g:"Mundo"},
+  {k:"S&P 500",v:"7.197",d:"<up>+3,2 %</up> el jueves; una de las mayores subas del año"},
+  {k:"Petróleo Brent",v:"≈ US$ 89,5",d:"<up>+4 %</up> el jueves"},
+  {k:"Oro",v:"≈ US$ 3.620",d:"<down>−0,9 %</down> en 24 horas"},
+  {k:"Bitcoin",v:"≈ US$ 44.100",d:"<down>−2,5 %</down> en 24 horas"},
+  {k:"Tasa a 10 años EE.UU.",v:"≈ 4,97 %",d:"<up>+0,08</up> punto el jueves"}
+ ],
+ boardnote:"Dólares: datos propios de las 09:46 del viernes (DolarApi y CriptoYa). El oficial y el mayorista de Argentina son cierres del jueves 17, porque el mercado todavía no abrió. El oficial de Bolivia es el que fijó el BCB para el viernes (Red Uno y DolarApi Bolivia); el paralelo es de dolarboliviahoy.com según Red Uno. Reservas, riesgo país y Merval: cierres del jueves según Infobae. S&P 500 y tasa a 10 años: cierre del jueves (Portfolio Terminal y AP). Brent: AP e Infobae, que dan entre US$ 89,39 y 89,66. Oro y bitcoin: CoinGecko, últimas 24 horas. No encontramos un cierre confirmado del WTI, por eso no lo mostramos.",
+ alertas:[
+  {n:"Riesgo país",v:"816 puntos",u:"Bajó 132 puntos en dos días; alarma si vuelve a pasar de 1.000",e:"ok",t:"Mejora"},
+  {n:"Reservas del BCRA",v:"US$ 51.574 millones",u:"Récord desde 2019 con el giro del FMI",e:"ok",t:"Mejora"},
+  {n:"Brecha blue / oficial",v:"3,0 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Actividad económica",v:"PBI −1,6 % en el 3er trimestre",u:"Recesión técnica; el lunes sale el EMAE de octubre",e:"bad",t:"Alerta"},
+  {n:"Tasas en el mundo",v:"Suben el BCE y el Banco de Japón",u:"El Banco de Inglaterra no subió; tasas más altas encarecen el crédito para Argentina",e:"warn",t:"Atención"},
+  {n:"Dólar oficial en Bolivia",v:"Bs 11,75",u:"Octava baja seguida; alarma si vuelve a subir rápido",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Argentina · Economía",items:[
+   {t:"Las reservas saltaron a US$ 51.574 millones con el dinero del FMI",x:"Las reservas brutas del Banco Central subieron US$ 1.326 millones el jueves, a US$ 51.574 millones. Es el nivel más alto de la gestión de Milei y desde el 4 de septiembre de 2019. La suba se explica por el ingreso de US$ 845 millones del FMI, tras la aprobación de la tercera revisión. Además, el BCRA compró US$ 36 millones y en diciembre ya suma US$ 506 millones. El dólar mayorista subió $1, a $1.619; en el año acumula una suba de 11,3 %.",i:"Con más reservas, el pago de bonos del 9 de enero queda mejor cubierto y baja el riesgo de sobresaltos con el dólar.",f:[["Infobae","https://www.infobae.com/economia/2026/12/17/el-riesgo-pais-cayo-7-y-quedo-cerca-de-los-800-puntos-mientras-las-acciones-argentinas-se-dispararon-hasta-8-en-wall-street/"],["BAE Negocios","https://www.baenegocios.com/finanzas/las-reservas-del-bcra-dieron-un-salto-y-el-riesgo-pais-cayo-por-debajo-de-los-850-puntos/"]]}
+  ]},
+  {s:"Argentina · Política",items:[
+   {t:"El Senado aprobó el Presupuesto 2027 con cambios: vuelve a Diputados",x:"El Presupuesto 2027 salió con 44 votos a favor y 27 en contra. El Senado le hizo cambios, así que vuelve a Diputados, que aspira a sesionar el martes 22. El principal cambio es el dinero para las universidades: el proyecto original fijaba $7,3 billones, Diputados había aprobado $11 billones y el Senado dejó $9,7 billones, tras un acuerdo con los rectores. También se ratificó un tope de 1,9 % para el financiamiento de ARCA, para no afectar el reparto de impuestos con las provincias.",i:"Un Presupuesto aprobado es una señal de orden fiscal que el mercado espera. Falta el último paso en Diputados.",f:[["Infobae","https://www.infobae.com/politica/2026/12/17/senado-en-vivo-ultimas-noticias-del-debate-por-el-presupuesto-2027-ley-hojarasca-y-super-rigi/"],["Infobae","https://www.infobae.com/politica/2026/12/17/el-senado-sesiona-para-modificar-el-presupuesto-2027-y-el-super-rigi-que-regresaran-a-diputados/"],["Río Negro","https://www.rionegro.com.ar/politica/en-vivo-senado-debate-cambios-clave-en-el-presupuesto-2027-y-el-super-rigi-este-jueves-17-el-minuto-a-minuto-4839949/"]]},
+   {t:"Súper RIGI con media sanción y la Ley Hojarasca ya es ley",x:"El Súper RIGI, que da beneficios impositivos a inversiones de más de US$ 1.000 millones en industrias estratégicas, se aprobó con 42 votos a favor y 28 en contra. El Senado agregó que los proveedores nacionales puedan importar bienes de capital sin arancel, subió las multas por incumplimiento y sumó controles contra el dumping; por eso también vuelve a Diputados. La Ley Hojarasca se aprobó con 40 votos a favor, 27 en contra y una abstención: elimina 58 normas, modifica artículos de otras 8 y deroga 2 decretos.",i:"El Súper RIGI busca atraer grandes inversiones; los cambios intentan proteger a los proveedores locales.",f:[["Infobae","https://www.infobae.com/politica/2026/12/17/senado-en-vivo-ultimas-noticias-del-debate-por-el-presupuesto-2027-ley-hojarasca-y-super-rigi/"],["iProfesional","https://www.iprofesional.com/politica/472503-senado-debate-presupuesto-tension-impacto-reparto-fondos-diciembre-2026"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"El riesgo país cayó a 816 puntos y las acciones volaron",x:"El jueves el riesgo país bajó 62 puntos (7 %), a 816, su nivel más bajo desde el 2 de noviembre. Los bonos en dólares subieron 2,1 % en promedio y sumaron tres días seguidos de alza. El MSCI Merval subió 3,6 %, a 91.152 puntos. En Nueva York se destacaron Satellogic (+8 %), YPF (+6,7 %), Vista y TGS (+5,8 %) y Pampa (+4,9 %). Pesaron el giro del FMI, la renovación del swap con EE.UU. y la suba de Wall Street.",i:"El riesgo país bajó 132 puntos en dos días. Si sigue así, Argentina se acerca a poder volver a pedir prestado en los mercados.",f:[["Infobae","https://www.infobae.com/economia/2026/12/17/el-riesgo-pais-cayo-7-y-quedo-cerca-de-los-800-puntos-mientras-las-acciones-argentinas-se-dispararon-hasta-8-en-wall-street/"],["Examedia","https://www.examedia.com.ar/portada/post/88448516"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"Wall Street subió 3,2 % con Nvidia a la cabeza",x:"El jueves el S&P 500 subió 3,2 %, a 7.196,6 puntos; el Dow Jones ganó 1.057 puntos (+2,2 %) y el Nasdaq 4,1 %. Nvidia saltó 11,9 %, su mayor suba diaria desde el 23 de noviembre; Benzinga lo vinculó con comentarios de Trump sobre posibles ventas de chips de inteligencia artificial a China. También subieron Oracle (+6,8 %) y Micron (+7,2 %). La tasa a 10 años de EE.UU. subió a cerca de 4,97 %.",i:"Cuando Wall Street sube con fuerza, los inversores se animan a comprar activos más riesgosos, como los argentinos.",f:[["BNN Bloomberg (AP)","https://www.bnnbloomberg.ca/markets/2026/12/17/us-futures-poised-to-extend-rally-after-wall-street-posts-its-best-day-in-weeks/"],["Benzinga","https://www.benzinga.com/markets/equities/26/12/64265499/stock-market-today-nvidia-trump-china-chips-sp500-best-day"],["Portfolio Terminal","https://portfolio-terminal.com/markets/stock-market-close/december-17-2026"]]},
+   {t:"El BCE subió su tasa, el Banco de Inglaterra no y hoy subió Japón",x:"El Banco Central Europeo subió su tasa de depósito 0,25 punto, a 2,75 %, la tercera suba del año; prevé una inflación de 3,1 % en 2026 y 2027. El Banco de Inglaterra sorprendió: mantuvo su tasa en 4 %, con una votación de 5 a 4, cuando el mercado esperaba una suba. Este viernes el Banco de Japón subió su tasa 0,25 punto, a 1,5 %, el nivel más alto en 31 años, con una inflación subyacente de 2,6 %.",i:"Con varios bancos centrales subiendo tasas, el dinero se encarece en el mundo y es más caro para países como Argentina pedir prestado.",f:[["CNBC","https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html"],["CNBC","https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html"],["Al Jazeera","https://aljazeera.com/economy/2026/12/18/japan-hikes-interest-rates-to-highest-level-since-1995"]]},
+   {t:"El petróleo subió 4 %; oro y bitcoin, en baja",x:"El Brent cerró el jueves cerca de US$ 89,5 por barril, con una suba de alrededor de 4 %, por una baja inesperada de las reservas de crudo en EE.UU. y problemas de suministro en Medio Oriente. En las últimas 24 horas, el oro baja cerca de 0,9 %, a unos US$ 3.620, y el bitcoin cae 2,5 %, a unos US$ 44.100.",i:"Un petróleo más caro ayuda a las exportaciones de energía de Argentina, como las de Vaca Muerta.",f:[["BNN Bloomberg (AP)","https://www.bnnbloomberg.ca/markets/2026/12/17/us-futures-poised-to-extend-rally-after-wall-street-posts-its-best-day-in-weeks/"],["Infobae","https://www.infobae.com/economia/2026/12/17/el-riesgo-pais-cayo-7-y-quedo-cerca-de-los-800-puntos-mientras-las-acciones-argentinas-se-dispararon-hasta-8-en-wall-street/"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"Hoy vence el aguinaldo",x:"El medio aguinaldo debe pagarse hasta hoy, viernes 18, con tolerancia hasta el jueves 24. Los aumentos de diciembre de la mayoría de los gremios van de 1,5 % a 3,6 %, iguales o mayores que la inflación de noviembre. Las jubilaciones y la AUH suben 1,52 % en enero.",i:"Si tu empleador no paga hasta el 24, puedes reclamar. Con el dólar quieto, el aguinaldo rinde más que en otros fines de año.",f:[["Noticias de Bariloche","https://www.noticiasdebariloche.com.ar/uno-por-uno-todos-los-trabajadores-que-recibiran-aumento-en-diciembre-2026-y-aguinaldo/"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"El dólar oficial bajó a Bs 11,75, octava baja seguida",x:"El Banco Central de Bolivia fijó el oficial en Bs 11,75 para este viernes, 6 centavos menos que el jueves. En el paralelo, el dólar está en Bs 11,83 para la compra y Bs 11,85 para la venta, según dolarboliviahoy.com. La diferencia entre ambos es de apenas unos 10 centavos.",i:"El boliviano se sigue fortaleciendo. Si necesitas comprar dólares, hoy están más baratos que la semana pasada.",f:[["Red Uno","https://www.reduno.com.bo/economia/quieres-comprar-o-vender-dolares-asi-estan-las-cotizaciones-en-bolivia-este-viernes-20261218063524"]]},
+   {t:"El FMI giró US$ 214 millones y prevé que la economía caiga 3 % este año",x:"El FMI habilitó un nuevo desembolso de US$ 214 millones, dentro de un programa de US$ 1.900 millones en tres años. Con este giro, Bolivia ya recibió unos US$ 428 millones. El organismo estima que la economía caerá 3 % en 2026 y 1,5 % en 2027, con una inflación de 11 % este año, sobre todo por la suba de los combustibles. Pidió reforzar el control del gasto público.",i:"Más dólares del FMI ayudan a las reservas, pero el pronóstico anticipa otro año difícil para el empleo y los ingresos.",f:[["Prensa Latina","https://www.prensa-latina.cu/2026/12/18/recibe-bolivia-del-fmi-nuevo-millonario-prestamo-financiero/"],["Opinión","https://www.opinion.com.bo/pais/fmi-habilita-nuevo-desembolso-us-214-millones-bolivia-revision-acuerdo-economico/202612180716461000660.html"]]},
+   {t:"Superávit comercial de US$ 2.320 millones hasta octubre",x:"Entre enero y octubre, Bolivia exportó US$ 11.733 millones e importó US$ 9.414 millones, con un superávit de unos US$ 2.320 millones, según datos del INE procesados por el IBCE. Es el mayor para ese período en una década y llega después de tres años de déficit. Lideraron la plata, el oro y el zinc.",i:"Más exportaciones que importaciones significan más dólares que entran al país, lo que ayuda a la calma cambiaria.",f:[["El Deber","https://eldeber.com.bo/economia/bolivia-cierra-2026-superavit-comercial-us-2-300-millones-luego-tres-anos-deficit_1797544798"],["Unitel","https://unitel.bo/noticias/economia/exportaciones-superan-los-us-11700-millones-entre-enero-y-octubre-impulsadas-por-plata-oro-y-zinc-GH25226088"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 % (REM)","23,2 % (REM) · 20 % (meta FMI)"],
+  ["Crecimiento Argentina","+1 % en 9 meses (INDEC) · ≈ 1 % (FMI)","3 % (FMI)"],
+  ["Superávit primario Argentina (FMI)","1,4 % del PBI","1,4 % del PBI"],
+  ["Tasa de la Fed","4,00–4,25 %","al menos 0,5 punto más (proyección Fed)"],
+  ["Crecimiento Bolivia (FMI)","−3 %","−1,5 %"],
+  ["Inflación Bolivia","9,2 % (Banco Central) · 11 % (FMI)","10,7 % (presupuesto)"],
+  ["Déficit fiscal Bolivia","9,2 % del PIB","6,7 % del PIB (presupuesto)"]
+ ]},
+ proynote:"Argentina: REM del BCRA, PBI del INDEC (16/12) y metas del acuerdo con el FMI tras la tercera revisión. EE.UU.: proyecciones de la Reserva Federal según Reuters. Bolivia: FMI (según Prensa Latina, 18/12), Banco Central de Bolivia y proyecto de presupuesto 2027.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación sigue en 1645 pesos para la venta, el blue bajó a 1695 y el USDT está cerca de 1744. El riesgo país cayó a 816 puntos y el Merval subió tres coma seis por ciento. Las reservas del Banco Central llegaron a 51 mil 574 millones de dólares, el nivel más alto desde 2019. En Bolivia, el dólar oficial bajó a 11 con 75 bolivianos y el paralelo está en 11 con 85. En el mundo, Wall Street subió tres coma dos por ciento y el petróleo, cuatro por ciento.",
+ perspectivas:[
+  {p:"Hoy",t:"Vence el aguinaldo. El Banco de Japón ya subió su tasa a 1,5 %. El mercado argentino busca extender la racha tras dos días de fuertes bajas del riesgo país."},
+  {p:"Próxima semana",t:"El lunes sale el EMAE de octubre. El martes 22 Diputados podría dar sanción final al Presupuesto 2027 y al Súper RIGI."},
+  {p:"Enero 2027",t:"Con reservas récord desde 2019, el pago de unos US$ 4.370 millones del 9 de enero está más cubierto."},
+  {p:"Sueldos en pesos",t:"El aguinaldo tiene tolerancia hasta el 24. Jubilaciones y AUH suben 1,52 % en enero, pero el bono sigue congelado. La recesión hará más duras las paritarias de 2027."},
+  {p:"Mundo",t:"El BCE y Japón suben tasas y el Banco de Inglaterra hizo una pausa. Si la Fed vuelve a subir en enero, el dólar puede seguir fuerte frente a los países emergentes."},
+  {p:"Bolivia",t:"El dólar sigue bajando y llegan fondos del FMI, pero el organismo prevé que la economía caiga en 2026 y 2027. El salario mínimo de 2027 y el precio de la gasolina pueden traer tensión."}
+ ],
+ agenda:[
+  ["Vie 18/12","Vence el pago del aguinaldo; el Banco de Japón subió su tasa a 1,5 %"],
+  ["Lun 21/12","INDEC: actividad económica (EMAE) de octubre"],
+  ["Mar 22/12","Diputados trataría el Presupuesto 2027 y el Súper RIGI con los cambios del Senado"],
+  ["Jue 24/12","Pago de intereses al FMI (unos US$ 340 millones); límite con tolerancia para el aguinaldo"],
+  ["Sáb 09/01","Vencen unos US$ 4.370 millones de bonos en dólares"],
+  ["Dom 10/01","Vence la tregua comercial entre EE.UU. y China"]
+ ]
+},
+
+{
  fecha:"2026-12-17", hora:"09:20", audio:"audio/2026-12-17.mp4", titulo:"Jueves 17 de diciembre de 2026",
  resumen:"Día de datos fuertes en Argentina. El INDEC confirmó la recesión técnica: el PBI cayó 1,6 % en el tercer trimestre. Aun así, el riesgo país bajó 70 puntos, a 877, y el Banco Central compró US$ 175 millones, su mayor compra en dos meses. Diputados convirtió en ley la suspensión de las PASO de 2027 y el nuevo régimen de biocombustibles. Hoy el Senado vota el Presupuesto 2027. Wall Street rebotó 1,2 % y el petróleo subió 3 %. En Bolivia, el dólar oficial bajó a Bs 11,81.",
  tablero:[
