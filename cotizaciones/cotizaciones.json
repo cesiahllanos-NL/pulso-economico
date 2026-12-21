@@ -7,7 +7,7 @@
 "compra": 11.74,
 "venta": 11.74,
 "fuente": "Banco Central de Bolivia (vía bo.dolarapi.com)",
-"hora": "2026-12-21 15:34"
+"hora": "2026-12-21 16:35"
 },
 {
 "id": "bo-paralelo",
@@ -17,17 +17,17 @@
 "compra": 11.78,
 "venta": 11.8,
 "fuente": "dolarboliviahoy.com (promedio de casas P2P)",
-"hora": "2026-12-21 15:34"
+"hora": "2026-12-21 16:35"
 },
 {
 "id": "bo-usdt",
 "pais": "Bolivia",
 "moneda": "BOB",
 "tipo": "USDT",
-"compra": 11.8,
-"venta": 11.83,
+"compra": 11.81,
+"venta": 11.85,
 "fuente": "Binance P2P (vía criptoya.com)",
-"hora": "2026-12-21 15:34"
+"hora": "2026-12-21 16:35"
 },
 {
 "id": "ar-oficial",
@@ -37,7 +37,7 @@
 "compra": 1605,
 "venta": 1655,
 "fuente": "Banco Nación (vía dolarapi.com)",
-"hora": "2026-12-21 15:34"
+"hora": "2026-12-21 16:35"
 },
 {
 "id": "ar-blue",
@@ -47,16 +47,16 @@
 "compra": 1685,
 "venta": 1705,
 "fuente": "dolarapi.com",
-"hora": "2026-12-21 15:34"
+"hora": "2026-12-21 16:35"
 },
 {
 "id": "ar-usdt",
 "pais": "Argentina",
 "moneda": "ARS",
 "tipo": "USDT",
-"compra": 1748,
-"venta": 1752,
+"compra": 1746.01,
+"venta": 1752.89,
 "fuente": "Binance P2P (vía criptoya.com)",
-"hora": "2026-12-21 15:34"
+"hora": "2026-12-21 16:35"
 }
 ]
