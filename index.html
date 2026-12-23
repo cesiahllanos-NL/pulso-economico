@@ -163,6 +163,90 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-23", audio:"audio/2026-12-23.mp4", hora:"09:30", titulo:"Miércoles 23 de diciembre de 2026",
+ resumen:"El Gobierno cerró el año legislativo con dos leyes clave: el martes, Diputados aceptó los cambios del Senado y convirtió en ley el Presupuesto 2027 y el Súper RIGI. En los mercados, el riesgo país subió 8 puntos, a 793, pero sigue debajo de 800, y el Merval sumó su cuarta suba seguida, a 96.080 puntos. El dólar oficial quedó en $1.655 y el blue en $1.705. El lunes el INDEC confirmó que la actividad cayó 1,8 % interanual en octubre. En EE.UU., Wall Street cortó su racha por la caída de los fabricantes de chips, el petróleo saltó más de 3 % y hoy sale la inflación PCE. En Bolivia, el dólar oficial sigue bajando: hoy rige a Bs 11,67.",
+ tablero:[
+  {g:"Dólar en Argentina (venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.655",d:"cierre del martes; sin cambios"},
+  {k:"Blue",v:"$1.705",d:"cierre del martes; sin cambios frente al lunes"},
+  {k:"CCL",v:"$1.757,61",d:"cierre del martes"},
+  {k:"Mayorista",v:"$1.628",d:"cierre del martes; sin cambios"},
+  {k:"Reservas del BCRA",v:"US$ 52.105 millones",d:"<down>−US$ 23 millones</down> el martes; el BCRA compró US$ 17 millones"},
+  {g:"Dólar en Bolivia"},
+  {k:"Oficial (BCB)",v:"Bs 11,67",d:"<down>−0,04</down> frente al martes (11,71); rige el miércoles 23"},
+  {k:"Paralelo",v:"Bs 11,80 / 11,83",d:"El Deber, martes 22"},
+  {k:"Inflación Bolivia",v:"7,83 % en 12 meses",d:"noviembre: 1,10 % (INE)"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"793 pb",d:"<up>+8 pb</up> el martes; sigue debajo de 800"},
+  {k:"Merval (MSCI)",v:"96.080",d:"<up>+0,6 %</up> el martes; cuarta suba seguida, el más alto desde el 27 de octubre"},
+  {g:"Mundo"},
+  {k:"S&P 500",v:"7.318",d:"<down>−0,42 %</down> el martes"},
+  {k:"Nasdaq",v:"24.746",d:"<down>−1,08 %</down> el martes; los chips cayeron 4,6 %"},
+  {k:"Petróleo Brent",v:"US$ 93,88",d:"<up>+3,6 %</up> el martes"},
+  {k:"Petróleo WTI",v:"US$ 84,46",d:"<up>+3,4 %</up> el martes"},
+  {k:"Tasa a 10 años EE.UU.",v:"5,02 %",d:"sin cambios el martes"}
+ ],
+ boardnote:"Todos los datos son cierres del martes 22, salvo el oficial de Bolivia, que es el que fijó el BCB para el miércoles 23 (Red Uno). Dólares, reservas, riesgo país, Merval y petróleo: Infobae. Paralelo de Bolivia: El Deber. Índices de Wall Street y tasas: CEO Economy. No encontramos datos confirmados de hoy para el USDT, el MEP, el oro ni el bitcoin, por eso no los mostramos.",
+ alertas:[
+  {n:"Riesgo país",v:"793 puntos",u:"Se mantiene debajo de 800; alarma si vuelve a pasar de 1.000",e:"ok",t:"Mejora"},
+  {n:"Reservas del BCRA",v:"US$ 52.105 millones",u:"Cerca del récord desde 2019; cubren el pago del 9 de enero",e:"ok",t:"Mejora"},
+  {n:"Brecha blue / oficial",v:"3,0 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Actividad económica",v:"−1,8 % interanual en octubre",u:"Cuarta caída seguida; la peor desde septiembre de 2024",e:"bad",t:"Alerta"},
+  {n:"Tasas en el mundo",v:"Tasa a 10 años de EE.UU. en 5,02 %",u:"Hoy sale la inflación PCE; la Fed podría volver a subir en enero",e:"warn",t:"Atención"},
+  {n:"Dólar oficial en Bolivia",v:"Bs 11,67",u:"Bajó 24 centavos desde el 14 de diciembre",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Argentina · Política",items:[
+   {t:"El Presupuesto 2027 y el Súper RIGI ya son ley",x:"El martes, Diputados aceptó los cambios que había hecho el Senado y sancionó las dos leyes. El Presupuesto 2027 salió con 144 votos a favor, 6 en contra y 85 abstenciones. Prevé un crecimiento del PBI de 4 %, una inflación de 18 % y un dólar oficial de $1.847,6 para diciembre de 2027. Para las universidades quedan $9,3 billones, menos que los $11 billones que había votado Diputados al principio. El Súper RIGI salió con 134 votos a favor, 96 en contra y 5 abstenciones: da beneficios a inversiones de al menos US$ 1.000 millones en industrias nuevas, que deben comprar al menos 20 % a proveedores argentinos; si no cumplen, la multa sube hasta el 100 % del monto no comprometido.",i:"Tener Presupuesto aprobado es una señal de orden que el mercado esperaba. El Súper RIGI busca traer grandes inversiones, que en el futuro pueden sumar empleo y dólares.",f:[["Cadena 3","https://www.cadena3.com/noticia/politica-y-economia/diputados-aprobo-el-super-rigi-y-el-presupuesto-2027-habra-93-billones-para-las-universidades_624002"],["Infobae","https://www.infobae.com/politica/2026/12/22/uno-por-uno-asi-votaron-los-diputados-el-presupuesto-2027-y-el-super-rigi/"],["Rosario3","https://www.rosario3.com/politica/diputados-sanciono-el-presupuesto-2027-y-el-super-rigi-tras-aceptar-los-cambios-del-senado-20261222-0049.html"]]}
+  ]},
+  {s:"Argentina · Economía",items:[
+   {t:"La actividad cayó 1,8 % en octubre, la peor baja en dos años",x:"Según el INDEC, en octubre la economía cayó 1,8 % frente a octubre de 2025. Es la cuarta caída interanual seguida y la mayor desde septiembre de 2024. Frente a septiembre, la actividad quedó sin cambios (0,0 %). Los sectores que más cayeron fueron el comercio (−5,6 %) y la industria (−2,6 %); en cambio, la minería subió 11,5 % y hoteles y restaurantes 8,4 %. Entre enero y octubre, la actividad acumula una suba de apenas 0,7 %.",i:"La economía sigue frenada después de la recesión técnica del tercer trimestre. Si trabajas en comercio o en una fábrica, es probable que sigas viendo menos ventas y menos horas extra.",f:[["Infobae","https://www.infobae.com/economia/2026/12/21/estancamiento-tras-confirmarse-la-recesion-tecnica-el-indice-de-actividad-economica-marco-0-en-octubre/"],["Perfil","https://www.perfil.com/economia/la-actividad-economica-cayo-18-interanual-en-noviembre-segun-el-indec-a80bS2m3ZJol"],["El Litoral","https://www.ellitoral.com/economia/indec-emae-octubre-luiscaputo-recesiontecnica-actividadeconomica-ahora-hoy_0_dkqoss56xR.html"]]},
+   {t:"El dólar sigue quieto y el Banco Central compró US$ 17 millones",x:"El martes el mayorista cerró sin cambios, a $1.628, y el oficial del Banco Nación quedó en $1.655. El blue terminó en $1.705, por segundo día arriba de $1.700, y el contado con liquidación en $1.757,61. El Banco Central compró US$ 17 millones y las reservas bajaron US$ 23 millones, a US$ 52.105 millones. En el año, el mayorista subió 11,9 %.",i:"Con una brecha de apenas 3 % entre el blue y el oficial, no hay apuro por comprar dólares para las fiestas.",f:[["Infobae","https://www.infobae.com/economia/2026/12/22/el-riesgo-pais-volvio-a-acercarse-a-los-800-puntos-y-las-acciones-argentinas-extendieron-su-racha-alcista/"],["Ámbito","https://www.ambito.com/finanzas/dolar-hoy-y-dolar-blue-hoy-minuto-minuto-cuanto-opera-este-martes-22-diciembre-n6358431"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"El Merval sumó su cuarta suba seguida; el riesgo país subió a 793",x:"El MSCI Merval subió 0,6 %, a 96.080 puntos, el nivel más alto desde el 27 de octubre. En cuatro días acumula 9,2 % y en el último mes, 11,8 %. En Nueva York se destacaron Central Puerto (+4 %), YPF (+3,9 %, a US$ 38,70) y Vista (+3,3 %), impulsadas por la suba del petróleo. Los bonos en dólares operaron dispares y el riesgo país subió 8 puntos, a 793, después de haber perforado los 800 el lunes.",i:"Las acciones de energía aprovechan el petróleo caro. El riesgo país se mantiene en la zona más baja desde fines de octubre.",f:[["Infobae","https://www.infobae.com/economia/2026/12/22/el-riesgo-pais-volvio-a-acercarse-a-los-800-puntos-y-las-acciones-argentinas-extendieron-su-racha-alcista/"],["Río Negro","https://www.rionegro.com.ar/economia/riesgo-pais-y-dolar-hoy-el-indicador-opera-en-792-puntos-y-el-oficial-cotiza-a-1-655-4845108/"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"Wall Street cortó su racha por la caída de los chips",x:"El martes el S&P 500 bajó 0,42 %, a 7.318 puntos; el Nasdaq cayó 1,08 % y el Dow Jones quedó casi igual (−0,04 %). El índice de semiconductores se hundió 4,57 %, con Nvidia (−4,6 %) y AMD (−5,8 %) entre las mayores bajas, después de que el Congreso de EE.UU. aprobara una ley que endurece los límites a la venta de chips de inteligencia artificial a China.",i:"Cuando caen las tecnológicas, los inversores se vuelven más cautos con los activos de riesgo en todo el mundo.",f:[["CEO Economy","https://ceoeconomy.com/article/nyse-market-close-2026-12-22"],["Stock Titan","https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026"]]},
+   {t:"Hoy sale la inflación PCE y el petróleo salta más de 3 %",x:"Hoy a las 8:30 de Nueva York se publica el índice de precios PCE de noviembre, la medida de inflación que más mira la Reserva Federal. En octubre, la inflación núcleo fue de 3,3 % anual, y el mercado espera un número parecido. La Fed subió su tasa el 9 de diciembre, a 4,00–4,25 %; un dato alto haría más probable otra suba el 27 de enero. La tasa a 10 años sigue en 5,02 %. El martes el Brent subió 3,6 %, a US$ 93,88, y el WTI 3,4 %, a US$ 84,46.",i:"Si la inflación de EE.UU. no baja, las tasas siguen altas y el crédito se encarece para países como Argentina. Un petróleo caro ayuda a Vaca Muerta, pero presiona los precios.",f:[["24/7 Wall St.","https://247wallst.com/investing/2026/12/21/pce-inflation-report-prices-may-have-stopped-rising-in-november-the-fed-might-hike-anyway/"],["Infobae","https://www.infobae.com/economia/2026/12/22/el-riesgo-pais-volvio-a-acercarse-a-los-800-puntos-y-las-acciones-argentinas-extendieron-su-racha-alcista/"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"Mañana vence el plazo para el aguinaldo",x:"El jueves 24 es el último día, con la tolerancia, para cobrar el medio aguinaldo. Ese día la Bolsa cierra a las 15 y el viernes 25 no hay actividad por Navidad. Las jubilaciones y la AUH suben 1,52 % en enero.",i:"Si mañana todavía no cobraste el aguinaldo, puedes reclamar a tu empleador.",f:[["Río Negro","https://www.rionegro.com.ar/economia/riesgo-pais-y-dolar-hoy-el-indicador-perfora-los-800-puntos-y-el-oficial-cotiza-a-1-655-4843904/"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"El dólar oficial sigue bajando: hoy rige a Bs 11,67",x:"El Banco Central de Bolivia fijó el oficial para este miércoles en Bs 11,67, cuatro centavos menos que el martes (Bs 11,71). Desde el 14 de diciembre, cuando estaba en Bs 11,91, bajó todos los días hábiles. Bolivia tiene tipo de cambio flexible desde junio de 2026, y el valor se calcula con las compras de dólares de las entidades financieras. En el paralelo, según El Deber, el martes el dólar estaba entre Bs 11,80 y 11,83.",i:"El boliviano se sigue fortaleciendo. Si tienes que comprar dólares, no hay apuro; si cobras en dólares, cada vez recibes algo menos al cambiarlos.",f:[["Red Uno","https://www.reduno.com.bo/economia/el-dolar-oficial-continua-en-descenso-y-asi-cotizara-este-miercoles-23-de-diciembre-20261222233400"],["El Deber","https://eldeber.com.bo/economia/cuanto-cuesta-dolar-bolivia-este-martes-22-diciembre-cotizacion-sigue-cayendo_1797940632"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 % (REM)","23,2 % (REM) · 18 % (Presupuesto)"],
+  ["Crecimiento Argentina","+0,7 % en 10 meses (EMAE)","4 % (Presupuesto) · 3 % (FMI)"],
+  ["Dólar oficial Argentina (dic.)","—","$1.847,6 (Presupuesto)"],
+  ["Tasa de la Fed","4,00–4,25 %","al menos 0,5 punto más (proyección Fed)"],
+  ["Crecimiento Bolivia (FMI)","−3 %","−1,5 %"],
+  ["Inflación Bolivia","9,2 % (Banco Central) · 11 % (FMI)","10,7 % (presupuesto)"],
+  ["Reservas en divisas Bolivia (BCB)","US$ 1.300–1.500 millones","—"]
+ ]},
+ proynote:"Argentina: REM del BCRA, EMAE del INDEC (21/12), Presupuesto 2027 sancionado el 22/12 (Cadena 3) y metas del acuerdo con el FMI. EE.UU.: proyecciones de la Reserva Federal. Bolivia: FMI (según Prensa Latina, 18/12), Banco Central de Bolivia (Asuntos Centrales, 19/12) y proyecto de presupuesto 2027.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta y el blue en 1705. El riesgo país subió a 793 puntos, pero sigue debajo de 800. El Merval sumó su cuarta suba seguida y llegó a 96 mil 80 puntos. Las reservas del Banco Central están en 52 mil 105 millones de dólares. En Bolivia, el dólar oficial bajó a 11 con 67 bolivianos. En el mundo, Wall Street bajó por la caída de los chips, el petróleo Brent subió a casi 94 dólares y la tasa a 10 años de Estados Unidos sigue en cinco por ciento.",
+ perspectivas:[
+  {p:"Hoy",t:"Sale la inflación PCE de noviembre en EE.UU., clave para la Fed. En Argentina, el mercado sigue de cerca la recompra de deuda que anticipó Caputo."},
+  {p:"Esta semana",t:"El jueves 24 se pagan intereses al FMI, la Bolsa cierra a las 15 y vence el plazo con tolerancia para el aguinaldo. El viernes 25, por Navidad, no hay mercados."},
+  {p:"Enero 2027",t:"Con reservas por encima de US$ 52.000 millones, el pago de unos US$ 4.370 millones del 9 de enero está cubierto. Ya rige el Presupuesto 2027."},
+  {p:"Sueldos en pesos",t:"Jubilaciones y AUH suben 1,52 % en enero. La actividad sigue débil, sobre todo en comercio e industria."},
+  {p:"Mundo",t:"Si el PCE sale alto, crece la chance de que la Fed suba otra vez su tasa el 27 de enero. La guerra de los chips entre EE.UU. y China pesa sobre las tecnológicas."},
+  {p:"Bolivia",t:"El dólar oficial baja todos los días; el BCB anunció que revisaría su política cambiaria esta semana."}
+ ],
+ agenda:[
+  ["Mié 23/12","EE.UU.: índice de inflación PCE de noviembre (8:30 de Nueva York)"],
+  ["Jue 24/12","Pago de intereses al FMI (unos US$ 340 millones); límite con tolerancia para el aguinaldo; la Bolsa cierra a las 15"],
+  ["Vie 25/12","Navidad: mercados cerrados"],
+  ["Sáb 09/01","Vencen unos US$ 4.370 millones de bonos en dólares"],
+  ["Dom 10/01","Vence la tregua comercial entre EE.UU. y China"],
+  ["Mié 27/01","Reunión de la Reserva Federal"]
+ ]
+},
+
+{
  fecha:"2026-12-21", audio:"audio/2026-12-21.mp4", hora:"15:10", titulo:"Lunes 21 de diciembre de 2026",
  resumen:"Arranca la semana de Navidad con buenas noticias para Argentina. Llegaron US$ 1.800 millones del swap con China y Luis Caputo confirmó que el Gobierno quiere recomprar deuda. El riesgo país perforó los 800 puntos: está en 794, el más bajo desde el 30 de octubre. El viernes las reservas cerraron en US$ 51.822 millones, el nivel más alto desde 2019, y el superávit comercial de noviembre fue de US$ 3.259 millones. Mañana Diputados buscaría aprobar el Presupuesto 2027 y el Súper RIGI. Wall Street sube por cuarto día, pero la tasa a 10 años de EE.UU. pasó el 5 %. En Bolivia, el dólar oficial bajó a Bs 11,74.",
  tablero:[
