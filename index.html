@@ -163,6 +163,85 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-25", audio:"audio/2026-12-25.mp4", hora:"09:30", titulo:"Viernes 25 de diciembre de 2026",
+ resumen:"Feliz Navidad. Hoy no hay mercados en Argentina, Bolivia ni EE.UU., así que los precios quedan como cerraron ayer. En Argentina, el dólar oficial sigue en $1.655 para la venta y el blue en $1.705, con una brecha de apenas 3 %; el USDT está en $1.764. Las reservas del Banco Central cerraron la semana cerca de su nivel más alto desde 2019 y el riesgo país se mantiene debajo de 800 puntos. En Bolivia, el oficial rige a Bs 11,68 y el paralelo está en Bs 11,62 / 11,84; el diésel ya cuesta Bs 17,18 el litro. La semana que viene es la última del año, con pocas ruedas y la mirada puesta en el pago de deuda del 9 de enero.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.605 / $1.655",d:"sin cambios; feriado"},
+  {k:"Blue",v:"$1.685 / $1.705",d:"sin cambios"},
+  {k:"USDT",v:"$1.757 / $1.764",d:"opera las 24 horas, también en feriado"},
+  {k:"Reservas del BCRA",v:"US$ 52.672 millones",d:"último dato informado (miércoles 23); el más alto desde 2019"},
+  {g:"Dólar en Bolivia"},
+  {k:"Oficial (BCB)",v:"Bs 11,68",d:"sin cambios; rige en el feriado"},
+  {k:"Paralelo",v:"Bs 11,62 / 11,84",d:"compra / venta"},
+  {k:"USDT",v:"Bs 11,81 / 11,85",d:"compra / venta"},
+  {k:"Diésel",v:"Bs 17,18 el litro",d:"vigente desde el jueves 24 (ANH)"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"792 pb",d:"último cierre completo (miércoles 23)"},
+  {k:"Merval (MSCI)",v:"95.208",d:"último cierre completo (miércoles 23)"},
+  {g:"Mundo"},
+  {k:"Mercados",v:"Cerrados",d:"Navidad: no operan Nueva York, Buenos Aires ni La Paz"},
+  {k:"S&P 500",v:"7.378,44",d:"cierre del miércoles 23"},
+  {k:"Petróleo Brent",v:"US$ 90,65",d:"cierre del miércoles 23"}
+ ],
+ boardnote:"Hoy es feriado por Navidad y no hay mercados. Las cotizaciones del dólar en Argentina y Bolivia son las de hoy, viernes 25. Reservas, riesgo país, Merval, S&P 500 y Brent son los últimos cierres completos que publicamos (miércoles 23; fuentes: Examedia, Infobae y AP). No encontramos cierres confirmados de la jornada corta del jueves 24, por eso no los mostramos.",
+ alertas:[
+  {n:"Riesgo país",v:"792 puntos",u:"Se mantiene debajo de 800; alarma si vuelve a pasar de 1.000",e:"ok",t:"Mejora"},
+  {n:"Reservas del BCRA",v:"US$ 52.672 millones",u:"El nivel más alto desde 2019; cubren el pago del 9 de enero",e:"ok",t:"Mejora"},
+  {n:"Brecha blue / oficial",v:"3,0 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Inflación en EE.UU.",v:"PCE núcleo en 3,4 %",u:"La más alta desde 2023; la Fed decide el 27 de enero",e:"warn",t:"Atención"},
+  {n:"Petróleo",v:"Brent en US$ 90,65",u:"Sigue sensible a la tensión con Irán",e:"warn",t:"Atención"},
+  {n:"Dólar en Bolivia",v:"Oficial Bs 11,68 · paralelo Bs 11,84",u:"El paralelo está apenas 16 centavos arriba del oficial",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Argentina · Economía",items:[
+   {t:"Navidad con el dólar quieto",x:"Hoy no hay actividad cambiaria ni bursátil por Navidad. El oficial del Banco Nación queda en $1.605 para la compra y $1.655 para la venta, y el blue en $1.685 y $1.705. El USDT, que se opera todos los días, está en $1.757 para la compra y $1.764 para la venta. La brecha entre el blue y el oficial es de 3 %, y entre el USDT y el oficial, de 6,6 %.",i:"Con el dólar tan estable, no hace falta apurarse a comprar o vender en el feriado: el lunes vuelve a operar el mercado.",f:[["Cadena 3","https://www.cadena3.com/noticia/politica-y-economia/dolar-hoy-dolar-blue-hoy-a-cuanto-cotiza-este-jueves-24-de-diciembre_624522"]]},
+   {t:"Las reservas cierran la semana en la zona más alta desde 2019",x:"El último dato informado ubicó las reservas brutas del Banco Central en US$ 52.672 millones, el nivel más alto desde septiembre de 2019, con ayuda de un desembolso del BID. El Banco Central suma US$ 651 millones comprados en diciembre y US$ 17.131 millones en 2026. El jueves se pagaron intereses al FMI, por unos US$ 340 millones.",i:"El Gobierno llega a fin de año con margen para pagar la deuda de enero.",f:[["Examedia","https://www.examedia.com.ar/portada/post/88488904"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"Pausa navideña después de un diciembre ganador",x:"La Bolsa porteña no opera hoy. En el último cierre completo, el Merval quedó en 95.208 puntos y acumula 10,9 % en pesos en diciembre; el riesgo país, en 792 puntos, sigue en la zona más baja desde fines de octubre. El jueves la rueda fue corta, hasta las 15. La semana que viene quedan pocas ruedas para cerrar el año.",i:"Los últimos días del año suelen tener poco volumen, y con poco volumen los precios pueden moverse más de lo normal.",f:[["Infobae","https://www.infobae.com/economia/2026/12/23/las-acciones-y-los-bonos-argentinos-operan-estables-en-el-tramo-final-de-un-diciembre-ganador/"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"Wall Street cerrado por Navidad",x:"Hoy no operan las bolsas de EE.UU. El jueves 24 la sesión fue corta. En la última rueda completa, el miércoles, el S&P 500 subió 0,8 %, a 7.378,44 puntos, impulsado por la recuperación de los fabricantes de chips, y el Brent bajó 3,5 %, a US$ 90,65. La inflación núcleo PCE de EE.UU. está en 3,4 %, la más alta desde 2023, y la Reserva Federal vuelve a reunirse el 27 de enero.",i:"Si la inflación de EE.UU. no cede, las tasas siguen altas y el crédito se mantiene caro para países como Argentina y Bolivia.",f:[["WTOP (AP)","https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-wednesday-12-23-2026/"],["CommBank (AAP)","https://www.commbank.com.au/articles/newsroom/2026/12/chip-stocks-rebound-lift-wall-street.html"]]}
+  ]},
+  {s:"Quienes cobran un sueldo en pesos",items:[
+   {t:"Aguinaldo cobrado y fiestas con precios a la vista",x:"El jueves venció el plazo, con la tolerancia, para pagar el medio aguinaldo. Las jubilaciones y la AUH suben 1,52 % en enero. Hoy, por Navidad, no hay actividad bancaria.",i:"Si todavía no cobraste el aguinaldo, puedes reclamar a tu empleador desde el lunes.",f:[["Río Negro","https://www.rionegro.com.ar/economia/riesgo-pais-y-dolar-hoy-el-indicador-perfora-los-800-puntos-y-el-oficial-cotiza-a-1-655-4843904/"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"Dólar estable en Navidad: oficial en Bs 11,68",x:"El oficial del Banco Central de Bolivia se mantiene en Bs 11,68. En el paralelo, el dólar está en Bs 11,62 para la compra y Bs 11,84 para la venta, y el USDT en Bs 11,81 y Bs 11,85. La diferencia entre el oficial y el paralelo de venta es de apenas 16 centavos (1,4 %).",i:"Si cambias dólares en el feriado, la diferencia entre comprar y vender en el paralelo es de 22 centavos: conviene comparar antes.",f:[["Red Uno","https://reduno.com.bo/economia/necesitas-cambiar-dolares-para-tus-compras-navidenas-mira-las-cotizaciones-20261224070617"]]},
+   {t:"El diésel ya cuesta Bs 17,18 el litro",x:"Desde el jueves 24 rige el nuevo precio del diésel, Bs 17,18 por litro, Bs 0,49 menos que antes. Desde el pico de Bs 20,57 del 24 de noviembre, ya bajó Bs 3,39 por litro (16,48 %).",i:"Un diésel más barato baja el costo del transporte y de los fletes, algo que puede notarse de a poco en los precios.",f:[["Red Uno","https://www.reduno.com.bo/economia/la-anh-actualiza-el-precio-del-diesel-y-fija-nueva-tarifa-desde-este-24-de-diciembre-20261224000852"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 % (REM)","23,2 % (REM) · 18 % (Presupuesto)"],
+  ["Crecimiento Argentina","+0,7 % en 10 meses (EMAE)","4 % (Presupuesto) · 3 % (FMI)"],
+  ["Dólar oficial Argentina (dic.)","—","$1.847,6 (Presupuesto)"],
+  ["Tasa de la Fed","4,00–4,25 %","al menos 0,5 punto más (proyección Fed)"],
+  ["Inflación PCE núcleo EE.UU. (Fed)","3,3 %","2,7 %"],
+  ["Crecimiento Bolivia (FMI)","−3 %","−1,5 %"],
+  ["Inflación Bolivia","9,2 % (Banco Central) · 11 % (FMI)","10,7 % (presupuesto)"],
+  ["Reservas en divisas Bolivia (BCB)","US$ 1.300–1.500 millones","—"]
+ ]},
+ proynote:"Argentina: REM del BCRA, EMAE del INDEC (21/12), Presupuesto 2027 sancionado el 22/12 (Cadena 3) y metas del acuerdo con el FMI. EE.UU.: proyecciones de la Reserva Federal de diciembre (PCE núcleo, según Stock Analysis). Bolivia: FMI (según Prensa Latina, 18/12), Banco Central de Bolivia (Asuntos Centrales, 19/12) y proyecto de presupuesto 2027.",
+ voz_tablero:"Los números de Navidad. Hoy no hay mercados. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta, el blue en 1705 y el USDT en 1764. Las reservas del Banco Central están en 52 mil 672 millones de dólares y el riesgo país en 792 puntos. En Bolivia, el dólar oficial rige a 11 con 68 bolivianos, el paralelo está en 11 con 84 para la venta y el USDT en 11 con 85. El diésel cuesta 17 con 18 el litro.",
+ perspectivas:[
+  {p:"Hoy",t:"Navidad: no operan bancos ni mercados en Argentina, Bolivia ni EE.UU."},
+  {p:"Esta semana",t:"El lunes 28 vuelven los mercados para la última semana del año, con pocas ruedas y poco volumen."},
+  {p:"Enero 2027",t:"Con reservas en US$ 52.672 millones, el pago de unos US$ 4.400 millones del 9 de enero está cubierto. Ya rige el Presupuesto 2027."},
+  {p:"Sueldos en pesos",t:"Jubilaciones y AUH suben 1,52 % en enero. La actividad sigue débil, sobre todo en comercio e industria."},
+  {p:"Mundo",t:"La inflación núcleo de EE.UU. en 3,4 % mantiene abierta la chance de otra suba de la Fed el 27 de enero. El petróleo depende de la tensión con Irán."},
+  {p:"Bolivia",t:"El dólar oficial se mantiene cerca de Bs 11,70 y el paralelo, muy pegado. El diésel sigue bajando con el nuevo mecanismo de precios."}
+ ],
+ agenda:[
+  ["Vie 25/12","Navidad: mercados cerrados"],
+  ["Lun 28/12","Vuelven a operar los mercados; última semana del año"],
+  ["Sáb 09/01","Vencen unos US$ 4.400 millones de bonos en dólares"],
+  ["Dom 10/01","Vence la tregua comercial entre EE.UU. y China"],
+  ["Mié 27/01","Reunión de la Reserva Federal"]
+ ]
+},
+
+{
  fecha:"2026-12-24", audio:"audio/2026-12-24.mp4", hora:"10:21", titulo:"Jueves 24 de diciembre de 2026",
  resumen:"Nochebuena con récord de reservas: el miércoles las reservas del Banco Central subieron US$ 567 millones, a US$ 52.672 millones, el nivel más alto desde septiembre de 2019, ayudadas por un desembolso del BID. El Banco Central compró US$ 21 millones y el mayorista apenas subió $1, a $1.629. El Merval cortó su racha y bajó 0,9 %, y el riesgo país quedó en 792 puntos. En EE.UU., la inflación PCE núcleo subió a 3,4 %, la más alta desde 2023, pero Wall Street rebotó: el S&P 500 ganó 0,8 %. El petróleo cayó 3,5 % después de que Trump dijo que no tiene un plan inmediato contra Irán. En Bolivia, desde hoy el diésel baja a Bs 17,18 y el dólar oficial rige a Bs 11,68.",
  tablero:[
