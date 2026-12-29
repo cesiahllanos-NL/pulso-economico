@@ -163,6 +163,310 @@ td.n{font-family:var(--f-num)}
 <script>
 const EDICIONES = [
 {
+ fecha:"2026-12-29", audio:"audio/2026-12-29.mp4", hora:"09:30", titulo:"Martes 29 de diciembre de 2026",
+ resumen:"El ataque de Estados Unidos contra instalaciones militares en La Habana y una nueva ley que restringe la venta de chips a China enfriaron los mercados el lunes. En Buenos Aires, el Merval cayó 2,1 % y el riesgo país subió a 794 puntos, aunque sigue debajo de 800. En Wall Street las bajas fueron leves y el petróleo terminó en baja después de un salto inicial. En Argentina, el dólar oficial sigue en $1.655 para la venta, el blue sube a $1.720 y el USDT está en $1.755. En Bolivia, el oficial rige a Bs 11,68, el paralelo está en Bs 11,88 / 11,91 y el Gobierno descarta subir la gasolina por ahora. Quedan dos ruedas para cerrar el año.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.605 / $1.655",d:"sin cambios"},
+  {k:"Blue",v:"$1.700 / $1.720",d:"+$15 desde el jueves 24"},
+  {k:"USDT",v:"$1.746,92 / $1.755",d:"hoy 08:06"},
+  {k:"Mayorista",v:"$1.630",d:"cierre del lunes 28"},
+  {k:"MEP",v:"s/d",d:"no encontramos un cierre confirmado"},
+  {g:"Dólar en Bolivia"},
+  {k:"Oficial (BCB)",v:"Bs 11,68",d:"sin cambios"},
+  {k:"Paralelo",v:"Bs 11,88 / 11,91",d:"compra / venta"},
+  {k:"USDT",v:"Bs 11,92 / 11,95",d:"compra / venta"},
+  {g:"Mercado argentino"},
+  {k:"Riesgo país",v:"794 pb",d:"+3 el lunes 28"},
+  {k:"Merval (MSCI)",v:"93.338",d:"−2,1 % el lunes 28"},
+  {k:"Reservas del BCRA",v:"US$ 52.978 millones",d:"último dato publicado (jueves 24)"},
+  {g:"Mundo (cierre del lunes 28)"},
+  {k:"S&P 500",v:"7.418,97",d:"−0,2 %"},
+  {k:"Nasdaq",v:"25.090,63",d:"−0,4 %"},
+  {k:"Dow Jones",v:"50.481,92",d:"−0,1 %"},
+  {k:"Petróleo Brent / WTI",v:"US$ 90,15 / US$ 79,89",d:"−0,7 % / −1,3 %"},
+  {k:"Oro",v:"US$ 3.606,60",d:"−1,1 %"},
+  {k:"Bitcoin",v:"US$ 48.719",d:"−1,8 %"},
+  {k:"Tasa de la Fed",v:"4,00–4,25 %",d:"el miércoles 30 se publican las minutas"}
+ ],
+ boardnote:"Dólar en Argentina y Bolivia: cotizaciones de hoy, martes 29, a las 08:06 (Banco Nación, dolarapi.com, Banco Central de Bolivia, dolarboliviahoy.com y Binance P2P vía criptoya.com). Mercado argentino: cierre del lunes 28 según Ámbito; las reservas son el último dato que encontramos (jueves 24, Infobae). Wall Street: AP; Brent y WTI: Reuters; oro y bitcoin: resumen de mercado de VistaP Global. No encontramos un cierre confirmado del dólar MEP.",
+ alertas:[
+  {n:"Riesgo país",v:"794 puntos",u:"Volvió a acercarse a 800 por el ataque a Cuba; alarma si pasa de 1.000",e:"warn",t:"Atención"},
+  {n:"Tensión geopolítica",v:"Ataque de EE.UU. en La Habana",u:"Trump dijo que no terminó con Cuba; el mercado mira si hay nuevas acciones",e:"warn",t:"Atención"},
+  {n:"Brecha blue / oficial",v:"3,9 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Reservas del BCRA",v:"US$ 52.978 millones",u:"El nivel más alto desde 2019; el 9 de enero vencen unos US$ 4.500 millones",e:"ok",t:"Mejora"},
+  {n:"Tasa a 10 años en EE.UU.",v:"5,04 %",u:"Sigue arriba de 5 %: el crédito internacional se mantiene caro",e:"warn",t:"Atención"},
+  {n:"Dólar en Bolivia",v:"Oficial Bs 11,68 · paralelo Bs 11,91",u:"El paralelo subió unos 7 centavos desde Navidad",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Mundo",items:[
+   {t:"Estados Unidos ataca instalaciones militares en La Habana",x:"Aviones de Estados Unidos bombardearon instalaciones militares en La Habana; hubo una persona herida. Donald Trump lo presentó como un \"ataque de precisión\" contra el programa de drones y misiles de Cuba y dijo que no terminó con la isla si sus líderes no aceptan las demandas de su gobierno. Cuba lo condenó como una agresión, igual que Rusia, China, Brasil y México.",i:"Un conflicto nuevo en la región suele hacer que los inversores salgan de activos de riesgo, como las acciones y los bonos argentinos.",f:[["The Star (Reuters)","https://www.thestar.com.my/business/2026/12/29/oil-prices-settle-lower-shaking-off-us-strike-on-cuba"]]},
+   {t:"Wall Street baja levemente y el petróleo devuelve el salto",x:"El S&P 500 cayó 0,2 %, a 7.418,97 puntos; el Dow Jones 0,1 %, a 50.481,92, y el Nasdaq 0,4 %, a 25.090,63, con bajas en tecnológicas por la nueva ley que endurece la venta de chips avanzados a China. El Brent subió al conocerse el ataque, pero cerró en US$ 90,15 (−0,7 %), porque Cuba no produce petróleo; el WTI quedó en US$ 79,89. Sigue la tensión en el estrecho de Ormuz: el sábado se incendiaron cuatro petroleros tras chocar con minas, según el ejército iraní.",i:"El precio del petróleo pesa en el costo del combustible y del transporte, tanto en Argentina como en Bolivia.",f:[["Yahoo Finanzas (AP)","https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"],["The Star (Reuters)","https://www.thestar.com.my/business/2026/12/29/oil-prices-settle-lower-shaking-off-us-strike-on-cuba"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"El Merval cae 2,1 % y el riesgo país vuelve a acercarse a 800",x:"El lunes, el Merval bajó 2,1 %, a 93.338 puntos, con todas las acciones del panel líder en rojo; Telecom cayó 9,3 %, en parte por el pago de un dividendo. Los ADR argentinos en Nueva York bajaron hasta 9,2 %. Los bonos en dólares resistieron mejor y el riesgo país subió 3 puntos, a 794. El volumen fue bajo, típico de fin de año. En diciembre, los bonos ganan hasta 10,9 % y el Merval 9,7 % en dólares.",i:"En ruedas con poco volumen, una noticia externa puede mover los precios más de lo normal.",f:[["Ámbito","https://www.ambito.com/finanzas/los-bonos-dolares-operan-tendencia-mixta-y-el-riesgo-pais-se-ubica-debajo-los-800-puntos-n6360242"]]}
+  ]},
+  {s:"Argentina · Economía",items:[
+   {t:"Dólar estable, Banco Central sin compras y préstamo de FONPLATA",x:"El dólar oficial del Banco Nación sigue en $1.655 para la venta y el mayorista cerró en $1.630. El blue subió a $1.720 y el USDT está en $1.755. El Banco Central no compró dólares por segunda rueda seguida y suma US$ 652 millones en diciembre. Luis Caputo anunció un préstamo de US$ 250 millones de FONPLATA. El 9 de enero vencen unos US$ 4.500 millones de bonos.",i:"La brecha entre el blue y el oficial sigue debajo de 4 %, así que hoy no hay diferencias grandes entre un dólar y otro.",f:[["Ámbito","https://www.ambito.com/finanzas/los-bonos-dolares-operan-tendencia-mixta-y-el-riesgo-pais-se-ubica-debajo-los-800-puntos-n6360242"]]},
+   {t:"Milei habla del \"inevitable final\" de la inflación",x:"En un mensaje navideño, Javier Milei dijo que la inflación \"cae y se acerca a su inevitable final\" y que 2027 es \"el año más importante\" de la historia del país. La inflación de noviembre fue 1,5 %, la más baja del año, pero la acumulada llega a 28,3 %, por encima del 18 % que proyectaba el Gobierno. El desempleo subió a 8,3 %. El índice de confianza en el Gobierno de la Di Tella bajó 4,7 % en diciembre, a 1,94 puntos.",i:"Con precios que suben más lento pero todavía cerca de 1,5 % por mes, los sueldos en pesos siguen perdiendo si no se actualizan.",f:[["France 24 (AFP)","https://www.france24.com/es/minuto-a-minuto/20261228-milei-pronostica-el-inevitable-final-de-la-inflaci%C3%B3n-en-argentina"],["Ámbito","https://www.ambito.com/finanzas/los-bonos-dolares-operan-tendencia-mixta-y-el-riesgo-pais-se-ubica-debajo-los-800-puntos-n6360242"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"El Gobierno descarta subir la gasolina por ahora",x:"El ministro de Hidrocarburos, Marcelo Blanco, dijo que no está en la agenda subir la gasolina ni el GLP. Reconoció que el decreto que fija la gasolina especial en Bs 6,96 el litro hasta el 12 de enero de 2027 tiene que modificarse, y que cualquier anuncio sobre la subvención lo hará junto con el presidente Rodrigo Paz. Sobre el diésel, advirtió que depende de los precios internacionales y que \"si hay otro bombardeo puede subir\".",i:"Enero es la fecha a mirar: ahí vence el decreto que hoy mantiene el precio de la gasolina.",f:[["Red Uno","https://www.reduno.com.bo/economia/blanco-asegura-que-no-esta-en-la-agenda-del-gobierno-incrementar-el-precio-de-la-gasolina-20261228200405"]]},
+   {t:"Dólar oficial en Bs 11,68 y el paralelo sube unos centavos",x:"El oficial del Banco Central de Bolivia se mantiene en Bs 11,68. El paralelo está en Bs 11,88 para la compra y Bs 11,91 para la venta, y el USDT en Bs 11,92 y Bs 11,95: unos 7 centavos más que en Navidad. La inflación de noviembre fue 1,10 % y la acumulada de enero a noviembre llega a 7,20 %, según el INE.",i:"La diferencia entre el oficial y el paralelo sigue siendo chica, de alrededor de 2 %.",f:[["Correo del Sur (INE)","https://correodelsur.com/economia/20261203/bolivia-registro-una-inflacion-de-1-10-en-noviembre-y-el-acumulado-alcanzo-el-7-20.html"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 % (REM) · 28,3 % acumulada a noviembre","23,2 % (REM) · 18 % (Presupuesto)"],
+  ["Crecimiento Argentina","+0,7 % en 10 meses (EMAE)","4 % (Presupuesto) · 3 % (FMI)"],
+  ["Dólar oficial Argentina (dic.)","—","$1.847,6 (Presupuesto)"],
+  ["Tasa de la Fed","4,00–4,25 %","dos subas más de 0,25 punto (proyección Fed)"],
+  ["Inflación PCE núcleo EE.UU. (Fed)","3,3 %","2,7 %"],
+  ["Crecimiento Bolivia (FMI)","−3 %","−1,5 %"],
+  ["Inflación Bolivia","7,20 % acumulada a noviembre (INE) · 9,2 % (Banco Central) · 11 % (FMI)","10,7 % (presupuesto)"],
+  ["Reservas en divisas Bolivia (BCB)","US$ 1.300–1.500 millones","—"]
+ ]},
+ proynote:"Argentina: REM del BCRA, EMAE e inflación del INDEC, Presupuesto 2027 y metas del acuerdo con el FMI. EE.UU.: proyecciones de la Reserva Federal de diciembre. Bolivia: INE (noviembre, vía Correo del Sur), FMI, Banco Central de Bolivia y proyecto de presupuesto 2027.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta, el blue sube a 1720 y el USDT está en 1755. El riesgo país subió a 794 puntos y el Merval cayó 2,1 por ciento. En Bolivia, el oficial rige a 11 con 68 bolivianos, el paralelo está en 11 con 91 para la venta y el USDT en 11 con 95. En el mundo, el S&P 500 bajó 0,2 por ciento, el Brent cerró en 90 dólares con 15 y el bitcoin ronda los 48 mil 700 dólares.",
+ perspectivas:[
+  {p:"Hoy",t:"Penúltima rueda del año en Buenos Aires; el jueves 31 la Bolsa porteña no opera. El mercado sigue atento a Cuba."},
+  {p:"Esta semana",t:"El miércoles 30 se publican las minutas de la Reserva Federal. El viernes 1 de enero no hay mercados."},
+  {p:"Enero 2027",t:"El 9 de enero vencen unos US$ 4.500 millones de bonos; las reservas en US$ 52.978 millones cubren el pago."},
+  {p:"Sueldos en pesos",t:"Inflación de noviembre en 1,5 % y acumulada de 28,3 %. Jubilaciones y AUH suben 1,52 % en enero."},
+  {p:"Mundo",t:"Si la tensión con Cuba o en Ormuz escala, el petróleo y el dólar global pueden subir; si se calma, el foco vuelve a la Fed."},
+  {p:"Bolivia",t:"El dólar oficial sigue en Bs 11,68 y el paralelo cerca. En enero vence el decreto que fija el precio de la gasolina."}
+ ],
+ agenda:[
+  ["Mar 29/12","Penúltima rueda del año en Buenos Aires"],
+  ["Mié 30/12","Minutas de la Reserva Federal; última rueda en Buenos Aires"],
+  ["Vie 01/01","Año Nuevo: mercados cerrados"],
+  ["Sáb 09/01","Vencen unos US$ 4.500 millones de bonos en dólares"],
+  ["Mar 12/01","Vence el decreto de la gasolina especial a Bs 6,96 en Bolivia"],
+  ["Mié 27/01","Reunión de la Reserva Federal"]
+ ]
+},
+
+{
+ fecha:"2026-12-28", audio:"audio/2026-12-28.mp4", hora:"09:30", titulo:"Lunes 28 de diciembre de 2026",
+ resumen:"Vuelven los mercados para la última semana del año, y lo hacen con una noticia fuerte: Estados Unidos atacó instalaciones militares en Cuba. Donald Trump lo presentó como un ataque contra el programa de drones y misiles de la isla. Además, dejará entrar en vigor una ley que endurece la venta de chips avanzados a China. En Argentina, el dólar oficial sigue en $1.655 para la venta y el blue sube a $1.720; el riesgo país arranca cerca de 793 puntos. En Bolivia, el oficial rige a Bs 11,68 y el paralelo está en Bs 11,86. La Bolsa porteña tendrá solo tres ruedas esta semana.",
+ tablero:[
+  {g:"Dólar en Argentina (venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.655",d:"sin cambios"},
+  {k:"Blue",v:"$1.720",d:"+$15 desde el jueves 24"},
+  {k:"USDT",v:"$1.748,74",d:"referencia del día"},
+  {k:"Reservas del BCRA",v:"US$ 52.978 millones",d:"último dato (jueves 24); el más alto desde 2019"},
+  {g:"Dólar en Bolivia (venta)"},
+  {k:"Oficial (BCB)",v:"Bs 11,68",d:"sin cambios"},
+  {k:"Paralelo / USDT",v:"Bs 11,86",d:"referencia del día"},
+  {g:"Mercado argentino (último cierre: jueves 24)"},
+  {k:"Riesgo país",v:"791 pb",d:"−14 en la semana (Infobae)"},
+  {k:"Merval (MSCI)",v:"95.438",d:"+2,4 % en la semana"},
+  {g:"Mundo (último cierre: jueves 24)"},
+  {k:"S&P 500",v:"7.430,93",d:"+0,7 %; el más alto en seis semanas"},
+  {k:"Nasdaq",v:"25.187,15",d:"+0,6 %"},
+  {k:"Dow Jones",v:"50.539,15",d:"+0,9 %"},
+  {k:"Tasa de la Fed",v:"4,00–4,25 %",d:"sin cambios"}
+ ],
+ boardnote:"Dólar en Argentina y Bolivia: cotizaciones de venta de hoy, lunes 28, del histórico del sitio (Banco Nación, dolarapi.com, Banco Central de Bolivia y Binance P2P); no guardamos el valor de compra de hoy. Riesgo país, Merval y reservas: cierre del jueves 24 según Infobae. Wall Street: cierre del jueves 24 según AP (vía La Nación). Hoy todavía no hay cierres: los publicamos mañana.",
+ alertas:[
+  {n:"Tensión geopolítica",v:"Ataque de EE.UU. en Cuba",u:"Puede aumentar la aversión al riesgo en la apertura",e:"warn",t:"Atención"},
+  {n:"Riesgo país",v:"791 puntos",u:"Debajo de 800 por primera vez desde octubre; alarma si vuelve a pasar de 1.000",e:"ok",t:"Mejora"},
+  {n:"Brecha blue / oficial",v:"3,9 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Reservas del BCRA",v:"US$ 52.978 millones",u:"El nivel más alto desde el 2 de septiembre de 2019",e:"ok",t:"Mejora"},
+  {n:"Chips y China",v:"Nueva ley de exportaciones",u:"Presión sobre las acciones tecnológicas",e:"warn",t:"Atención"},
+  {n:"Dólar en Bolivia",v:"Oficial Bs 11,68 · paralelo Bs 11,86",u:"El paralelo sube de a centavos",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Mundo",items:[
+   {t:"Estados Unidos ataca a Cuba antes de la apertura",x:"Donald Trump anunció un \"ataque de precisión\" de fuerzas estadounidenses contra instalaciones militares en La Habana, que presentó como un golpe al programa de drones y misiles cubano. Lo dijo en una conferencia en Mar-a-Lago, donde llamó a Cuba una \"amenaza directa\" y advirtió que Estados Unidos \"no terminó\" si fracasan las negociaciones. La semana pasada había fijado un plazo de dos semanas para decidir una acción militar.",i:"Un conflicto nuevo suele mover el petróleo y hacer que los inversores busquen refugio, algo que puede notarse en los bonos y acciones de la región.",f:[["VistaP Global","https://vistapglobal.com/wall-street-slips-as-u-s-strike-on-cuba-and-chip-stock-weakness-cap-a-quiet-monday-daily-market-summary-for-december-28-2026-amc-ant-crox-dis-dltr-eprx-gm-hstxf-modd-mrna-nvda-ser/"],["La Nación","https://www.lanacion.com.ar/estados-unidos/trump-fija-un-plazo-para-decidir-si-lanza-un-ataque-militar-contra-cuba-nid25122026/"]]},
+   {t:"Chips: entra en vigor la restricción de ventas a China",x:"Trump dejará que se convierta en ley, sin su firma, la norma que endurece la venta de chips avanzados a China, incluidos los Blackwell de Nvidia. Regiría desde el 1 de enero. Además, Coinbase reconoció un hackeo que sustrajo fondos de la empresa; aseguró que los activos de los clientes no se vieron afectados.",i:"Las tecnológicas pesan mucho en los índices de Wall Street, y lo que pasa con ellas influye en el ánimo de todos los mercados.",f:[["InvertirOnline","https://www.invertironline.com/posts/reportes/rdm-noticiasdemercado-28-12-2026"]]}
+  ]},
+  {s:"Argentina · Economía",items:[
+   {t:"Arranca la última semana del año con el dólar quieto",x:"El oficial del Banco Nación sigue en $1.655 para la venta. El blue sube a $1.720 y el USDT está cerca de $1.749. El mayorista cerró la semana pasada en $1.630, 24 % debajo del techo de la banda cambiaria ($2.022,91). Las reservas brutas terminaron el jueves en US$ 52.978 millones, el nivel más alto desde septiembre de 2019, y el Banco Central compró US$ 651 millones en diciembre. El INDEC publica hoy las ventas de supermercados y centros de compras de octubre.",i:"Con la brecha cambiaria debajo de 4 %, el blue y el oficial se mueven casi juntos.",f:[["Infobae","https://www.infobae.com/economia/2026/12/26/semana-financiera-los-activos-argentinos-consolidaron-una-recuperacion-de-fin-de-ano/"],["InvertirOnline","https://www.invertironline.com/posts/reportes/rdm-noticiasdemercado-28-12-2026"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"Una semana corta, con el ataque a Cuba como primera prueba",x:"La Bolsa porteña tendrá solo tres ruedas: el jueves 31 no opera y el viernes 1 es feriado. Llega después de una semana ganadora: el Merval subió 2,4 %, a 95.438 puntos, y el riesgo país bajó a 791, debajo de 800 por primera vez desde fines de octubre. En la mañana, el riesgo país se ubicaba cerca de 793 puntos.",i:"Los últimos días del año suelen tener poco volumen; con poco volumen, una noticia externa puede mover más los precios.",f:[["Diario Río Negro","https://rionegro.com.ar/economia/dolar-y-riesgo-pais-el-oficial-abre-a-1-655-y-el-indice-se-mantiene-debajo-de-los-800-puntos-4850382"],["Infobae","https://www.infobae.com/economia/2026/12/26/semana-financiera-los-activos-argentinos-consolidaron-una-recuperacion-de-fin-de-ano/"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"Dólar oficial en Bs 11,68 y paralelo en Bs 11,86",x:"El oficial del Banco Central de Bolivia se mantiene en Bs 11,68. El paralelo y el USDT rondan Bs 11,86 para la venta, unos centavos más que en Navidad. La inflación de noviembre fue 1,10 % y la acumulada de enero a noviembre llega a 7,20 %, según el INE.",i:"La inflación anual viene bajando frente a los picos de 2025, pero los precios siguen subiendo más de 1 % por mes.",f:[["Correo del Sur (INE)","https://correodelsur.com/economia/20261203/bolivia-registro-una-inflacion-de-1-10-en-noviembre-y-el-acumulado-alcanzo-el-7-20.html"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 % (REM) · 28,3 % acumulada a noviembre","23,2 % (REM) · 18 % (Presupuesto)"],
+  ["Crecimiento Argentina","+0,7 % en 10 meses (EMAE)","4 % (Presupuesto) · 3 % (FMI)"],
+  ["Dólar oficial Argentina (dic.)","—","$1.847,6 (Presupuesto)"],
+  ["Tasa de la Fed","4,00–4,25 %","al menos 0,5 punto más (proyección Fed)"],
+  ["Inflación PCE núcleo EE.UU. (Fed)","3,3 %","2,7 %"],
+  ["Crecimiento Bolivia (FMI)","−3 %","−1,5 %"],
+  ["Inflación Bolivia","7,20 % acumulada a noviembre (INE) · 9,2 % (Banco Central) · 11 % (FMI)","10,7 % (presupuesto)"],
+  ["Reservas en divisas Bolivia (BCB)","US$ 1.300–1.500 millones","—"]
+ ]},
+ proynote:"Argentina: REM del BCRA, EMAE e inflación del INDEC, Presupuesto 2027 y metas del acuerdo con el FMI. EE.UU.: proyecciones de la Reserva Federal de diciembre. Bolivia: INE (noviembre, vía Correo del Sur), FMI, Banco Central de Bolivia y proyecto de presupuesto 2027.",
+ voz_tablero:"Los números del día. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta, el blue sube a 1720 y el USDT está cerca de 1749. Las reservas están en 52 mil 978 millones de dólares y el riesgo país cerró la semana pasada en 791 puntos. En Bolivia, el oficial rige a 11 con 68 bolivianos y el paralelo está en 11 con 86. En Estados Unidos, el S&P 500 cerró el jueves en 7430 puntos.",
+ perspectivas:[
+  {p:"Hoy",t:"Vuelven los mercados con el ataque a Cuba como primer tema. Puede haber más volatilidad que lo habitual."},
+  {p:"Esta semana",t:"Solo tres ruedas en Buenos Aires. El miércoles 30 se publican las minutas de la Reserva Federal."},
+  {p:"Enero 2027",t:"El 9 de enero vencen unos US$ 4.500 millones de bonos; las reservas en máximos desde 2019 cubren el pago."},
+  {p:"Sueldos en pesos",t:"Jubilaciones y AUH suben 1,52 % en enero. La inflación de noviembre fue 1,5 %."},
+  {p:"Mundo",t:"Trump dijo que no terminó con Cuba. Si la tensión escala, el petróleo puede subir; si se calma, el foco vuelve a la Fed."},
+  {p:"Bolivia",t:"El dólar oficial sigue en Bs 11,68 y el paralelo, muy pegado. En enero vence el decreto que fija el precio de la gasolina."}
+ ],
+ agenda:[
+  ["Lun 28/12","Vuelven los mercados; INDEC: ventas de supermercados de octubre"],
+  ["Mié 30/12","Minutas de la Reserva Federal"],
+  ["Jue 31/12","La Bolsa porteña no opera"],
+  ["Vie 01/01","Año Nuevo: mercados cerrados"],
+  ["Sáb 09/01","Vencen unos US$ 4.500 millones de bonos en dólares"],
+  ["Mié 27/01","Reunión de la Reserva Federal"]
+ ]
+},
+
+{
+ fecha:"2026-12-27", audio:"audio/2026-12-27.mp4", hora:"09:30", titulo:"Domingo 27 de diciembre de 2026",
+ resumen:"Domingo sin mercados. En Argentina, el dólar oficial sigue en $1.655 para la venta y el blue en $1.705, con una brecha de 3 %; el USDT está cerca de $1.750. En Bolivia, el oficial rige a Bs 11,68 y el paralelo ronda Bs 11,84. El fin de semana estuvo marcado por la tensión militar entre Estados Unidos y Cuba, con aviones cisterna y un buque desplegados cerca de la isla, y por nuevos incidentes con petroleros cerca del estrecho de Ormuz. Mañana vuelven los mercados para la última semana del año.",
+ tablero:[
+  {g:"Dólar en Argentina (venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.655",d:"sin cambios; domingo"},
+  {k:"Blue",v:"$1.705",d:"sin cambios"},
+  {k:"USDT",v:"$1.749,86",d:"opera las 24 horas"},
+  {k:"Reservas del BCRA",v:"US$ 52.978 millones",d:"último dato (jueves 24)"},
+  {g:"Dólar en Bolivia (venta)"},
+  {k:"Oficial (BCB)",v:"Bs 11,68",d:"sin cambios"},
+  {k:"Paralelo / USDT",v:"Bs 11,84",d:"referencia del día"},
+  {g:"Mercado argentino (último cierre: jueves 24)"},
+  {k:"Riesgo país",v:"791 pb",d:"−14 en la semana"},
+  {k:"Merval (MSCI)",v:"95.438",d:"+2,4 % en la semana"},
+  {g:"Mundo (último cierre: jueves 24)"},
+  {k:"Mercados",v:"Cerrados",d:"fin de semana"},
+  {k:"S&P 500",v:"7.430,93",d:"+0,7 %"},
+  {k:"Dow Jones",v:"50.539,15",d:"+0,9 %"},
+  {k:"Nasdaq",v:"25.187,15",d:"+0,6 %"}
+ ],
+ boardnote:"Hoy es domingo y no hay mercados. Dólar en Argentina y Bolivia: cotizaciones de venta de hoy, del histórico del sitio; no guardamos el valor de compra. Riesgo país, Merval y reservas: cierre del jueves 24 según Infobae. Wall Street: cierre del jueves 24 según AP (vía La Nación). No encontramos un precio de cierre confiable del petróleo del jueves 24, por eso no lo mostramos.",
+ alertas:[
+  {n:"Tensión geopolítica",v:"Despliegue de EE.UU. cerca de Cuba",u:"Trump fijó un plazo de dos semanas para decidir una acción militar",e:"warn",t:"Atención"},
+  {n:"Riesgo país",v:"791 puntos",u:"Debajo de 800 por primera vez desde octubre",e:"ok",t:"Mejora"},
+  {n:"Brecha blue / oficial",v:"3,0 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Petróleo",v:"Incidentes en Ormuz",u:"Cuatro petroleros se incendiaron tras chocar con minas, según Irán",e:"warn",t:"Atención"},
+  {n:"Dólar en Bolivia",v:"Oficial Bs 11,68 · paralelo Bs 11,84",u:"Diferencia de 16 centavos",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Mundo",items:[
+   {t:"Crece la tensión militar entre Estados Unidos y Cuba",x:"El Pentágono envió una veintena de aviones cisterna a varios puntos de Florida y el buque USS Hershel \"Woody\" Williams opera cerca de la costa cubana. Trump dijo que su gobierno decidirá en dos semanas si hace falta una acción militar y que depende de si Cuba fabrica o tiene armas. El senador republicano Bill Cassidy recordó que un ataque preventivo necesita aprobación del Congreso, y Miguel Díaz-Canel advirtió que quien ataque a Cuba encontrará \"un infierno\".",i:"Una escalada militar en la región puede mover el petróleo y el ánimo de los mercados desde el lunes.",f:[["El Español","https://www.elespanol.com/mundo/america/eeuu/20261226/trump-estrecha-cerco-cuba-crece-tension-militar-despliegue-buques-aviones-eeuu/1003744507671_0.html"],["Cubanet","https://www.cubanet.org/trump-condiciona-una-operacion-militar-en-cuba-a-que-el-regimen-fabrique-o-posea-armas/"]]},
+   {t:"Petroleros en llamas cerca de Ormuz",x:"El ejército iraní informó que cuatro petroleros se incendiaron el sábado tras chocar con minas cerca del estrecho de Ormuz, que Irán mantiene cerrado desde los ataques de Estados Unidos e Israel de este año. Irán dice que no negociará con Washington si no se levantan las sanciones y el bloqueo naval.",i:"Por Ormuz pasaba cerca de una quinta parte del petróleo del mundo; todo lo que ocurre ahí influye en el precio del combustible.",f:[["The Star (Reuters)","https://www.thestar.com.my/business/2026/12/29/oil-prices-settle-lower-shaking-off-us-strike-on-cuba"]]}
+  ]},
+  {s:"Argentina · Economía",items:[
+   {t:"Milei: la inflación \"se acerca a su inevitable final\"",x:"En un mensaje navideño en redes, Javier Milei dijo que la inflación \"cae y se acerca a su inevitable final\" y que 2027 será \"el año más importante\" de la historia del país. La inflación de noviembre fue 1,5 %, la menor del año, pero la acumulada a noviembre es 28,3 %, por encima del 18 % que proyectaba el Gobierno. El desempleo subió a 8,3 % en el tercer trimestre.",i:"La inflación baja de a poco, pero un 1,5 % mensual todavía se nota en el bolsillo si los ingresos no se actualizan.",f:[["France 24 (AFP)","https://www.france24.com/es/minuto-a-minuto/20261228-milei-pronostica-el-inevitable-final-de-la-inflaci%C3%B3n-en-argentina"]]}
+  ]},
+  {s:"Mercados argentinos",items:[
+   {t:"Diciembre ganador antes de la última semana",x:"En la semana corta de Navidad, el Merval subió 2,4 %, a 95.438 puntos, y acumula 11,2 % en diciembre. El riesgo país bajó 14 puntos, a 791, y los bonos Globales ganan 8 % en el mes. El mayorista cerró en $1.630, 24 % debajo del techo de la banda. Aun así, el Merval sigue con pérdidas en el año medido en dólares.",i:"Una buena racha de un mes no borra un año malo: mirar el plazo completo ayuda a entender los números.",f:[["Infobae","https://www.infobae.com/economia/2026/12/26/semana-financiera-los-activos-argentinos-consolidaron-una-recuperacion-de-fin-de-ano/"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"Dólar estable el fin de semana",x:"El oficial del Banco Central de Bolivia se mantiene en Bs 11,68. El paralelo y el USDT rondan Bs 11,84 para la venta. La inflación de noviembre fue 1,10 % y la acumulada de enero a noviembre llega a 7,20 %, según el INE.",i:"La diferencia entre el oficial y el paralelo sigue en centavos, sin sobresaltos.",f:[["Correo del Sur (INE)","https://correodelsur.com/economia/20261203/bolivia-registro-una-inflacion-de-1-10-en-noviembre-y-el-acumulado-alcanzo-el-7-20.html"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 % (REM) · 28,3 % acumulada a noviembre","23,2 % (REM) · 18 % (Presupuesto)"],
+  ["Crecimiento Argentina","+0,7 % en 10 meses (EMAE)","4 % (Presupuesto) · 3 % (FMI)"],
+  ["Dólar oficial Argentina (dic.)","—","$1.847,6 (Presupuesto)"],
+  ["Tasa de la Fed","4,00–4,25 %","al menos 0,5 punto más (proyección Fed)"],
+  ["Inflación PCE núcleo EE.UU. (Fed)","3,3 %","2,7 %"],
+  ["Crecimiento Bolivia (FMI)","−3 %","−1,5 %"],
+  ["Inflación Bolivia","7,20 % acumulada a noviembre (INE) · 9,2 % (Banco Central) · 11 % (FMI)","10,7 % (presupuesto)"],
+  ["Reservas en divisas Bolivia (BCB)","US$ 1.300–1.500 millones","—"]
+ ]},
+ proynote:"Argentina: REM del BCRA, EMAE e inflación del INDEC, Presupuesto 2027 y metas del acuerdo con el FMI. EE.UU.: proyecciones de la Reserva Federal de diciembre. Bolivia: INE (noviembre, vía Correo del Sur), FMI, Banco Central de Bolivia y proyecto de presupuesto 2027.",
+ voz_tablero:"Los números del domingo. No hay mercados. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta, el blue en 1705 y el USDT cerca de 1750. Las reservas están en 52 mil 978 millones de dólares y el riesgo país en 791 puntos. En Bolivia, el oficial rige a 11 con 68 bolivianos y el paralelo está en 11 con 84.",
+ perspectivas:[
+  {p:"Hoy",t:"Domingo sin mercados en Argentina, Bolivia ni EE.UU."},
+  {p:"Esta semana",t:"El lunes 28 vuelven los mercados; la Bolsa porteña tendrá solo tres ruedas y el miércoles 30 salen las minutas de la Fed."},
+  {p:"Enero 2027",t:"El 9 de enero vencen unos US$ 4.500 millones de bonos; las reservas en máximos desde 2019 cubren el pago."},
+  {p:"Sueldos en pesos",t:"Jubilaciones y AUH suben 1,52 % en enero. La inflación de noviembre fue 1,5 %."},
+  {p:"Mundo",t:"El plazo de Trump sobre Cuba y los incidentes en Ormuz son los riesgos a mirar en la apertura."},
+  {p:"Bolivia",t:"El dólar oficial se mantiene en Bs 11,68 y el paralelo, muy cerca."}
+ ],
+ agenda:[
+  ["Lun 28/12","Vuelven los mercados; última semana del año"],
+  ["Mié 30/12","Minutas de la Reserva Federal"],
+  ["Jue 31/12","La Bolsa porteña no opera"],
+  ["Sáb 09/01","Vencen unos US$ 4.500 millones de bonos en dólares"],
+  ["Mié 27/01","Reunión de la Reserva Federal"]
+ ]
+},
+
+{
+ fecha:"2026-12-26", audio:"audio/2026-12-26.mp4", hora:"09:30", titulo:"Sábado 26 de diciembre de 2026",
+ resumen:"Sábado sin mercados. La semana de Navidad cerró con ganancias: en Buenos Aires el Merval subió 2,4 % y el riesgo país bajó a 791 puntos, debajo de 800 por primera vez desde octubre. Las reservas del Banco Central llegaron a US$ 52.978 millones, el nivel más alto desde 2019. En Wall Street, el S&P 500 cerró en su máximo de seis semanas. En Argentina, el dólar oficial sigue en $1.655 y el blue en $1.705. En Bolivia, el oficial rige a Bs 11,68 y el paralelo está en Bs 11,66 / 11,84.",
+ tablero:[
+  {g:"Dólar en Argentina (compra / venta)"},
+  {k:"Oficial (Banco Nación)",v:"$1.605 / $1.655",d:"sin cambios"},
+  {k:"Blue",v:"$1.685 / $1.705",d:"+$15 en la semana"},
+  {k:"USDT",v:"$1.760,01 / $1.765",d:"opera las 24 horas"},
+  {k:"Mayorista",v:"$1.630",d:"+0,4 % en la semana"},
+  {k:"Reservas del BCRA",v:"US$ 52.978 millones",d:"+US$ 1.156 millones en la semana"},
+  {g:"Dólar en Bolivia"},
+  {k:"Oficial (BCB)",v:"Bs 11,68",d:"sin cambios"},
+  {k:"Paralelo",v:"Bs 11,66 / 11,84",d:"compra / venta"},
+  {k:"USDT",v:"Bs 11,85 / 11,90",d:"compra / venta"},
+  {g:"Mercado argentino (cierre del jueves 24)"},
+  {k:"Riesgo país",v:"791 pb",d:"−14 en la semana"},
+  {k:"Merval (MSCI)",v:"95.438",d:"+2,4 % en la semana; +11,2 % en diciembre"},
+  {g:"Mundo (cierre del jueves 24)"},
+  {k:"S&P 500",v:"7.430,93",d:"+0,7 %; +1,8 % en la semana"},
+  {k:"Nasdaq",v:"25.187,15",d:"+0,6 %"},
+  {k:"Dow Jones",v:"50.539,15",d:"+0,9 %; +1,9 % en la semana"}
+ ],
+ boardnote:"Hoy es sábado y no hay mercados. Dólar en Argentina y Bolivia: cotizaciones de hoy a las 00:33 (Banco Nación, dolarapi.com, Banco Central de Bolivia, dolarboliviahoy.com y Binance P2P vía criptoya.com). Mercado argentino, mayorista y reservas: resumen semanal de Infobae (cierre del jueves 24). Wall Street: AP (vía La Nación). No encontramos un cierre confiable del petróleo del jueves 24.",
+ alertas:[
+  {n:"Riesgo país",v:"791 puntos",u:"Debajo de 800 por primera vez desde fines de octubre",e:"ok",t:"Mejora"},
+  {n:"Reservas del BCRA",v:"US$ 52.978 millones",u:"El nivel más alto desde el 2 de septiembre de 2019",e:"ok",t:"Mejora"},
+  {n:"Brecha blue / oficial",v:"3,0 %",u:"Alarma si supera 15 %",e:"ok",t:"Tranquilo"},
+  {n:"Tensión geopolítica",v:"EE.UU. y Cuba",u:"Trump fijó un plazo de dos semanas para decidir una acción militar",e:"warn",t:"Atención"},
+  {n:"Dólar en Bolivia",v:"Oficial Bs 11,68 · paralelo Bs 11,84",u:"Diferencia de 16 centavos",e:"ok",t:"Tranquilo"}
+ ],
+ secciones:[
+  {s:"Mercados argentinos",items:[
+   {t:"Semana de Navidad con acciones y bonos en alza",x:"En la semana corta, el Merval subió 2,4 %, a 95.438 puntos, y llegó a superar los 96.000 por primera vez desde el 27 de octubre; en diciembre gana 11,2 %. El riesgo país bajó 14 puntos, a 791. Los bonos en dólares subieron 1 % en promedio en la semana, y en diciembre los Globales ganan 8 % y los Bonares 7 %. Entre los ADR, en el mes se destacan Telecom (+15,7 %), TGS (+15,6 %) e YPF (+14,1 %).",i:"El rebote de diciembre llega después de un año flojo; los números del mes no muestran todo el recorrido.",f:[["Infobae","https://www.infobae.com/economia/2026/12/26/semana-financiera-los-activos-argentinos-consolidaron-una-recuperacion-de-fin-de-ano/"]]}
+  ]},
+  {s:"Argentina · Economía",items:[
+   {t:"Reservas en máximos desde 2019 y mayorista estable",x:"Las reservas brutas del Banco Central subieron US$ 1.156 millones en la semana, a US$ 52.978 millones, el nivel más alto desde el 2 de septiembre de 2019. El Banco Central compró US$ 651 millones en diciembre. El mayorista cerró en $1.630, 24,1 % debajo del techo de la banda cambiaria ($2.022,91); en el año sube 12 %. El oficial del Banco Nación está en $1.655 y el blue en $1.705.",i:"Más reservas le dan al Gobierno margen para pagar la deuda de enero sin presionar el dólar.",f:[["Infobae","https://www.infobae.com/economia/2026/12/26/semana-financiera-los-activos-argentinos-consolidaron-una-recuperacion-de-fin-de-ano/"]]}
+  ]},
+  {s:"Mundo",items:[
+   {t:"Wall Street cierra una semana ganadora y Trump presiona a Cuba",x:"En la sesión corta del jueves 24, el S&P 500 subió 0,7 %, a 7.430,93 puntos, su mejor cierre en seis semanas; el Dow Jones ganó 0,9 %, a 50.539,15, y el Nasdaq 0,6 %, a 25.187,15. Ayudó la extensión por seis meses de la tregua comercial entre EE.UU. y China, hasta el 10 de julio de 2027. En paralelo, Trump dijo que decidirá en dos semanas si hace falta una acción militar contra Cuba.",i:"Una tregua comercial más larga entre EE.UU. y China reduce un riesgo para el comercio mundial y para los precios de las materias primas.",f:[["La Nación (AP)","https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-thursday-12242026-nid24122026/"],["La Nación","https://www.lanacion.com.ar/estados-unidos/trump-fija-un-plazo-para-decidir-si-lanza-un-ataque-militar-contra-cuba-nid25122026/"]]}
+  ]},
+  {s:"Bolivia",items:[
+   {t:"Dólar oficial en Bs 11,68 y paralelo en Bs 11,84",x:"El oficial del Banco Central de Bolivia se mantiene en Bs 11,68. En el paralelo, el dólar está en Bs 11,66 para la compra y Bs 11,84 para la venta, y el USDT en Bs 11,85 y Bs 11,90. La inflación de noviembre fue 1,10 % y la acumulada de enero a noviembre llega a 7,20 %, según el INE.",i:"La diferencia entre comprar y vender en el paralelo es de 18 centavos: conviene comparar antes de cambiar.",f:[["Correo del Sur (INE)","https://correodelsur.com/economia/20261203/bolivia-registro-una-inflacion-de-1-10-en-noviembre-y-el-acumulado-alcanzo-el-7-20.html"]]}
+  ]}
+ ],
+ proy:{cols:["","2026 (cierre)","2027"],rows:[
+  ["Inflación anual (Argentina)","31,1 % (REM)","23,2 % (REM) · 18 % (Presupuesto)"],
+  ["Crecimiento Argentina","+0,7 % en 10 meses (EMAE)","4 % (Presupuesto) · 3 % (FMI)"],
+  ["Dólar oficial Argentina (dic.)","—","$1.847,6 (Presupuesto)"],
+  ["Tasa de la Fed","4,00–4,25 %","al menos 0,5 punto más (proyección Fed)"],
+  ["Inflación PCE núcleo EE.UU. (Fed)","3,3 %","2,7 %"],
+  ["Crecimiento Bolivia (FMI)","−3 %","−1,5 %"],
+  ["Inflación Bolivia","7,20 % acumulada a noviembre (INE) · 9,2 % (Banco Central) · 11 % (FMI)","10,7 % (presupuesto)"],
+  ["Reservas en divisas Bolivia (BCB)","US$ 1.300–1.500 millones","—"]
+ ]},
+ proynote:"Argentina: REM del BCRA, EMAE del INDEC, Presupuesto 2027 y metas del acuerdo con el FMI. EE.UU.: proyecciones de la Reserva Federal de diciembre. Bolivia: INE (noviembre, vía Correo del Sur), FMI, Banco Central de Bolivia y proyecto de presupuesto 2027.",
+ voz_tablero:"Los números del sábado. No hay mercados. En Argentina, el dólar oficial del Banco Nación sigue en 1655 pesos para la venta, el blue en 1705 y el USDT en 1765. Las reservas subieron a 52 mil 978 millones de dólares y el riesgo país cerró la semana en 791 puntos. En Bolivia, el oficial rige a 11 con 68 bolivianos, el paralelo está en 11 con 84 para la venta y el USDT en 11 con 90.",
+ perspectivas:[
+  {p:"Hoy",t:"Sábado sin mercados en Argentina, Bolivia ni EE.UU."},
+  {p:"Esta semana",t:"El lunes 28 vuelven los mercados para la última semana del año, con solo tres ruedas en Buenos Aires."},
+  {p:"Enero 2027",t:"El 9 de enero vencen unos US$ 4.400 millones de bonos; las reservas en máximos desde 2019 cubren el pago."},
+  {p:"Sueldos en pesos",t:"Jubilaciones y AUH suben 1,52 % en enero."},
+  {p:"Mundo",t:"La tregua EE.UU.-China se extendió hasta julio de 2027. El riesgo a mirar es la tensión con Cuba."},
+  {p:"Bolivia",t:"El dólar oficial se mantiene en Bs 11,68 y el paralelo, muy cerca."}
+ ],
+ agenda:[
+  ["Lun 28/12","Vuelven los mercados; última semana del año"],
+  ["Jue 31/12","La Bolsa porteña no opera"],
+  ["Vie 01/01","Año Nuevo: mercados cerrados"],
+  ["Sáb 09/01","Vencen unos US$ 4.400 millones de bonos en dólares"],
+  ["Mié 27/01","Reunión de la Reserva Federal"]
+ ]
+},
+
+{
  fecha:"2026-12-25", audio:"audio/2026-12-25.mp4", hora:"09:30", titulo:"Viernes 25 de diciembre de 2026",
  resumen:"Feliz Navidad. Hoy no hay mercados en Argentina, Bolivia ni EE.UU., así que los precios quedan como cerraron ayer. En Argentina, el dólar oficial sigue en $1.655 para la venta y el blue en $1.705, con una brecha de apenas 3 %; el USDT está en $1.764. Las reservas del Banco Central cerraron la semana cerca de su nivel más alto desde 2019 y el riesgo país se mantiene debajo de 800 puntos. En Bolivia, el oficial rige a Bs 11,68 y el paralelo está en Bs 11,62 / 11,84; el diésel ya cuesta Bs 17,18 el litro. La semana que viene es la última del año, con pocas ruedas y la mirada puesta en el pago de deuda del 9 de enero.",
  tablero:[
